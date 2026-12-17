@@ -138,7 +138,7 @@ export default function CreateCVClient() {
         position: exp.title || '',
         period:
           exp.startDate && exp.endDate
-            ? `${exp.startDate} - ${exp.endDate === 'present' ? 'Present' : exp.endDate}`
+            ? `${exp.startDate} - ${exp.endDate === 'present' ? t('form.experience.present') : exp.endDate}`
             : '',
         description: exp.description || '',
         current: exp.current || false,
@@ -161,7 +161,7 @@ export default function CreateCVClient() {
     if (parsedData.skills && Array.isArray(parsedData.skills)) {
       const mappedSkills = parsedData.skills.map((skill: string) => ({
         name: skill,
-        level: 'Pokročilý',
+        level: t('form.skills.defaultLevel'),
       }))
       setSkills(mappedSkills)
     }
@@ -175,7 +175,7 @@ export default function CreateCVClient() {
     if (parsedData.languages && Array.isArray(parsedData.languages)) {
       const mappedLanguages = parsedData.languages.map((lang: any) => ({
         name: lang.name || '',
-        proficiency: lang.level || 'Pokročilý',
+        proficiency: lang.level || t('form.skills.defaultLevel'),
       }))
       setLanguages(mappedLanguages)
     }
@@ -252,11 +252,11 @@ export default function CreateCVClient() {
     if (!file) return
     setPhotoError('')
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setPhotoError('Nepodporovaný formát. Použite JPG, PNG alebo WEBP.')
+      setPhotoError(t('photo.invalidType'))
       return
     }
     if (file.size > 5 * 1024 * 1024) {
-      setPhotoError('Fotka je príliš veľká (max 5 MB).')
+      setPhotoError(t('photo.tooLarge'))
       return
     }
     setPhotoUploading(true)
@@ -268,7 +268,7 @@ export default function CreateCVClient() {
       const { url } = await res.json()
       setPersonalInfo((prev) => ({ ...prev, photo: url }))
     } catch {
-      setPhotoError('Nahratie fotky zlyhalo. Skúste znova.')
+      setPhotoError(t('photo.uploadFailed'))
     } finally {
       setPhotoUploading(false)
     }
@@ -298,17 +298,17 @@ export default function CreateCVClient() {
         body: JSON.stringify(cvData),
       })
       if (res.status === 401) {
-        setProfileMsg({ type: 'login', text: 'Pre uloženie do profilu sa prihlás.' })
+        setProfileMsg({ type: 'login', text: t('profile.loginRequired') })
         return
       }
       if (!res.ok) {
         const d = await res.json().catch(() => ({}))
-        setProfileMsg({ type: 'err', text: d.error || 'Uloženie do profilu zlyhalo.' })
+        setProfileMsg({ type: 'err', text: d.error || t('profile.saveFailed') })
         return
       }
-      setProfileMsg({ type: 'ok', text: '✓ Uložené do tvojho profilu' })
+      setProfileMsg({ type: 'ok', text: t('profile.saved') })
     } catch {
-      setProfileMsg({ type: 'err', text: 'Uloženie do profilu zlyhalo. Skús znova.' })
+      setProfileMsg({ type: 'err', text: t('profile.saveFailedRetry') })
     } finally {
       setSavingProfile(false)
     }
@@ -406,7 +406,7 @@ export default function CreateCVClient() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={personalInfo.photo}
-                      alt="Profilová fotka"
+                      alt={t('photo.alt')}
                       className="h-20 w-20 rounded-full border object-cover"
                     />
                   ) : (
@@ -420,10 +420,10 @@ export default function CreateCVClient() {
                       className="inline-flex cursor-pointer items-center rounded-md border px-3 py-2 text-sm font-normal hover:bg-muted"
                     >
                       {photoUploading
-                        ? 'Nahrávam…'
+                        ? t('photo.uploading')
                         : personalInfo.photo
-                          ? 'Zmeniť fotku'
-                          : 'Nahrať fotku'}
+                          ? t('photo.change')
+                          : t('photo.upload')}
                     </Label>
                     <input
                       id="cv-photo"
@@ -435,10 +435,10 @@ export default function CreateCVClient() {
                     />
                     {personalInfo.photo && (
                       <Button type="button" variant="ghost" size="sm" onClick={removePhoto}>
-                        <Trash2 className="mr-1 h-4 w-4" /> Odstrániť
+                        <Trash2 className="mr-1 h-4 w-4" /> {t('photo.remove')}
                       </Button>
                     )}
-                    <p className="text-xs text-muted-foreground">JPG, PNG alebo WEBP · max 5 MB</p>
+                    <p className="text-xs text-muted-foreground">{t('photo.hint')}</p>
                     {photoError && (
                       <p role="alert" className="text-xs text-destructive">
                         {photoError}
@@ -698,7 +698,7 @@ export default function CreateCVClient() {
                           newSkills[index].level = e.target.value
                           setSkills(newSkills)
                         }}
-                        placeholder="Začiatočník, Pokročilý, Expert"
+                        placeholder={t('form.skills.levelPlaceholder')}
                       />
                     </div>
                     <Button onClick={() => removeSkill(index)} size="sm" variant="ghost">
@@ -714,18 +714,16 @@ export default function CreateCVClient() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center gap-2">
-                    <Heart className="h-5 w-5 text-primary" /> Záujmy a záľuby
+                    <Heart className="h-5 w-5 text-primary" /> {t('form.interests.title')}
                   </CardTitle>
                   <Button onClick={addInterest} size="sm">
-                    <Plus className="mr-2 h-4 w-4" /> Pridať
+                    <Plus className="mr-2 h-4 w-4" /> {t('form.interests.add')}
                   </Button>
                 </div>
               </CardHeader>
               <CardContent className="space-y-3">
                 {interests.length === 0 && (
-                  <p className="text-sm text-muted-foreground">
-                    Napr. turistika, čítanie, futbal… (oddelené od profesijných zručností)
-                  </p>
+                  <p className="text-sm text-muted-foreground">{t('form.interests.empty')}</p>
                 )}
                 {interests.map((interest, index) => (
                   <div key={index} className="flex items-end gap-4">
@@ -733,7 +731,7 @@ export default function CreateCVClient() {
                       <Input
                         value={interest}
                         onChange={(e) => updateInterest(index, e.target.value)}
-                        placeholder="Záujem / hobby"
+                        placeholder={t('form.interests.placeholder')}
                       />
                     </div>
                     <Button onClick={() => removeInterest(index)} size="sm" variant="ghost">
@@ -778,7 +776,7 @@ export default function CreateCVClient() {
                           newLangs[index].proficiency = e.target.value
                           setLanguages(newLangs)
                         }}
-                        placeholder="Native, Fluent, Intermediate, Basic"
+                        placeholder={t('form.languages.proficiencyPlaceholder')}
                       />
                     </div>
                     <Button onClick={() => removeLanguage(index)} size="sm" variant="ghost">
@@ -810,7 +808,7 @@ export default function CreateCVClient() {
                 </Button>
                 <Button className="w-full" onClick={handleDownloadPdf} disabled={downloading}>
                   <Download className="mr-2 h-4 w-4" />
-                  {downloading ? 'Sťahujem…' : t('actions.download')}
+                  {downloading ? t('actions.downloading') : t('actions.download')}
                 </Button>
                 <Button
                   className="w-full"
@@ -819,7 +817,7 @@ export default function CreateCVClient() {
                   disabled={savingProfile}
                 >
                   <Save className="mr-2 h-4 w-4" />
-                  {savingProfile ? 'Ukladám…' : 'Uložiť do profilu'}
+                  {savingProfile ? t('profile.saving') : t('profile.save')}
                 </Button>
                 {profileMsg && (
                   <p
@@ -834,18 +832,18 @@ export default function CreateCVClient() {
                     {profileMsg.text}{' '}
                     {profileMsg.type === 'login' && (
                       <Link href={`/${locale}/login`} className="text-primary underline">
-                        Prihlásiť sa
+                        {t('profile.login')}
                       </Link>
                     )}
                     {profileMsg.type === 'ok' && (
                       <Link href={`/${locale}/dashboard/cv`} className="text-primary underline">
-                        Zobraziť moje CV
+                        {t('profile.viewMyCvs')}
                       </Link>
                     )}
                   </p>
                 )}
                 <Button className="w-full" variant="secondary" onClick={handleSaveDraft}>
-                  {draftSaved ? '✓ Uložené' : t('actions.save')}
+                  {draftSaved ? t('actions.saved') : t('actions.save')}
                 </Button>
               </CardContent>
             </Card>
@@ -853,13 +851,13 @@ export default function CreateCVClient() {
             {/* Tips Card */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-sm">💡 Tips</CardTitle>
+                <CardTitle className="text-sm">💡 {t('tips.title')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm text-muted-foreground">
-                <p>• Use action verbs to describe your experience</p>
-                <p>• Quantify achievements with numbers</p>
-                <p>• Keep it concise - max 2 pages</p>
-                <p>• Tailor your CV for each position</p>
+                <p>• {t('tips.actionVerbs')}</p>
+                <p>• {t('tips.quantify')}</p>
+                <p>• {t('tips.concise')}</p>
+                <p>• {t('tips.tailor')}</p>
               </CardContent>
             </Card>
           </div>
@@ -883,13 +881,13 @@ export default function CreateCVClient() {
               <div className="flex items-center gap-2">
                 <Button size="sm" onClick={handleDownloadPdf} disabled={downloading}>
                   <Download className="mr-2 h-4 w-4" />
-                  {downloading ? 'Sťahujem…' : t('actions.download')}
+                  {downloading ? t('actions.downloading') : t('actions.download')}
                 </Button>
                 <Button
                   size="sm"
                   variant="ghost"
                   onClick={() => setShowPreview(false)}
-                  aria-label="Zavrieť"
+                  aria-label={t('actions.close')}
                 >
                   <X className="h-5 w-5" />
                 </Button>

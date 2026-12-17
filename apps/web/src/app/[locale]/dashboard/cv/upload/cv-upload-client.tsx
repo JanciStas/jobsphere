@@ -67,7 +67,7 @@ export default function CVUploadClient() {
       })
 
       if (!uploadResponse.ok) {
-        throw new Error('Failed to upload file')
+        throw new Error(t('uploadFailed'))
       }
 
       const { url, rawText, filename, mime, size, hash } = await uploadResponse.json()
@@ -83,7 +83,7 @@ export default function CVUploadClient() {
       })
 
       if (!parseResponse.ok) {
-        throw new Error('Failed to parse CV')
+        throw new Error(t('parseFailed'))
       }
 
       const { cvId: newCvId } = await parseResponse.json()

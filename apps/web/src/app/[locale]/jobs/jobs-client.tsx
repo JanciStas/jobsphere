@@ -199,7 +199,7 @@ export default function JobsClient({
         const response = await fetch(`/api/jobs?${p.toString()}`, { signal })
 
         if (!response.ok) {
-          throw new Error(`Failed to fetch jobs: ${response.statusText}`)
+          throw new Error(t('jobs.loadError'))
         }
 
         const data = await response.json()
@@ -226,7 +226,7 @@ export default function JobsClient({
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return
         logger.error('Error fetching jobs', err)
-        setError(err instanceof Error ? err.message : 'Failed to load jobs')
+        setError(err instanceof Error ? err.message : t('jobs.loadError'))
       } finally {
         setLoading(false)
       }
@@ -238,6 +238,7 @@ export default function JobsClient({
       selectedJobTypes,
       selectedSeniority,
       pageSize,
+      t,
     ],
   )
 
@@ -579,7 +580,7 @@ export default function JobsClient({
         {/* Crawlable pagination — real <a> links for search engines */}
         {totalPages > 1 && (
           <nav
-            aria-label="Job listings pagination"
+            aria-label={t('jobs.pagination.label')}
             className="mt-10 flex items-center justify-center gap-2"
           >
             {currentPage > 1 && (
@@ -591,10 +592,10 @@ export default function JobsClient({
                   goToPage(currentPage - 1)
                 }}
                 className="inline-flex items-center gap-1 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"
-                aria-label="Previous page"
+                aria-label={t('jobs.pagination.previousPage')}
               >
                 <ChevronLeft className="h-4 w-4" />
-                Prev
+                {t('jobs.pagination.prev')}
               </a>
             )}
 
@@ -654,9 +655,9 @@ export default function JobsClient({
                   goToPage(currentPage + 1)
                 }}
                 className="inline-flex items-center gap-1 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"
-                aria-label="Next page"
+                aria-label={t('jobs.pagination.nextPage')}
               >
-                Next
+                {t('jobs.pagination.next')}
                 <ChevronRight className="h-4 w-4" />
               </a>
             )}

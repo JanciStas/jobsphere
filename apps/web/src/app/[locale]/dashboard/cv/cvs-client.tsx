@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
-import { useFormatter } from 'next-intl'
+import { useFormatter, useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -39,6 +39,7 @@ export default function CvsClient() {
   const params = useParams()
   const locale = (params?.locale as string) || 'sk'
   const format = useFormatter()
+  const t = useTranslations('myCvs')
 
   const [loading, setLoading] = useState(true)
   const [unauthorized, setUnauthorized] = useState(false)
@@ -139,9 +140,9 @@ export default function CvsClient() {
   if (unauthorized) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
-        <p className="text-lg">Pre zobrazenie tvojich CV sa prihlás.</p>
+        <p className="text-lg">{t('loginPrompt')}</p>
         <Button asChild>
-          <Link href={`/${locale}/login`}>Prihlásiť sa</Link>
+          <Link href={`/${locale}/login`}>{t('login')}</Link>
         </Button>
       </div>
     )
@@ -153,19 +154,19 @@ export default function CvsClient() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="flex items-center gap-2 text-3xl font-bold">
-              <FileText className="h-7 w-7 text-primary" /> Moje CV
+              <FileText className="h-7 w-7 text-primary" /> {t('title')}
             </h1>
-            <p className="text-muted-foreground">Tvoje životopisy uložené v profile</p>
+            <p className="text-muted-foreground">{t('subtitle')}</p>
           </div>
           <div className="flex gap-2">
             <Button asChild variant="outline">
               <Link href={`/${locale}/dashboard/cv/upload`}>
-                <Upload className="mr-2 h-4 w-4" /> Nahrať CV
+                <Upload className="mr-2 h-4 w-4" /> {t('upload')}
               </Link>
             </Button>
             <Button asChild>
               <Link href={`/${locale}/create-cv`}>
-                <Plus className="mr-2 h-4 w-4" /> Vytvoriť CV
+                <Plus className="mr-2 h-4 w-4" /> {t('create')}
               </Link>
             </Button>
           </div>
@@ -173,7 +174,7 @@ export default function CvsClient() {
 
         {loadError ? (
           <div className="rounded-lg border bg-background p-12 text-center text-muted-foreground">
-            Nepodarilo sa načítať tvoje CV.{' '}
+            {t('loadError')}{' '}
             <button
               onClick={() => {
                 setLoadError(false)
@@ -182,16 +183,18 @@ export default function CvsClient() {
               }}
               className="text-primary hover:underline"
             >
-              Skúsiť znova
+              {t('retry')}
             </button>
           </div>
         ) : cvs.length === 0 ? (
           <div className="rounded-lg border bg-background p-12 text-center text-muted-foreground">
-            Zatiaľ nemáš uložené žiadne CV.{' '}
-            <Link href={`/${locale}/create-cv`} className="text-primary hover:underline">
-              Vytvor si prvé
-            </Link>{' '}
-            alebo nahraj existujúce.
+            {t.rich('empty', {
+              link: (chunks) => (
+                <Link href={`/${locale}/create-cv`} className="text-primary hover:underline">
+                  {chunks}
+                </Link>
+              ),
+            })}
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
@@ -201,7 +204,7 @@ export default function CvsClient() {
                   <div className="flex items-start justify-between gap-2">
                     <CardTitle className="text-lg">{cv.title}</CardTitle>
                     <Badge variant={cv.fromUpload ? 'secondary' : 'default'}>
-                      {cv.fromUpload ? 'Nahraté' : 'Vytvorené'}
+                      {cv.fromUpload ? t('uploaded') : t('created')}
                     </Badge>
                   </div>
                 </CardHeader>
@@ -221,17 +224,18 @@ export default function CvsClient() {
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Aktualizované {format.dateTime(new Date(cv.updatedAt), SHORT_DATE)}
+                    {t('updatedOn', { date: format.dateTime(new Date(cv.updatedAt), SHORT_DATE) })}
                   </p>
                   <div className="mt-auto flex gap-2 pt-2">
                     <Button size="sm" variant="outline" onClick={() => openView(cv.id)}>
-                      <Eye className="mr-2 h-4 w-4" /> Zobraziť
+                      <Eye className="mr-2 h-4 w-4" /> {t('view')}
                     </Button>
                     <Button
                       size="sm"
                       variant="ghost"
                       onClick={() => remove(cv.id)}
                       disabled={deleting === cv.id}
+                      aria-label={t('delete')}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -251,15 +255,16 @@ export default function CvsClient() {
               <div className="flex items-center gap-2">
                 <Button size="sm" onClick={downloadPdf} disabled={downloading || !viewData}>
                   <Download className="mr-2 h-4 w-4" />
-                  {downloading ? 'Sťahujem…' : 'Stiahnuť PDF'}
+                  {downloading ? t('downloading') : t('downloadPdf')}
                 </Button>
                 {downloadError && (
-                  <span className="text-sm text-destructive">Stiahnutie zlyhalo, skús znova.</span>
+                  <span className="text-sm text-destructive">{t('downloadError')}</span>
                 )}
               </div>
               <Button
                 size="sm"
                 variant="ghost"
+                aria-label={t('close')}
                 onClick={() => {
                   setViewData(null)
                   setViewLoading(false)

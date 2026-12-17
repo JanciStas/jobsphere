@@ -5,63 +5,25 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { useTranslations } from 'next-intl'
 import { AlertCircle, ArrowLeft, RefreshCw } from 'lucide-react'
 
-const errorMessages: Record<string, { title: string; description: string }> = {
-  Configuration: {
-    title: 'Chyba konfigurácie',
-    description: 'Nastala chyba v konfigurácii autentifikácie. Kontaktujte administrátora.',
-  },
-  AccessDenied: {
-    title: 'Prístup zamietnutý',
-    description: 'Nemáte oprávnenie na prístup k tejto stránke.',
-  },
-  Verification: {
-    title: 'Chyba overenia',
-    description: 'Odkaz na overenie vypršal alebo už bol použitý.',
-  },
-  OAuthSignin: {
-    title: 'Chyba prihlásenia',
-    description: 'Nepodarilo sa začať prihlásenie cez externého poskytovateľa.',
-  },
-  OAuthCallback: {
-    title: 'Chyba prihlásenia',
-    description: 'Nastala chyba pri spracovaní odpovede od poskytovateľa (Google, Microsoft).',
-  },
-  OAuthCreateAccount: {
-    title: 'Chyba vytvorenia účtu',
-    description: 'Nepodarilo sa vytvoriť účet pomocou externého poskytovateľa.',
-  },
-  EmailCreateAccount: {
-    title: 'Chyba vytvorenia účtu',
-    description: 'Nepodarilo sa vytvoriť účet s touto emailovou adresou.',
-  },
-  Callback: {
-    title: 'Chyba prihlásenia',
-    description: 'Nastala chyba pri spracovaní prihlásenia.',
-  },
-  OAuthAccountNotLinked: {
-    title: 'Účet nie je prepojený',
-    description:
-      'Táto emailová adresa je už registrovaná s iným typom prihlásenia. Použite pôvodný spôsob prihlásenia.',
-  },
-  EmailSignin: {
-    title: 'Chyba odoslania emailu',
-    description: 'Nepodarilo sa odoslať prihlasovací email.',
-  },
-  CredentialsSignin: {
-    title: 'Nesprávne prihlasovacie údaje',
-    description: 'Email alebo heslo nie sú správne. Skúste to znova.',
-  },
-  SessionRequired: {
-    title: 'Vyžaduje sa prihlásenie',
-    description: 'Pre prístup k tejto stránke sa musíte prihlásiť.',
-  },
-  Default: {
-    title: 'Chyba autentifikácie',
-    description: 'Nastala neočakávaná chyba. Skúste to znova.',
-  },
-}
+// NextAuth error codes with a dedicated message under `authError` in the
+// message files; anything else falls back to `Default`.
+const KNOWN_ERRORS = [
+  'Configuration',
+  'AccessDenied',
+  'Verification',
+  'OAuthSignin',
+  'OAuthCallback',
+  'OAuthCreateAccount',
+  'EmailCreateAccount',
+  'Callback',
+  'OAuthAccountNotLinked',
+  'EmailSignin',
+  'CredentialsSignin',
+  'SessionRequired',
+] as const
 
 export default function AuthErrorClient() {
   const searchParams = useSearchParams()
@@ -69,7 +31,8 @@ export default function AuthErrorClient() {
   const locale = (params?.locale as string) || 'sk'
   const error = searchParams.get('error') || 'Default'
 
-  const errorInfo = errorMessages[error] || errorMessages.Default
+  const t = useTranslations('authError')
+  const key = (KNOWN_ERRORS as readonly string[]).includes(error) ? error : 'Default'
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-background to-muted/30 p-4">
@@ -78,17 +41,14 @@ export default function AuthErrorClient() {
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10">
             <AlertCircle className="h-6 w-6 text-destructive" />
           </div>
-          <CardTitle className="text-xl">{errorInfo.title}</CardTitle>
-          <CardDescription className="text-base">{errorInfo.description}</CardDescription>
+          <CardTitle className="text-xl">{t(`${key}.title`)}</CardTitle>
+          <CardDescription className="text-base">{t(`${key}.description`)}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {error === 'OAuthAccountNotLinked' && (
             <div className="rounded-lg bg-muted p-4 text-sm">
-              <p className="mb-2 font-medium">Čo to znamená?</p>
-              <p className="text-muted-foreground">
-                Váš email je už registrovaný pomocou hesla. Prihláste sa pomocou emailu a hesla,
-                alebo použite funkciu &quot;Zabudnuté heslo&quot;.
-              </p>
+              <p className="mb-2 font-medium">{t('whatDoesItMean')}</p>
+              <p className="text-muted-foreground">{t('notLinkedHelp')}</p>
             </div>
           )}
 
@@ -96,14 +56,14 @@ export default function AuthErrorClient() {
             <Button asChild className="w-full">
               <Link href={`/${locale}/login`}>
                 <RefreshCw className="mr-2 h-4 w-4" />
-                Skúsiť znova
+                {t('tryAgain')}
               </Link>
             </Button>
 
             <Button variant="outline" asChild className="w-full">
               <Link href={`/${locale}`}>
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Späť na hlavnú stránku
+                {t('backHome')}
               </Link>
             </Button>
           </div>

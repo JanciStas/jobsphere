@@ -189,7 +189,7 @@ export default function ApplyClient({ params }: { params: { id: string; locale: 
       })
 
       if (!uploadResponse.ok) {
-        throw new Error('Failed to upload CV')
+        throw new Error(t('apply.parseErrorDescription'))
       }
 
       const { url, rawText, filename, mime, size, hash } = await uploadResponse.json()
@@ -203,7 +203,7 @@ export default function ApplyClient({ params }: { params: { id: string; locale: 
       })
 
       if (!parseResponse.ok) {
-        throw new Error('Failed to parse CV')
+        throw new Error(t('apply.parseErrorDescription'))
       }
 
       const { parsed, resumeId } = await parseResponse.json()
@@ -302,7 +302,7 @@ export default function ApplyClient({ params }: { params: { id: string; locale: 
 
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.error || 'Failed to submit application')
+        throw new Error(errorData.error || t('apply.submitError'))
       }
 
       const data = await response.json().catch(() => ({}))
@@ -311,8 +311,8 @@ export default function ApplyClient({ params }: { params: { id: string; locale: 
       // The application succeeded; if the user intended to attach a CV but the
       // server couldn't attach it, say so honestly instead of a clean success.
       if (values.cvId && data?.cvAttached === false) {
-        toast.error('Prihláška odoslaná, ale CV sa nepodarilo priložiť', {
-          description: 'Tvoje CV nájdeš v dashboarde („Moje CV") a môžeš ho priložiť znova.',
+        toast.error(t('apply.cvNotAttached'), {
+          description: t('apply.cvNotAttachedDescription'),
         })
       } else {
         toast.success(t('apply.success'), {

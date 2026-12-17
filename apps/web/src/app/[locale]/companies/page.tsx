@@ -49,21 +49,20 @@ async function getCompanies() {
 
 export default async function CompaniesPage({ params }: { params: { locale: string } }) {
   const companies = await getCompanies()
+  const t = await getTranslations({ locale: params.locale, namespace: 'companies' })
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
       <div className="container mx-auto px-4 py-12">
         <div className="mb-8">
-          <h1 className="mb-2 text-4xl font-bold">Profily firiem</h1>
-          <p className="text-muted-foreground">
-            Objavte firmy, ktoré na JobSphere hľadajú nových kolegov.
-          </p>
+          <h1 className="mb-2 text-4xl font-bold">{t('title')}</h1>
+          <p className="text-muted-foreground">{t('subtitle')}</p>
         </div>
 
         {companies.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-16 text-center">
             <Building2 className="h-10 w-10 text-muted-foreground" />
-            <p className="text-lg text-muted-foreground">Zatiaľ tu nie sú žiadne firmy.</p>
+            <p className="text-lg text-muted-foreground">{t('empty')}</p>
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -108,8 +107,7 @@ export default async function CompaniesPage({ params }: { params: { locale: stri
                         </p>
                       )}
                       <p className="text-sm font-medium text-primary">
-                        {company._count.jobs}{' '}
-                        {company._count.jobs === 1 ? 'otvorená pozícia' : 'otvorených pozícií'}
+                        {t('openPositionsCount', { count: company._count.jobs })}
                       </p>
                     </CardContent>
                   </Card>
