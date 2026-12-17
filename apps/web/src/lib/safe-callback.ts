@@ -1,9 +1,20 @@
+import { callbackFitsPortal, type Portal } from './portal'
+
 /**
  * Validate a post-login `callbackUrl`. Only same-origin, same-locale in-app paths
  * are accepted, so the login page can never be used as an open redirect.
  * Returns the (normalised) path when safe, otherwise null.
+ *
+ * When `portal` is given, a path that belongs to ANOTHER portal's area (e.g. the candidate
+ * `/dashboard` while signing in as employer) is rejected too, so the chosen portal's home wins.
  */
-export function safeCallbackPath(raw: unknown, locale: string): string | null {
+export function safeCallbackPath(raw: unknown, locale: string, portal?: Portal): string | null {
+  const safe = sanitizeCallbackPath(raw, locale)
+  if (safe && portal && !callbackFitsPortal(safe, portal, locale)) return null
+  return safe
+}
+
+function sanitizeCallbackPath(raw: unknown, locale: string): string | null {
   if (typeof raw !== 'string' || raw.length === 0 || raw.length > 2048) return null
   // Control chars (CR/LF header injection) and backslashes (browser-normalised to "/")
   for (let i = 0; i < raw.length; i++) {

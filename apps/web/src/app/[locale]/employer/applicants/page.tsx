@@ -172,7 +172,7 @@ export default async function ApplicantsPage({
   })
 
   if (!result) {
-    redirect(`/${params.locale}/dashboard`)
+    redirect(`/${params.locale}/employer`)
   }
 
   const { applications, total, scoreMap } = result

@@ -4090,5 +4090,51 @@
     },
     "galleryImageAlt": "{company} – Foto {n}",
     "galleryImageAltGeneric": "Foto {n}"
+  },
+  "interviewActions": {
+    "type": {
+      "VIDEO": "Videoanruf",
+      "ONSITE": "Vor Ort",
+      "PHONE": "Telefonisch"
+    },
+    "status": {
+      "SCHEDULED": "Geplant",
+      "DONE": "Durchgeführt",
+      "CANCELED": "Abgesagt"
+    },
+    "phase": {
+      "live": "Läuft gerade",
+      "ended": "Beendet"
+    },
+    "startsIn": {
+      "minute": "Beginnt in {count, plural, one {# Minute} other {# Minuten}}",
+      "hour": "Beginnt in {count, plural, one {# Stunde} other {# Stunden}}",
+      "day": "Beginnt in {count, plural, one {# Tag} other {# Tagen}}"
+    },
+    "join": "Beitreten",
+    "missingMeetingUrl": "Meeting-Link fehlt",
+    "missingMeetingUrlCandidate": "Den Link zum Videoanruf sendet Ihnen der Arbeitgeber noch.",
+    "addMeetingUrl": "Link ergänzen",
+    "navigate": "Route",
+    "call": "Anrufen",
+    "phoneUnknown": "Telefonnummer des Bewerbers ist nicht bekannt",
+    "phoneCandidateHint": "Der Arbeitgeber ruft Sie zum vereinbarten Zeitpunkt an.",
+    "addToCalendar": "Zum Kalender hinzufügen",
+    "applicantDetail": "Bewerberdetails",
+    "candidateCard": {
+      "title": "Vorstellungsgespräch",
+      "description": "Geplante Gespräche zu dieser Bewerbung"
+    },
+    "meetingDialog": {
+      "title": "Meeting-Link",
+      "description": "Fügen Sie den Link zum Videoanruf ein (Google Meet, Teams, Zoom…). Der Bewerber sieht ihn in seiner Übersicht.",
+      "label": "Link zum Videoanruf",
+      "placeholder": "https://meet.google.com/…",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "invalid": "Geben Sie einen gültigen Link ein, der mit https:// beginnt",
+      "saved": "Meeting-Link gespeichert",
+      "error": "Der Link konnte nicht gespeichert werden"
+    }
   }
 }

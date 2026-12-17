@@ -7,9 +7,10 @@ import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { ArrowLeft, CalendarClock, Video, MapPin, Phone } from 'lucide-react'
+import { ArrowLeft, CalendarClock } from 'lucide-react'
 import { LONG_DATE, TIME_ONLY } from '@/lib/formats'
+import { InterviewActions } from '@/components/interviews/interview-actions'
+import { toInterviewActionsData } from '@/lib/interviews/serialize'
 
 export async function generateMetadata({
   params,
@@ -21,12 +22,6 @@ export async function generateMetadata({
     title: t('title'),
     description: t('metaDescription'),
   }
-}
-
-function typeIcon(type: string) {
-  if (type === 'VIDEO') return <Video className="h-4 w-4" />
-  if (type === 'PHONE') return <Phone className="h-4 w-4" />
-  return <MapPin className="h-4 w-4" />
 }
 
 async function getInterviews(userId: string, activeOrgId?: string | null) {
@@ -52,7 +47,7 @@ async function getInterviews(userId: string, activeOrgId?: string | null) {
               contacts: {
                 where: { isPrimary: true },
                 take: 1,
-                select: { fullName: true, email: true },
+                select: { fullName: true, email: true, phone: true },
               },
             },
           },
@@ -73,7 +68,7 @@ export default async function EmployerCalendarPage({ params }: { params: { local
 
   const result = await getInterviews(session.user.id, session.user.activeOrgId)
   if (!result) {
-    redirect(`/${params.locale}/dashboard`)
+    redirect(`/${params.locale}/employer`)
   }
 
   const format = await getFormatter()
@@ -86,21 +81,9 @@ export default async function EmployerCalendarPage({ params }: { params: { local
     format.dateTime(new Date(date), { weekday: 'long', ...LONG_DATE })
   const timeLabel = (date: Date) => format.dateTime(new Date(date), TIME_ONLY)
 
-  // Enum -> label maps built from the catalog; an unknown enum value still falls
-  // through to the raw value, exactly as before the i18n migration.
-  const interviewTypeLabels: Record<string, string> = {
-    VIDEO: t('interviewType.VIDEO'),
-    ONSITE: t('interviewType.ONSITE'),
-    PHONE: t('interviewType.PHONE'),
-  }
-
-  const interviewStatusLabels: Record<string, string> = {
-    SCHEDULED: t('interviewStatus.SCHEDULED'),
-    DONE: t('interviewStatus.DONE'),
-    CANCELED: t('interviewStatus.CANCELED'),
-  }
-
   const { interviews } = result
+  // Render-time "now" handed to the client action buttons (hydration-stable first paint).
+  const serverNow = new Date().toISOString()
 
   // Group interviews by calendar day, preserving ascending order.
   const groups = new Map<string, typeof interviews>()
@@ -152,10 +135,7 @@ export default async function EmployerCalendarPage({ params }: { params: { local
                         <CardHeader className="pb-3">
                           <div className="flex items-start justify-between gap-4">
                             <div>
-                              <CardTitle className="flex items-center gap-2 text-base">
-                                {typeIcon(interview.type)}
-                                {candidateName}
-                              </CardTitle>
+                              <CardTitle className="text-base">{candidateName}</CardTitle>
                               <CardDescription>{interview.application.job.title}</CardDescription>
                             </div>
                             <div className="text-right">
@@ -168,41 +148,14 @@ export default async function EmployerCalendarPage({ params }: { params: { local
                             </div>
                           </div>
                         </CardHeader>
-                        <CardContent className="space-y-2 pt-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <Badge variant="outline" className="text-xs">
-                              {interviewTypeLabels[interview.type] ?? interview.type}
-                            </Badge>
-                            <Badge variant="secondary" className="text-xs">
-                              {interviewStatusLabels[interview.status] ?? interview.status}
-                            </Badge>
-                          </div>
-                          {interview.location && (
-                            <p className="flex items-center gap-1 text-sm text-muted-foreground">
-                              <MapPin className="h-3.5 w-3.5" />
-                              {interview.location}
-                            </p>
-                          )}
-                          {interview.meetingUrl && (
-                            <a
-                              href={interview.meetingUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
-                            >
-                              <Video className="h-3.5 w-3.5" />
-                              {t('joinCall')}
-                            </a>
-                          )}
-                          <div>
-                            <Button variant="outline" size="sm" asChild className="mt-1">
-                              <Link
-                                href={`/${params.locale}/employer/applicants/${interview.application.id}`}
-                              >
-                                {t('applicantDetail.title')}
-                              </Link>
-                            </Button>
-                          </div>
+                        <CardContent className="pt-0">
+                          <InterviewActions
+                            variant="employer"
+                            interview={toInterviewActionsData(interview)}
+                            serverNow={serverNow}
+                            candidatePhone={contact?.phone ?? null}
+                            applicantHref={`/${params.locale}/employer/applicants/${interview.application.id}`}
+                          />
                         </CardContent>
                       </Card>
                     )

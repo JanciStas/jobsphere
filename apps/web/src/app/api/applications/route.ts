@@ -293,6 +293,8 @@ export const POST = withCsrfProtection(
             status: true,
             requiresAssessment: true,
             assessmentId: true,
+            // language of the ad — used for the locale of the e-mail links
+            locale: true,
           },
         })
 
@@ -416,6 +418,7 @@ export const POST = withCsrfProtection(
                 session.user.name || 'Candidate',
                 application.job.title,
                 application.job.organization.name,
+                { applicationId: application.id, locale: job.locale },
               ),
             })
           }
@@ -440,6 +443,7 @@ export const POST = withCsrfProtection(
                 session.user.name || 'Unknown Candidate',
                 application.job.title,
                 application.id,
+                job.locale,
               ),
             })
           }

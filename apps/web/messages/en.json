@@ -4090,5 +4090,51 @@
     },
     "galleryImageAlt": "{company} – photo {n}",
     "galleryImageAltGeneric": "Photo {n}"
+  },
+  "interviewActions": {
+    "type": {
+      "VIDEO": "Video call",
+      "ONSITE": "On-site",
+      "PHONE": "Phone"
+    },
+    "status": {
+      "SCHEDULED": "Scheduled",
+      "DONE": "Done",
+      "CANCELED": "Canceled"
+    },
+    "phase": {
+      "live": "In progress",
+      "ended": "Ended"
+    },
+    "startsIn": {
+      "minute": "Starts in {count, plural, one {# minute} other {# minutes}}",
+      "hour": "Starts in {count, plural, one {# hour} other {# hours}}",
+      "day": "Starts in {count, plural, one {# day} other {# days}}"
+    },
+    "join": "Join",
+    "missingMeetingUrl": "Meeting link is missing",
+    "missingMeetingUrlCandidate": "The employer will send you the video call link.",
+    "addMeetingUrl": "Add link",
+    "navigate": "Directions",
+    "call": "Call",
+    "phoneUnknown": "The candidate's phone number is not known",
+    "phoneCandidateHint": "The employer will call you at the agreed time.",
+    "addToCalendar": "Add to calendar",
+    "applicantDetail": "Applicant detail",
+    "candidateCard": {
+      "title": "Interview",
+      "description": "Interviews scheduled for this application"
+    },
+    "meetingDialog": {
+      "title": "Meeting link",
+      "description": "Paste the video call link (Google Meet, Teams, Zoom…). The candidate will see it in their dashboard.",
+      "label": "Video call link",
+      "placeholder": "https://meet.google.com/…",
+      "save": "Save",
+      "cancel": "Cancel",
+      "invalid": "Enter a valid link starting with https://",
+      "saved": "Meeting link saved",
+      "error": "Could not save the link"
+    }
   }
 }
