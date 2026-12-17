@@ -71,4 +71,63 @@ describe('POST /api/assessments/[id]/invite', () => {
       expect.objectContaining({ assessmentId: 'a1', candidateId: CANDIDATE_ID }),
     )
   })
+
+  describe('2026-11-A1: the optional job follows the member scope', () => {
+    const JOB_ID = 'clxr0job0b2c3d4e5f6g7h8i9'
+    const member = (extra: Record<string, unknown>) => ({
+      userId: 'u1',
+      orgId: 'org1',
+      role: 'RECRUITER',
+      regions: [],
+      assignedJobs: [],
+      ...extra,
+    })
+
+    beforeEach(() => {
+      asMock(auth).mockResolvedValue({ user: { id: 'u1' } })
+      asMock(prisma.assessment.findUnique).mockResolvedValue({ id: 'a1', orgId: 'org1' })
+      asMock(prisma.candidate.findFirst).mockResolvedValue({ id: CANDIDATE_ID })
+      asMock(createOrGetAssessmentInvite).mockResolvedValue({ token: 't', created: true })
+    })
+
+    it('404s for a job outside the recruiter regions and issues nothing', async () => {
+      asMock(prisma.userOrgRole.findFirst).mockResolvedValue(member({ regions: ['BA'] }))
+      asMock(prisma.job.findFirst).mockResolvedValue(null)
+
+      const res = await POST(req({ candidateId: CANDIDATE_ID, jobId: JOB_ID }), ctx)
+
+      expect(res.status).toBe(404)
+      expect(createOrGetAssessmentInvite).not.toHaveBeenCalled()
+      expect(asMock(prisma.job.findFirst).mock.calls[0][0].where).toEqual({
+        id: JOB_ID,
+        orgId: 'org1',
+        region: { in: ['BA'] },
+      })
+    })
+
+    it('limits an AGENCY to its assigned jobs', async () => {
+      asMock(prisma.userOrgRole.findFirst).mockResolvedValue(
+        member({ role: 'AGENCY', assignedJobs: ['other-job'] }),
+      )
+      asMock(prisma.job.findFirst).mockResolvedValue(null)
+
+      const res = await POST(req({ candidateId: CANDIDATE_ID, jobId: JOB_ID }), ctx)
+
+      // AGENCY is not an inviting role at all — refused before any job lookup.
+      expect(res.status).toBe(403)
+      expect(createOrGetAssessmentInvite).not.toHaveBeenCalled()
+    })
+
+    it('loads the membership with the scope columns and only live rows', async () => {
+      asMock(prisma.userOrgRole.findFirst).mockResolvedValue(member({ regions: ['BA'] }))
+      asMock(prisma.job.findFirst).mockResolvedValue({ id: JOB_ID })
+
+      const res = await POST(req({ candidateId: CANDIDATE_ID, jobId: JOB_ID }), ctx)
+
+      expect(res.status).toBe(201)
+      const arg = asMock(prisma.userOrgRole.findFirst).mock.calls[0][0]
+      expect(arg.where).toEqual({ userId: 'u1', orgId: 'org1', deletedAt: null })
+      expect(arg.select).toMatchObject({ regions: true, assignedJobs: true, role: true })
+    })
+  })
 })

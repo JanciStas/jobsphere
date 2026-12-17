@@ -105,6 +105,12 @@ async function loadDigestRows(now: Date): Promise<DigestRow[]> {
               OR cardinality(COALESCE(o."regions", ARRAY[]::text[])) = 0
               OR UPPER(TRIM(jb."region")) = ANY(o."regions")
             )
+            -- AGENCY with assignedJobs: only those jobs (2026-11-A1)
+            AND (
+              o."role" <> 'AGENCY'
+              OR cardinality(COALESCE(o."assignedJobs", ARRAY[]::text[])) = 0
+              OR jb."id" = ANY(o."assignedJobs")
+            )
         )
       )
     ORDER BY m."createdAt" DESC

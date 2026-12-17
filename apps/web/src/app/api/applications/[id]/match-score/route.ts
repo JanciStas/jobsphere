@@ -48,7 +48,7 @@ export const PATCH = withCsrfProtection(
           select: {
             jobId: true,
             candidateId: true,
-            job: { select: { orgId: true, region: true } },
+            job: { select: { id: true, orgId: true, region: true } },
           },
         })
 

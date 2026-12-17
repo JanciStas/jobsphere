@@ -54,7 +54,7 @@ function branchAddressSnapshot(branch: {
 async function authorizeApplication(userId: string, applicationId: string) {
   const application = await prisma.application.findUnique({
     where: { id: applicationId },
-    include: { job: { select: { orgId: true, title: true, region: true } } },
+    include: { job: { select: { id: true, orgId: true, title: true, region: true } } },
   })
   if (!application) {
     return { ok: false as const, status: 404 as const, error: 'Application not found' }

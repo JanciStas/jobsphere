@@ -13,7 +13,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
-export default function SettingsClient() {
+export default function SettingsClient({ isOrgAdmin = false }: { isOrgAdmin?: boolean }) {
   const params = useParams()
   const locale = params.locale as string
   const t = useTranslations('employer')
@@ -36,11 +36,14 @@ export default function SettingsClient() {
         </div>
 
         <Tabs defaultValue="profile" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3 sm:grid-cols-6 lg:w-auto">
+          <TabsList
+            className={`grid w-full grid-cols-3 lg:w-auto ${isOrgAdmin ? 'sm:grid-cols-6' : 'sm:grid-cols-5'}`}
+          >
             <TabsTrigger value="profile">{t('settingsTabs.profile')}</TabsTrigger>
             <TabsTrigger value="team">{t('settingsTabs.team')}</TabsTrigger>
             <TabsTrigger value="branches">{t('branches')}</TabsTrigger>
-            <TabsTrigger value="billing">{t('settingsTabs.billing')}</TabsTrigger>
+            {/* Billing (subscription, invoices) is ORG_ADMIN-only — finding 2026-11-A1. */}
+            {isOrgAdmin && <TabsTrigger value="billing">{t('settingsTabs.billing')}</TabsTrigger>}
             <TabsTrigger value="notifications">{t('settingsTabs.notifications')}</TabsTrigger>
             <TabsTrigger value="career">{t('careerPageTab')}</TabsTrigger>
           </TabsList>
@@ -54,12 +57,14 @@ export default function SettingsClient() {
           </TabsContent>
 
           <TabsContent value="branches">
-            <BranchesTab />
+            <BranchesTab canManage={isOrgAdmin} />
           </TabsContent>
 
-          <TabsContent value="billing">
-            <BillingTab />
-          </TabsContent>
+          {isOrgAdmin && (
+            <TabsContent value="billing">
+              <BillingTab />
+            </TabsContent>
+          )}
 
           <TabsContent value="notifications">
             <NotificationsTab />

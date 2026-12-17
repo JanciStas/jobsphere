@@ -142,4 +142,17 @@ describe('POST /api/organizations/current/members — invite emails', () => {
     expect(body).toMatchObject({ emailSent: false })
     expect(body.message).toMatch(/could not be sent/i)
   })
+
+  it('(d) 2026-11-A1: only an ORG_ADMIN may invite — a non-admin member gets 403', async () => {
+    // The admin lookup filters on role: ORG_ADMIN, so a RECRUITER resolves to null.
+    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue(null as any)
+
+    const res = await POST(req({ email: 'new@example.com', role: 'RECRUITER' }))
+
+    expect(res.status).toBe(403)
+    const where = (vi.mocked(prisma.userOrgRole.findFirst).mock.calls[0][0] as any).where
+    expect(where).toMatchObject({ userId: 'admin-1', role: 'ORG_ADMIN', deletedAt: null })
+    expect(prisma.userOrgRole.create).not.toHaveBeenCalled()
+    expect(sendEmail).not.toHaveBeenCalled()
+  })
 })

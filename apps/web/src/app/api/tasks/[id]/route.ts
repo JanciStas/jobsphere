@@ -11,6 +11,7 @@ import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { requireAuth } from '@/lib/api-helpers'
 import { prisma } from '@/lib/prisma'
+import { getMemberScope, taskScopeWhere } from '@/lib/auth/member-scope'
 import { logger } from '@/lib/logger'
 import { handleApiError } from '@/lib/errors'
 import { withCsrfProtection } from '@/lib/csrf'
@@ -31,6 +32,16 @@ function taskId(context?: { params?: Record<string, string> }): string | null {
   return context?.params?.id ?? null
 }
 
+/**
+ * The task, if it is in the caller's org and — when it is anchored to an application —
+ * that application is in the caller's regions / AGENCY jobs (2026-11-A1). Else null → 404.
+ */
+async function findTaskInScope(id: string, userId: string, orgId: string) {
+  const scope = await getMemberScope(userId, orgId)
+  if (!scope) return null
+  return prisma.task.findFirst({ where: { id, orgId, ...taskScopeWhere(scope) } })
+}
+
 export const PATCH = withCsrfProtection(
   withRateLimit(
     async (request: Request, context?: { params?: Record<string, string> }) => {
@@ -38,10 +49,10 @@ export const PATCH = withCsrfProtection(
         const id = taskId(context)
         if (!id) return NextResponse.json({ error: 'Invalid parameters' }, { status: 400 })
 
-        const { orgId } = await requireAuth(request as NextRequest)
+        const { userId, orgId } = await requireAuth(request as NextRequest)
         const data = updateTaskSchema.parse(await request.json())
 
-        const task = await prisma.task.findFirst({ where: { id, orgId } })
+        const task = await findTaskInScope(id, userId, orgId)
         if (!task) {
           return NextResponse.json({ error: 'Task not found' }, { status: 404 })
         }
@@ -93,9 +104,9 @@ export const DELETE = withCsrfProtection(
         const id = taskId(context)
         if (!id) return NextResponse.json({ error: 'Invalid parameters' }, { status: 400 })
 
-        const { orgId } = await requireAuth(request as NextRequest)
+        const { userId, orgId } = await requireAuth(request as NextRequest)
 
-        const task = await prisma.task.findFirst({ where: { id, orgId } })
+        const task = await findTaskInScope(id, userId, orgId)
         if (!task) {
           return NextResponse.json({ error: 'Task not found' }, { status: 404 })
         }

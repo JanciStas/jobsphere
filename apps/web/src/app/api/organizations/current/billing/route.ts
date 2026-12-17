@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import { TEAM_ADMIN_ROLE } from '@/lib/auth/member-scope'
 import { logger } from '@/lib/logger'
 import { withRateLimit } from '@/lib/rate-limit'
 
@@ -20,6 +21,11 @@ export const GET = withRateLimit(
 
       if (!userOrgRole) {
         return NextResponse.json({ error: 'Organization not found' }, { status: 404 })
+      }
+      // 2026-11-A1: subscription and invoices are for the main recruiter only, the
+      // same rule /api/stripe/checkout and /api/stripe/portal already apply.
+      if (userOrgRole.role !== TEAM_ADMIN_ROLE) {
+        return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
       }
 
       // Get active subscription

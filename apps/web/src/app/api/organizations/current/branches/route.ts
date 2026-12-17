@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import { TEAM_ADMIN_ROLE } from '@/lib/auth/member-scope'
 import { withCsrfProtection } from '@/lib/csrf'
 import { withRateLimit } from '@/lib/rate-limit'
 import { logger } from '@/lib/logger'
@@ -63,6 +64,10 @@ export const POST = withCsrfProtection(
         const userOrgRole = await resolveActiveMembership(session.user.id, session.user.activeOrgId)
         if (!userOrgRole) {
           return NextResponse.json({ error: 'Organization not found' }, { status: 404 })
+        }
+        // 2026-11-A1: every member may list branches, only the main recruiter changes them.
+        if (userOrgRole.role !== TEAM_ADMIN_ROLE) {
+          return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
         }
 
         const body = await request.json()

@@ -80,7 +80,12 @@ function formatAddress(branch: Branch): string {
     .join(', ')
 }
 
-export function BranchesTab() {
+/**
+ * `canManage` = ORG_ADMIN. Every member may see the branches (the interview dialog
+ * uses them as locations), but only the main recruiter creates, edits or deletes —
+ * the API enforces the same rule (finding 2026-11-A1).
+ */
+export function BranchesTab({ canManage = false }: { canManage?: boolean }) {
   const t = useTranslations('settingsTabs.branches')
   const { data: session } = useSession()
   const [loading, setLoading] = useState(true)
@@ -208,10 +213,12 @@ export function BranchesTab() {
               </CardTitle>
               <CardDescription>{t('description')}</CardDescription>
             </div>
-            <Button onClick={openCreate}>
-              <Plus className="mr-2 h-4 w-4" />
-              {t('add')}
-            </Button>
+            {canManage && (
+              <Button onClick={openCreate}>
+                <Plus className="mr-2 h-4 w-4" />
+                {t('add')}
+              </Button>
+            )}
           </div>
         </CardHeader>
         <CardContent>
@@ -240,19 +247,21 @@ export function BranchesTab() {
                       <p className="mt-1 text-sm text-muted-foreground">{formatAddress(branch)}</p>
                     )}
                   </div>
-                  <div className="flex gap-2">
-                    <Button variant="ghost" size="sm" onClick={() => openEdit(branch)}>
-                      <Pencil className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-destructive hover:text-destructive"
-                      onClick={() => setBranchToDelete(branch)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
+                  {canManage && (
+                    <div className="flex gap-2">
+                      <Button variant="ghost" size="sm" onClick={() => openEdit(branch)}>
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="text-destructive hover:text-destructive"
+                        onClick={() => setBranchToDelete(branch)}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

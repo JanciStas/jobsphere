@@ -33,7 +33,7 @@ export default async function EditJobPage({ params }: Props) {
   // everyone else sees 404, exactly like PUT /api/jobs/[id] answers them.
   const job = await prisma.job.findFirst({
     where: { id },
-    select: { orgId: true, region: true },
+    select: { id: true, orgId: true, region: true },
   })
   const scope = job ? await getMemberScope(session.user.id, job.orgId) : null
   if (!job || !scope || !canManageJob(scope, job)) {

@@ -24,14 +24,23 @@ vi.mock('@/lib/audit-log', () => ({
   getRequestMetadata: () => ({ ipAddress: '1.2.3.4', userAgent: 'vitest' }),
 }))
 
-const { storeCmsImage } = vi.hoisted(() => ({ storeCmsImage: vi.fn() }))
-vi.mock('@/lib/cms/image-upload', () => ({ storeCmsImage }))
+// The route validates first (no quota spent on garbage), reserves, then stores.
+const { validateCmsImage, putCmsImage } = vi.hoisted(() => ({
+  validateCmsImage: vi.fn(),
+  putCmsImage: vi.fn(),
+}))
+vi.mock('@/lib/cms/image-upload', () => ({ validateCmsImage, putCmsImage }))
+// Alias kept for the assertions below: "stored" = the Blob put happened.
+const storeCmsImage = putCmsImage
+
+const { blobDel } = vi.hoisted(() => ({ blobDel: vi.fn() }))
+vi.mock('@vercel/blob', () => ({ del: blobDel }))
 
 vi.mock('@/lib/prisma', () => ({
   prisma: {
     userOrgRole: { findFirst: vi.fn() },
     careerPage: { findUnique: vi.fn(), upsert: vi.fn() },
-    auditLog: { count: vi.fn() },
+    auditLog: { count: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn() },
   },
 }))
 
@@ -99,7 +108,16 @@ beforeEach(() => {
     ...STORED,
     ...args.update,
   }))
-  ;(prisma.auditLog.count as any).mockResolvedValue(0)
+  // The count includes the caller's own reservation row.
+  ;(prisma.auditLog.count as any).mockResolvedValue(1)
+  ;(prisma.auditLog.create as any).mockResolvedValue({ id: 'reservation-1' })
+  ;(prisma.auditLog.update as any).mockResolvedValue({})
+  ;(prisma.auditLog.delete as any).mockResolvedValue({})
+  validateCmsImage.mockResolvedValue({
+    ok: true,
+    image: { bytes: new Uint8Array([0xff, 0xd8, 0xff]), type: 'image/jpeg', ext: 'jpg' },
+  })
+  blobDel.mockResolvedValue(undefined)
 })
 
 describe('GET /api/employer/career-page', () => {
@@ -314,6 +332,78 @@ describe('PUT /api/employer/career-page', () => {
     })
   })
 
+  describe('replaced images are deleted from Blob (2026-11-C1)', () => {
+    const OWN = (name: string) => `https://x.public.blob.vercel-storage.com/career/${ORG}/${name}`
+    const OTHER_ORG = 'https://x.public.blob.vercel-storage.com/career/org-2/theirs.png'
+    const CMS_IMG = 'https://x.public.blob.vercel-storage.com/cms/hero.png'
+
+    it('deletes the old cover image of this org when it is replaced', async () => {
+      ;(prisma.careerPage.findUnique as any).mockResolvedValue({
+        ...STORED,
+        coverImage: OWN('old.png'),
+      })
+      const res = await PUT(put({ coverImage: OWN('new.png') }))
+      expect(res.status).toBe(200)
+      expect(blobDel).toHaveBeenCalledTimes(1)
+      expect(blobDel.mock.calls[0][0]).toEqual([OWN('old.png')])
+    })
+
+    it('deletes a removed gallery image but keeps one that is still used elsewhere on the page', async () => {
+      ;(prisma.careerPage.findUnique as any).mockResolvedValue({
+        ...STORED,
+        about: `![team](${OWN('kept.png')})`,
+        sections: [
+          {
+            id: 'g',
+            type: 'gallery',
+            images: [{ url: OWN('gone.png') }, { url: OWN('kept.png') }],
+          },
+        ],
+      })
+      ;(prisma.careerPage.upsert as any).mockImplementation(async (args: any) => ({
+        ...STORED,
+        about: `![team](${OWN('kept.png')})`,
+        ...args.update,
+      }))
+      await PUT(put({ sections: [] }))
+      expect(blobDel.mock.calls[0][0]).toEqual([OWN('gone.png')])
+    })
+
+    it("never deletes another org's career image, CMS images or foreign URLs", async () => {
+      ;(prisma.careerPage.findUnique as any).mockResolvedValue({
+        ...STORED,
+        coverImage: OTHER_ORG,
+        about: `![a](${CMS_IMG}) ![b](https://evil.example.com/career/${ORG}/x.png) ![c](https://x.public.blob.vercel-storage.com/career/${ORG}/../org-2/y.png)`,
+      })
+      await PUT(put({ coverImage: null, about: null }))
+      expect(blobDel).not.toHaveBeenCalled()
+    })
+
+    it('does not delete when the image is unchanged', async () => {
+      ;(prisma.careerPage.findUnique as any).mockResolvedValue({
+        ...STORED,
+        coverImage: OWN('same.png'),
+      })
+      ;(prisma.careerPage.upsert as any).mockImplementation(async (args: any) => ({
+        ...STORED,
+        coverImage: OWN('same.png'),
+        ...args.update,
+      }))
+      await PUT(put({ headline: 'New' }))
+      expect(blobDel).not.toHaveBeenCalled()
+    })
+
+    it('a failing Blob delete never fails the save', async () => {
+      ;(prisma.careerPage.findUnique as any).mockResolvedValue({
+        ...STORED,
+        coverImage: OWN('old.png'),
+      })
+      blobDel.mockRejectedValue(new Error('blob down'))
+      const res = await PUT(put({ coverImage: null }))
+      expect(res.status).toBe(200)
+    })
+  })
+
   it('503 when the CareerPage table is missing', async () => {
     ;(prisma.careerPage.findUnique as any).mockRejectedValue(missingTable)
     const res = await PUT(put(valid))
@@ -349,39 +439,94 @@ describe('POST /api/employer/career-page/upload', () => {
     expect(storeCmsImage).not.toHaveBeenCalled()
   })
 
-  it('stores under career/<session org> and audits', async () => {
-    storeCmsImage.mockResolvedValue({ ok: true, url: 'https://blob/career/org-1/a.jpg' })
+  it('stores under career/<session org> and completes the reserved audit row', async () => {
+    storeCmsImage.mockResolvedValue('https://blob/career/org-1/a.jpg')
     const res = await UPLOAD(upload())
     expect(res.status).toBe(200)
     expect((await res.json()).url).toBe('https://blob/career/org-1/a.jpg')
     expect(storeCmsImage.mock.calls[0][1]).toBe(`career/${ORG}`)
-    expect(createAuditLog).toHaveBeenCalledWith(
-      expect.objectContaining({ orgId: ORG, resource: 'CMS_UPLOAD' }),
-    )
+    const reservation = (prisma.auditLog.create as any).mock.calls[0][0].data
+    expect(reservation).toMatchObject({
+      userId: ME,
+      orgId: ORG,
+      action: 'CREATE',
+      entityType: 'CMS_UPLOAD',
+    })
+    const done = (prisma.auditLog.update as any).mock.calls[0][0]
+    expect(done.where).toEqual({ id: 'reservation-1' })
+    expect(done.data.newValues).toMatchObject({
+      url: 'https://blob/career/org-1/a.jpg',
+      scope: 'career_page',
+      status: 'stored',
+    })
   })
 
-  it('429 once the org reached its 24 h upload quota, without storing anything', async () => {
-    ;(prisma.auditLog.count as any).mockResolvedValue(60)
-    const res = await UPLOAD(upload())
-    expect(res.status).toBe(429)
-    expect((await res.json()).code).toBe('quota_exceeded')
-    expect(storeCmsImage).not.toHaveBeenCalled()
-    const where = (prisma.auditLog.count as any).mock.calls[0][0].where
-    expect(where).toMatchObject({ orgId: ORG, entityType: 'CMS_UPLOAD' })
-    expect(where.createdAt.gte).toBeInstanceOf(Date)
-    const windowMs = Date.now() - where.createdAt.gte.getTime()
-    expect(windowMs).toBeGreaterThan(23 * 3600_000)
-    expect(windowMs).toBeLessThanOrEqual(24 * 3600_000 + 1000)
+  describe('per-org quota (2026-11-C1: reserve before storing)', () => {
+    it('reserves the audit row BEFORE storing and counts it in the quota', async () => {
+      const order: string[] = []
+      ;(prisma.auditLog.create as any).mockImplementation(async () => {
+        order.push('reserve')
+        return { id: 'reservation-1' }
+      })
+      ;(prisma.auditLog.count as any).mockImplementation(async () => {
+        order.push('count')
+        return 1
+      })
+      storeCmsImage.mockImplementation(async () => {
+        order.push('store')
+        return 'https://blob/career/org-1/a.jpg'
+      })
+
+      expect((await UPLOAD(upload())).status).toBe(200)
+      expect(order).toEqual(['reserve', 'count', 'store'])
+    })
+
+    it('429 once the org is over its 24 h quota (own reservation included), nothing stored, reservation released', async () => {
+      ;(prisma.auditLog.count as any).mockResolvedValue(61)
+      const res = await UPLOAD(upload())
+      expect(res.status).toBe(429)
+      expect((await res.json()).code).toBe('quota_exceeded')
+      expect(storeCmsImage).not.toHaveBeenCalled()
+      expect(prisma.auditLog.delete).toHaveBeenCalledWith({ where: { id: 'reservation-1' } })
+      const where = (prisma.auditLog.count as any).mock.calls[0][0].where
+      expect(where).toMatchObject({ orgId: ORG, entityType: 'CMS_UPLOAD' })
+      expect(where.createdAt.gte).toBeInstanceOf(Date)
+      const windowMs = Date.now() - where.createdAt.gte.getTime()
+      expect(windowMs).toBeGreaterThan(23 * 3600_000)
+      expect(windowMs).toBeLessThanOrEqual(24 * 3600_000 + 1000)
+    })
+
+    it('allows the 60th upload of the window', async () => {
+      ;(prisma.auditLog.count as any).mockResolvedValue(60)
+      storeCmsImage.mockResolvedValue('https://blob/career/org-1/b.jpg')
+      expect((await UPLOAD(upload())).status).toBe(200)
+    })
+
+    it('refuses to upload (503) when the reservation row cannot be written — never stores unaccounted', async () => {
+      ;(prisma.auditLog.create as any).mockRejectedValue(new Error('db down'))
+      const res = await UPLOAD(upload())
+      expect(res.status).toBe(503)
+      expect(storeCmsImage).not.toHaveBeenCalled()
+    })
+
+    it('keeps the reservation counted when the Blob write fails', async () => {
+      storeCmsImage.mockRejectedValue(new Error('blob down'))
+      const res = await UPLOAD(upload())
+      expect(res.status).toBe(500)
+      expect(prisma.auditLog.delete).not.toHaveBeenCalled()
+    })
+
+    it('still answers 200 when completing the audit row fails (the reservation stays counted)', async () => {
+      storeCmsImage.mockResolvedValue('https://blob/career/org-1/c.jpg')
+      ;(prisma.auditLog.update as any).mockRejectedValue(new Error('db hiccup'))
+      const res = await UPLOAD(upload())
+      expect(res.status).toBe(200)
+      expect(prisma.auditLog.delete).not.toHaveBeenCalled()
+    })
   })
 
-  it('allows uploads below the quota', async () => {
-    ;(prisma.auditLog.count as any).mockResolvedValue(59)
-    storeCmsImage.mockResolvedValue({ ok: true, url: 'https://blob/career/org-1/b.jpg' })
-    expect((await UPLOAD(upload())).status).toBe(200)
-  })
-
-  it('passes validation errors through', async () => {
-    storeCmsImage.mockResolvedValue({
+  it('passes validation errors through without spending quota', async () => {
+    validateCmsImage.mockResolvedValue({
       ok: false,
       status: 400,
       code: 'invalid_type',
@@ -390,5 +535,7 @@ describe('POST /api/employer/career-page/upload', () => {
     const res = await UPLOAD(upload())
     expect(res.status).toBe(400)
     expect((await res.json()).code).toBe('invalid_type')
+    expect(prisma.auditLog.create).not.toHaveBeenCalled()
+    expect(storeCmsImage).not.toHaveBeenCalled()
   })
 })

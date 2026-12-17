@@ -304,7 +304,11 @@ export default async function EmployerDashboardPage({ params }: { params: { loca
                         <Button variant="outline" size="sm" asChild>
                           <Link href={`/${params.locale}/jobs/${job.id}`}>{t('view')}</Link>
                         </Button>
-                        {canManageJob(scope, { orgId: scope.orgId, region: job.region }) && (
+                        {canManageJob(scope, {
+                          id: job.id,
+                          orgId: scope.orgId,
+                          region: job.region,
+                        }) && (
                           <Button variant="default" size="sm" asChild>
                             <Link href={`/${params.locale}/employer/jobs/${job.id}/edit`}>
                               {t('edit')}

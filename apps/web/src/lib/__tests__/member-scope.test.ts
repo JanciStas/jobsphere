@@ -85,6 +85,93 @@ describe('member scope', () => {
     expect(canManageJob(s, { orgId: 'org1', region: 'ZA' })).toBe(false)
   })
 
+  describe('AGENCY with assignedJobs (2026-11-A1)', () => {
+    const agency = (assignedJobs: string[] | null, regions: string[] = []) =>
+      scopeFromMembership({ userId: 'u1', orgId: 'org1', role: 'AGENCY', regions, assignedJobs })
+
+    it('empty assignedJobs keeps the current behaviour (whole org / regions)', () => {
+      for (const s of [agency([]), agency(null)]) {
+        expect(s.jobIds).toBeUndefined()
+        expect(isUnrestricted(s)).toBe(true)
+        expect(jobScopeWhere(s)).toEqual({})
+        expect(canViewJob(s, { id: 'any', orgId: 'org1', region: null })).toBe(true)
+      }
+    })
+
+    it('limits jobs, applications and interviews to the assigned jobs', () => {
+      const s = agency(['j1', 'j2', 'j1'])
+      expect(s.jobIds).toEqual(['j1', 'j2'])
+      expect(isUnrestricted(s)).toBe(false)
+      // AND, never a top-level `id` — callers spread this next to `id: <requested>`.
+      expect(jobScopeWhere(s)).toEqual({ AND: [{ id: { in: ['j1', 'j2'] } }] })
+      expect(applicationScopeWhere(s)).toEqual({ job: { AND: [{ id: { in: ['j1', 'j2'] } }] } })
+      expect(interviewScopeWhere(s)).toEqual({
+        application: { job: { AND: [{ id: { in: ['j1', 'j2'] } }] } },
+      })
+      expect(canViewJob(s, { id: 'j1', orgId: 'org1', region: null })).toBe(true)
+      expect(canViewJob(s, { id: 'j3', orgId: 'org1', region: null })).toBe(false)
+      expect(
+        canViewApplication(s, { orgId: 'org1', job: { id: 'j2', orgId: 'org1', region: 'BA' } }),
+      ).toBe(true)
+      expect(
+        canViewApplication(s, { orgId: 'org1', job: { id: 'j9', orgId: 'org1', region: 'BA' } }),
+      ).toBe(false)
+    })
+
+    it('a spread next to a requested id cannot widen the lookup to another assigned job', () => {
+      const s = agency(['j1'])
+      const where = { id: 'j-requested', orgId: 'org1', ...jobScopeWhere(s) }
+      expect(where.id).toBe('j-requested')
+    })
+
+    it('combines with regions (both must hold)', () => {
+      const s = agency(['j1'], ['BA'])
+      expect(jobScopeWhere(s)).toEqual({
+        region: { in: ['BA'] },
+        AND: [{ id: { in: ['j1'] } }],
+      })
+      expect(canViewJob(s, { id: 'j1', orgId: 'org1', region: 'KE' })).toBe(false)
+      expect(canViewJob(s, { id: 'j1', orgId: 'org1', region: 'BA' })).toBe(true)
+    })
+
+    it('fails closed when the caller did not load the job id', () => {
+      const s = agency(['j1'])
+      expect(canViewJob(s, { orgId: 'org1', region: null } as any)).toBe(false)
+    })
+
+    it('assignedJobs only restrict the AGENCY role', () => {
+      const s = scopeFromMembership({
+        userId: 'u1',
+        orgId: 'org1',
+        role: 'RECRUITER',
+        regions: [],
+        assignedJobs: ['j1'],
+      })
+      expect(s.jobIds).toBeUndefined()
+      expect(isUnrestricted(s)).toBe(true)
+    })
+
+    it('an agency stays read-only', () => {
+      const s = agency(['j1'])
+      expect(canManageJob(s, { id: 'j1', orgId: 'org1', region: null })).toBe(false)
+    })
+  })
+
+  it('getMemberScope selects assignedJobs so the AGENCY limit is applied', async () => {
+    const findFirst = prisma.userOrgRole.findFirst as unknown as ReturnType<typeof vi.fn>
+    findFirst.mockResolvedValueOnce({
+      userId: 'u1',
+      orgId: 'org1',
+      role: 'AGENCY',
+      regions: [],
+      assignedJobs: ['j1'],
+    })
+    const s = await getMemberScope('u1', 'org1')
+    expect(s?.jobIds).toEqual(['j1'])
+    expect(findFirst.mock.calls.at(-1)[0].select).toMatchObject({ assignedJobs: true })
+    findFirst.mockClear()
+  })
+
   it('getMemberScope loads the active membership only', async () => {
     const findFirst = prisma.userOrgRole.findFirst as unknown as ReturnType<typeof vi.fn>
     findFirst.mockResolvedValueOnce({

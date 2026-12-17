@@ -17,6 +17,7 @@ import { withCsrfProtection } from '@/lib/csrf'
 import { withRateLimit } from '@/lib/rate-limit'
 import { logger } from '@/lib/logger'
 import { createOrGetAssessmentInvite } from '@/lib/assessment-invite'
+import { jobScopeWhere, scopeFromMembership, MEMBER_SCOPE_SELECT } from '@/lib/auth/member-scope'
 
 export const runtime = 'nodejs'
 
@@ -62,8 +63,8 @@ export const POST = withCsrfProtection<Request>(
 
         // Caller must be a recruiter-level member of the assessment's org.
         const membership = await prisma.userOrgRole.findFirst({
-          where: { userId: session.user.id, orgId: assessment.orgId },
-          select: { role: true },
+          where: { userId: session.user.id, orgId: assessment.orgId, deletedAt: null },
+          select: MEMBER_SCOPE_SELECT,
         })
         if (!membership || !INVITE_ROLES.includes(membership.role)) {
           return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
@@ -81,10 +82,15 @@ export const POST = withCsrfProtection<Request>(
           )
         }
 
-        // If a job is given it must also belong to the same org.
+        // If a job is given it must also belong to the same org — and lie in the
+        // caller's regions / AGENCY jobs (2026-11-A1); out of scope is the same 404.
         if (jobId) {
           const job = await prisma.job.findFirst({
-            where: { id: jobId, orgId: assessment.orgId },
+            where: {
+              id: jobId,
+              orgId: assessment.orgId,
+              ...jobScopeWhere(scopeFromMembership(membership)),
+            },
             select: { id: true },
           })
           if (!job) {
