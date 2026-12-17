@@ -6,6 +6,7 @@ import { Upload, Loader2, CheckCircle2, XCircle, Edit3 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { logger } from '@/lib/logger'
+import { cvParseErrorFromResponse } from '@/lib/cv-parse-failure'
 
 type UploadStatus = 'idle' | 'uploading' | 'parsing' | 'success' | 'error'
 
@@ -16,6 +17,7 @@ interface CVUploadZoneProps {
 
 export function CVUploadZone({ onCVParsed, onManualClick }: CVUploadZoneProps) {
   const t = useTranslations('createCV.upload')
+  const tErr = useTranslations('cvParseErrors')
   const [status, setStatus] = useState<UploadStatus>('idle')
   const [file, setFile] = useState<File | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -90,17 +92,16 @@ export function CVUploadZone({ onCVParsed, onManualClick }: CVUploadZoneProps) {
       })
 
       if (!uploadResponse.ok) {
-        throw new Error(t('error'))
+        throw await cvParseErrorFromResponse(uploadResponse, (r) => tErr(r), t('error'))
       }
 
-      const { rawText, parseMethod } = await uploadResponse.json()
+      const { rawText } = await uploadResponse.json()
 
-      // If no real text could be extracted (e.g. a scanned / image-only PDF), the
-      // server falls back to filename metadata. Sending that to the AI would make it
-      // hallucinate a fake CV — so stop here and show a clear, actionable message.
-      if (parseMethod === 'metadata_fallback' || !rawText || rawText.trim().length < 30) {
+      // Defensive: the upload API answers 422 `reason: 'unreadable'` when no text could
+      // be read (e.g. a scanned / image-only PDF) — never send empty text to the AI.
+      if (!rawText || rawText.trim().length < 50) {
         setStatus('error')
-        setError(`${t('errors.file_no_text_after_ocr')}\n\n${t('hints.scanned_pdf')}`)
+        setError(tErr('unreadable'))
         return
       }
 
@@ -114,8 +115,7 @@ export function CVUploadZone({ onCVParsed, onManualClick }: CVUploadZoneProps) {
       })
 
       if (!parseResponse.ok) {
-        const errorData = await parseResponse.json().catch(() => ({}))
-        throw new Error(errorData.error || t('error'))
+        throw await cvParseErrorFromResponse(parseResponse, (r) => tErr(r), t('error'))
       }
 
       const { parsed } = await parseResponse.json()

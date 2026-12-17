@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/select'
 import { toast } from '@/components/ui/use-toast'
 import { logger } from '@/lib/logger'
+import { cvParseErrorFromResponse } from '@/lib/cv-parse-failure'
 
 // Form schema
 const applicationSchema = z.object({
@@ -189,7 +190,11 @@ export default function ApplyClient({ params }: { params: { id: string; locale: 
       })
 
       if (!uploadResponse.ok) {
-        throw new Error(t('apply.parseErrorDescription'))
+        throw await cvParseErrorFromResponse(
+          uploadResponse,
+          (r) => t(`cvParseErrors.${r}`),
+          t('apply.parseErrorDescription'),
+        )
       }
 
       const { url, rawText, filename, mime, size, hash } = await uploadResponse.json()
@@ -203,7 +208,11 @@ export default function ApplyClient({ params }: { params: { id: string; locale: 
       })
 
       if (!parseResponse.ok) {
-        throw new Error(t('apply.parseErrorDescription'))
+        throw await cvParseErrorFromResponse(
+          parseResponse,
+          (r) => t(`cvParseErrors.${r}`),
+          t('apply.parseErrorDescription'),
+        )
       }
 
       const { parsed, resumeId } = await parseResponse.json()

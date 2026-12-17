@@ -4884,5 +4884,10 @@
       "network": "Serwer jest niedostępny. Sprawdź połączenie i spróbuj ponownie.",
       "failed": "Zapisywanie nie powiodło się. Spróbuj ponownie."
     }
+  },
+  "cvParseErrors": {
+    "unreadable": "Nie udało się odczytać CV — spróbuj pliku PDF z tekstem (nie zeskanowanego obrazu) lub DOCX albo uzupełnij dane ręcznie.",
+    "no_ai_provider": "Automatyczne odczytywanie CV jest obecnie niedostępne. Uzupełnij dane ręcznie lub spróbuj ponownie później.",
+    "ai_failed": "Nie udało się przetworzyć CV. Spróbuj ponownie za chwilę, prześlij je jako DOCX lub uzupełnij dane ręcznie."
   }
 }

@@ -19,6 +19,7 @@ Next.js 14.2.35 (App Router, React 18) · TypeScript 5.3 · Turborepo (yarn 1.22
 
 - **Required:** `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `ENCRYPTION_KEY`, `ANTHROPIC_API_KEY`.
 - **Recommended/optional:** `KV_REST_API_URL` / `KV_REST_API_TOKEN`, `REDIS_URL`, `EMAIL_SERVICE` (`log|resend|sendgrid`), `RESEND_API_KEY` / `SENDGRID_API_KEY`, `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`, `APPLE_ID` / `APPLE_SECRET`, `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET`, `CSRF_SECRET`, `GDPR_ADMIN_EMAIL`, `STORAGE_PROVIDER` (`local|vercel-blob`), `NEXT_PUBLIC_APP_URL`, `PREVIEW_SKIP_EMAIL_VERIFICATION`. Template: `.env.example`.
+- **CV parser (all optional):** `OPENROUTER_API_KEY` (primary provider + vision OCR); model overrides `OPENROUTER_CV_MODEL` (default `google/gemini-2.5-flash-lite`), `ANTHROPIC_CV_MODEL` (fallback, default `claude-opus-5-5`), `ANTHROPIC_FAST_MODEL` (CV summary / JD generator, default `claude-sonnet-5-5`) — defaults live in `packages/ai/src/models.ts`. `ENABLE_OCR=false` disables the Python/Tesseract stage; it is always skipped on Vercel (`VERCEL` set).
 
 ## next.config.js
 

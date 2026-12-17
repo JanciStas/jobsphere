@@ -16,9 +16,9 @@
  */
 
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
-import { securityCheck, verifyMimeType, scanWithClamAV } from '@/lib/antivirus'
+import { securityCheck, verifyMimeType } from '@/lib/antivirus'
 import { parseCV } from '@/lib/cv-parser-pipeline'
-import { CVParseErrorCode, CVParseException } from '@jobsphere/ai'
+import { CVParseException } from '@jobsphere/ai'
 import { POST } from '@/app/api/cv/upload/route'
 import { createMultipartRequest, parseResponse } from '../integration/helpers/api-client'
 import * as JSZip from 'jszip'
@@ -654,12 +654,12 @@ alert('XSS')
 describe('File Upload Attacks - Decompression Bombs', () => {
   it('ATTACK: Nested ZIP bomb (zip in zip)', async () => {
     // Create deeply nested ZIPs
-    let innerZip = new JSZip.default()
+    const innerZip = new JSZip.default()
     innerZip.file('payload.txt', 'X'.repeat(1000))
 
-    let level1 = await innerZip.generateAsync({ type: 'nodebuffer' })
+    const level1 = await innerZip.generateAsync({ type: 'nodebuffer' })
 
-    let outerZip = new JSZip.default()
+    const outerZip = new JSZip.default()
     outerZip.file('inner.zip', level1)
 
     const zipBomb = await outerZip.generateAsync({ type: 'nodebuffer' })
@@ -891,7 +891,12 @@ trailer<</Size 1/Root 1 0 R>>
 
     const response = await POST(request)
 
-    // Should accept valid files even with weird names
-    expect(response.status).toBe(200)
+    // Should accept valid files even with weird names: the file passes every security
+    // check. This minimal PDF carries no text, so the upload API answers with the typed
+    // "unreadable" result (422) instead of a fake metadata CV — not a security rejection.
+    expect([200, 422]).toContain(response.status)
+    if (response.status === 422) {
+      expect(await response.json()).toMatchObject({ reason: 'unreadable' })
+    }
   })
 })

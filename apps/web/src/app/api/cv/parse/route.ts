@@ -8,7 +8,7 @@ import { z } from 'zod'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
-import { extractCvFromText } from '@jobsphere/ai'
+import { parseCvText, isReadableCvText } from '@jobsphere/ai'
 import { addEmbeddingJob } from '@/lib/queue'
 import { logger } from '@/lib/logger'
 import { withRateLimit } from '@/lib/rate-limit'
@@ -16,8 +16,15 @@ import { withCsrfProtection } from '@/lib/csrf'
 import { getOrCreateCandidateForUser, getPersonalCandidateForUser } from '@/lib/identity'
 import { isAllowedCvUrl } from '@/lib/cv-url'
 import { extractedCvToResumeFields } from '@/lib/cv-resume-fields'
+import { CV_PARSE_FAILURE_HTTP, type CvParseFailureReason } from '@/lib/cv-parse-failure'
 
 export const runtime = 'nodejs'
+
+/** Typed failure response — the UI translates `reason` (see lib/cv-parse-failure.ts). */
+function cvParseFailure(reason: CvParseFailureReason, error: string) {
+  const { status, code } = CV_PARSE_FAILURE_HTTP[reason]
+  return NextResponse.json({ success: false, error, code, reason }, { status })
+}
 
 // Validate the request body. rawText is the extracted CV text; the optional
 // file metadata is produced by /api/cv/upload and forwarded by the client so we
@@ -51,13 +58,8 @@ export const POST = withCsrfProtection(
 
         const { rawText, fileUrl, filename, mime, size, hash } = validation.data
 
-        if (rawText.length < 20) {
-          return NextResponse.json(
-            {
-              error: `Invalid CV text - too short (${rawText.length} characters, minimum 20 required)`,
-            },
-            { status: 400 },
-          )
+        if (!isReadableCvText(rawText)) {
+          return cvParseFailure('unreadable', 'CV text is too short or not readable')
         }
 
         // SSRF guard (F1): the file reference is later fetched server-side by the CV
@@ -73,32 +75,23 @@ export const POST = withCsrfProtection(
         const acceptLanguage = request.headers.get('accept-language')
         const locale = acceptLanguage?.split(',')[0]?.split('-')[0] || 'en'
 
-        // 4. Parse CV with AI (OpenRouter Gemini Flash or Claude fallback)
-        const openRouterKey = process.env.OPENROUTER_API_KEY
-        const anthropicKey = process.env.ANTHROPIC_API_KEY
-
-        if (!openRouterKey && !anthropicKey) {
-          return NextResponse.json({ error: 'AI service not configured' }, { status: 500 })
-        }
-
-        const extractedCV = await extractCvFromText(rawText, {
-          openRouterApiKey: openRouterKey,
-          apiKey: anthropicKey,
-          model: openRouterKey ? 'google/gemini-2.5-flash-lite' : 'claude-opus-4-20250514',
+        // 4. Parse CV with AI (OpenRouter primary, Claude fallback; model ids are central
+        // in packages/ai/src/models.ts and overridable via OPENROUTER_CV_MODEL /
+        // ANTHROPIC_CV_MODEL). An empty / unreadable extraction is a typed failure —
+        // never a silent "success" with an empty CV.
+        const result = await parseCvText(rawText, {
+          openRouterApiKey: process.env.OPENROUTER_API_KEY,
+          apiKey: process.env.ANTHROPIC_API_KEY,
           locale,
+          logger,
         })
 
-        // Detect an empty/garbage extraction so we don't silently report success on
-        // a CV the AI couldn't read (the caller surfaces extractionEmpty).
-        const extractionEmpty =
-          !extractedCV.summary &&
-          !extractedCV.personal?.fullName &&
-          !(Array.isArray(extractedCV.experiences) && extractedCV.experiences.length > 0) &&
-          !(Array.isArray(extractedCV.education) && extractedCV.education.length > 0) &&
-          !(Array.isArray(extractedCV.skills) && extractedCV.skills.length > 0)
-        if (extractionEmpty) {
-          logger.warn('CV extraction produced no usable fields', { textLength: rawText.length })
+        if (!result.ok) {
+          logger.warn('CV extraction failed', { reason: result.reason, errors: result.errors })
+          return cvParseFailure(result.reason, 'Failed to parse CV')
         }
+
+        const extractedCV = result.cv
 
         // 5. If user is logged in, save to database
         if (session?.user?.id) {
@@ -243,7 +236,7 @@ export const POST = withCsrfProtection(
             success: true,
             parsed: extractedCV,
             sectionsCreated: sections.length,
-            extractionEmpty,
+            extractionEmpty: false,
           })
         }
 
@@ -251,7 +244,7 @@ export const POST = withCsrfProtection(
         return NextResponse.json({
           success: true,
           parsed: extractedCV,
-          extractionEmpty,
+          extractionEmpty: false,
           anonymous: true,
         })
       } catch (error) {

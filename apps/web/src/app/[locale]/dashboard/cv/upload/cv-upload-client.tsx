@@ -11,12 +11,14 @@ import { useParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Upload, FileText, Loader2, CheckCircle2, XCircle } from 'lucide-react'
 import { logger } from '@/lib/logger'
+import { cvParseErrorFromResponse } from '@/lib/cv-parse-failure'
 
 type UploadStatus = 'idle' | 'uploading' | 'parsing' | 'success' | 'error'
 
 export default function CVUploadClient() {
   const router = useRouter()
   const t = useTranslations('cvUpload')
+  const tErr = useTranslations('cvParseErrors')
   const params = useParams()
   const locale = (params?.locale as string) || 'sk'
   const [status, setStatus] = useState<UploadStatus>('idle')
@@ -67,7 +69,7 @@ export default function CVUploadClient() {
       })
 
       if (!uploadResponse.ok) {
-        throw new Error(t('uploadFailed'))
+        throw await cvParseErrorFromResponse(uploadResponse, (r) => tErr(r), t('uploadFailed'))
       }
 
       const { url, rawText, filename, mime, size, hash } = await uploadResponse.json()
@@ -83,10 +85,11 @@ export default function CVUploadClient() {
       })
 
       if (!parseResponse.ok) {
-        throw new Error(t('parseFailed'))
+        throw await cvParseErrorFromResponse(parseResponse, (r) => tErr(r), t('parseFailed'))
       }
 
-      const { cvId: newCvId } = await parseResponse.json()
+      // The parse API returns the created Resume as `resumeId` (there is no `cvId`).
+      const { resumeId: newCvId } = await parseResponse.json()
 
       // 3. Success - redirect to edit page
       setStatus('success')
