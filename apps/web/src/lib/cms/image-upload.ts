@@ -22,15 +22,29 @@ export function sniffImageType(bytes: Uint8Array): AllowedType | null {
   return null
 }
 
-export type ImageUploadResult =
-  | { ok: true; url: string }
-  | { ok: false; status: 400; code: 'no_file' | 'invalid_type' | 'too_large'; error: string }
+export type ImageValidationError = {
+  ok: false
+  status: 400
+  code: 'no_file' | 'invalid_type' | 'too_large'
+  error: string
+}
+
+export type ImageUploadResult = { ok: true; url: string } | ImageValidationError
+
+/** A file that passed {@link validateCmsImage}: its bytes and the sniffed type. */
+export interface ValidatedImage {
+  bytes: Uint8Array
+  type: AllowedType
+  ext: 'jpg' | 'png' | 'webp'
+}
 
 /**
- * Validate `file` and store it publicly in Vercel Blob under `folder/`.
- * Throws only on storage failure (caller maps it to 500).
+ * Validate `file` (size, magic bytes, declared type) without storing anything, so a
+ * caller can spend a quota only on uploads that will actually be stored.
  */
-export async function storeCmsImage(file: unknown, folder: string): Promise<ImageUploadResult> {
+export async function validateCmsImage(
+  file: unknown,
+): Promise<{ ok: true; image: ValidatedImage } | ImageValidationError> {
   if (!(file instanceof Blob) || file.size === 0) {
     return { ok: false, status: 400, code: 'no_file', error: 'No file provided' }
   }
@@ -48,11 +62,30 @@ export async function storeCmsImage(file: unknown, folder: string): Promise<Imag
     }
   }
   const ext = type === 'image/jpeg' ? 'jpg' : type === 'image/png' ? 'png' : 'webp'
-  const blob = await put(`${folder}/${Date.now()}.${ext}`, new Blob([bytes], { type }), {
-    access: 'public',
-    addRandomSuffix: true,
-    contentType: type,
-    token: process.env.BLOB_READ_WRITE_TOKEN,
-  })
-  return { ok: true, url: blob.url }
+  return { ok: true, image: { bytes, type, ext } }
+}
+
+/** Store an already validated image publicly in Vercel Blob under `folder/`; returns its URL. */
+export async function putCmsImage(image: ValidatedImage, folder: string): Promise<string> {
+  const blob = await put(
+    `${folder}/${Date.now()}.${image.ext}`,
+    new Blob([image.bytes as BlobPart], { type: image.type }),
+    {
+      access: 'public',
+      addRandomSuffix: true,
+      contentType: image.type,
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    },
+  )
+  return blob.url
+}
+
+/**
+ * Validate `file` and store it publicly in Vercel Blob under `folder/`.
+ * Throws only on storage failure (caller maps it to 500).
+ */
+export async function storeCmsImage(file: unknown, folder: string): Promise<ImageUploadResult> {
+  const validated = await validateCmsImage(file)
+  if (!validated.ok) return validated
+  return { ok: true, url: await putCmsImage(validated.image, folder) }
 }

@@ -18,7 +18,7 @@ const APP = {
   orgId: 'org-1',
   deletedAt: null,
   candidate: { userId: 'cand-user' },
-  job: { orgId: 'org-1', region: 'BA' },
+  job: { id: 'job-1', orgId: 'org-1', region: 'BA' },
 }
 
 beforeEach(() => {
@@ -77,6 +77,26 @@ describe('canAccessApplicationChat', () => {
       regions: ['BA', 'TT'],
     })
     expect(await canAccessApplicationChat('recruiter', 'app-1')).toMatchObject({ side: 'org' })
+  })
+
+  it('2026-11-A1: an AGENCY with assignedJobs only reaches chats of those jobs', async () => {
+    const agency = (assignedJobs: string[]) => ({
+      userId: 'agency',
+      orgId: 'org-1',
+      role: 'AGENCY',
+      regions: [],
+      assignedJobs,
+    })
+    p.userOrgRole.findFirst.mockResolvedValue(agency(['job-9']))
+    expect(await canAccessApplicationChat('agency', 'app-1')).toBeNull()
+    expect(p.userOrgRole.findFirst.mock.calls[0][0].select).toMatchObject({ assignedJobs: true })
+    expect(p.application.findUnique.mock.calls[0][0].select.job.select).toMatchObject({ id: true })
+
+    p.userOrgRole.findFirst.mockResolvedValue(agency(['job-1']))
+    expect(await canAccessApplicationChat('agency', 'app-1')).toMatchObject({ side: 'org' })
+
+    p.userOrgRole.findFirst.mockResolvedValue(agency([]))
+    expect(await canAccessApplicationChat('agency', 'app-1')).toMatchObject({ side: 'org' })
   })
 
   it('rejects a member of another org', async () => {

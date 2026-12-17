@@ -12,6 +12,7 @@ import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { requireAuth } from '@/lib/api-helpers'
 import { prisma } from '@/lib/prisma'
+import { applicationScopeWhere, getMemberScope, taskScopeWhere } from '@/lib/auth/member-scope'
 import { logger } from '@/lib/logger'
 import { notify } from '@/lib/notifications'
 import { handleApiError } from '@/lib/errors'
@@ -42,9 +43,15 @@ export const GET = withRateLimit(
       const applicationId = searchParams.get('applicationId') ?? undefined
       const candidateId = searchParams.get('candidateId') ?? undefined
 
+      // 2026-11-A1: a task anchored to an application outside the caller's regions /
+      // AGENCY jobs would leak that application's job title through the include below.
+      const scope = await getMemberScope(userId, orgId)
+      if (!scope) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+
       const tasks = await prisma.task.findMany({
         where: {
           orgId,
+          ...taskScopeWhere(scope),
           ...(status && (TASK_STATUSES as readonly string[]).includes(status) ? { status } : {}),
           ...(mine ? { assigneeId: userId } : {}),
           ...(applicationId ? { applicationId } : {}),
@@ -79,9 +86,13 @@ export const POST = withCsrfProtection(
         // the whole organisation, so an application id from another tenant would
         // leak that application's job title through the list endpoint above.
         if (data.applicationId) {
-          const application = await prisma.application.findFirst({
-            where: { id: data.applicationId, orgId },
-          })
+          // 2026-11-A1: also inside the caller's regions / AGENCY jobs — out of scope = 404.
+          const scope = await getMemberScope(userId, orgId)
+          const application = scope
+            ? await prisma.application.findFirst({
+                where: { id: data.applicationId, orgId, ...applicationScopeWhere(scope) },
+              })
+            : null
           if (!application) {
             return NextResponse.json({ error: 'Application not found' }, { status: 404 })
           }

@@ -18,6 +18,7 @@ import { CMS_NOT_MIGRATED, isCmsTableMissing } from '@/lib/cms/safe'
 import { CMS_LOCALES } from '@/lib/cms/constants'
 import { resolveCareerEmployer } from '@/lib/career/employer-context'
 import { careerPagePath } from '@/lib/career/media'
+import { deleteReplacedCareerBlobs } from '@/lib/career/blob-cleanup'
 import {
   CAREER_PAGE_DEFAULTS,
   careerAuditSnapshot,
@@ -108,6 +109,10 @@ export const PUT = withCsrfProtection(
         })
 
         revalidatePublicPages(slug, orgId)
+
+        // 2026-11-C1: images of this org the save replaced or removed are deleted from
+        // Blob (only under career/<orgId>/; best effort, never fails the save).
+        if (previous) await deleteReplacedCareerBlobs(previous, page, orgId)
 
         return NextResponse.json({ page: pickCareerFields(page), exists: true, slug })
       } catch (error) {

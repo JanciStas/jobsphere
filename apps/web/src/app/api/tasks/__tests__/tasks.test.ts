@@ -191,6 +191,80 @@ describe('completing and reopening', () => {
   })
 })
 
+describe('member scope (2026-11-A1: regions + AGENCY assignedJobs)', () => {
+  const regional = { userId: ME, orgId: ORG, role: 'RECRUITER', regions: ['BA'], assignedJobs: [] }
+  const agency = { userId: ME, orgId: ORG, role: 'AGENCY', regions: [], assignedJobs: ['job-1'] }
+
+  it('looks the anchored application up inside the region scope and 404s outside it', async () => {
+    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue(regional)
+    ;(prisma.application.findFirst as any).mockResolvedValue(null)
+
+    const res = await POST(json(listUrl, 'POST', { title: 'x', applicationId: 'app-ke' }))
+
+    expect(res.status).toBe(404)
+    expect(prisma.task.create).not.toHaveBeenCalled()
+    expect((prisma.application.findFirst as any).mock.calls[0][0].where).toEqual({
+      id: 'app-ke',
+      orgId: ORG,
+      job: { region: { in: ['BA'] } },
+    })
+  })
+
+  it('limits an AGENCY to the applications of its assigned jobs', async () => {
+    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue(agency)
+    ;(prisma.application.findFirst as any).mockResolvedValue(null)
+
+    const res = await POST(json(listUrl, 'POST', { title: 'x', applicationId: 'app-other' }))
+
+    expect(res.status).toBe(404)
+    expect((prisma.application.findFirst as any).mock.calls[0][0].where).toEqual({
+      id: 'app-other',
+      orgId: ORG,
+      job: { AND: [{ id: { in: ['job-1'] } }] },
+    })
+  })
+
+  it('lists only unanchored tasks and tasks of in-scope applications', async () => {
+    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue(regional)
+
+    await GET(new Request(listUrl))
+
+    const where = (prisma.task.findMany as any).mock.calls[0][0].where
+    expect(where.orgId).toBe(ORG)
+    expect(where.OR).toEqual([
+      { applicationId: null },
+      { application: { job: { region: { in: ['BA'] } } } },
+    ])
+  })
+
+  it('an unrestricted member keeps the plain org-wide list', async () => {
+    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue({ ...regional, role: 'ORG_ADMIN' })
+
+    await GET(new Request(listUrl))
+
+    expect((prisma.task.findMany as any).mock.calls[0][0].where.OR).toBeUndefined()
+  })
+
+  it.each([
+    ['PATCH', () => PATCH(json(oneUrl, 'PATCH', { title: 'x' }), ctx)],
+    ['DELETE', () => DELETE(json(oneUrl, 'DELETE'), ctx)],
+  ] as const)('%s only finds a task inside the member scope', async (_m, invoke) => {
+    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue(regional)
+    ;(prisma.task.findFirst as any).mockResolvedValue(null)
+
+    const res = await invoke()
+
+    expect(res.status).toBe(404)
+    expect((prisma.task.findFirst as any).mock.calls[0][0].where).toEqual({
+      id: 'task-1',
+      orgId: ORG,
+      OR: [{ applicationId: null }, { application: { job: { region: { in: ['BA'] } } } }],
+    })
+    expect(prisma.task.update).not.toHaveBeenCalled()
+    expect(prisma.task.delete).not.toHaveBeenCalled()
+  })
+})
+
 describe('tenant boundary on a single task', () => {
   it.each([
     ['PATCH', () => PATCH(json(oneUrl, 'PATCH', { title: 'x' }), ctx)],

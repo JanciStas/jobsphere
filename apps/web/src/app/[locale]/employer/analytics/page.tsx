@@ -87,9 +87,18 @@ export default async function AnalyticsPage({
   // 2026-11-A1: a regional member's numbers cover their regions only.
   const scope = scopeFromMembership(membership)
   const orgScope = { orgId, ...applicationScopeWhere(scope) }
+  // Same rule as applicationScopeWhere: regions and/or an AGENCY's assigned jobs.
   const regionSql = isUnrestricted(scope)
     ? Prisma.empty
-    : Prisma.sql`AND "jobId" IN (SELECT "id" FROM "Job" WHERE "orgId" = ${orgId} AND "region" IN (${Prisma.join(scope.regions)}))`
+    : Prisma.sql`AND "jobId" IN (SELECT "id" FROM "Job" WHERE "orgId" = ${orgId}${
+        scope.regions.length > 0
+          ? Prisma.sql` AND "region" IN (${Prisma.join(scope.regions)})`
+          : Prisma.empty
+      }${
+        scope.jobIds && scope.jobIds.length > 0
+          ? Prisma.sql` AND "id" IN (${Prisma.join(scope.jobIds)})`
+          : Prisma.empty
+      })`
 
   // ── DB-side aggregations — no full row scan in JS ──────────────────────────
 

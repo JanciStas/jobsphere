@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import { TEAM_ADMIN_ROLE } from '@/lib/auth/member-scope'
 import { withCsrfProtection } from '@/lib/csrf'
 import { withRateLimit } from '@/lib/rate-limit'
 import { logger } from '@/lib/logger'
@@ -30,6 +31,10 @@ async function loadBranchInOrg(
   const userOrgRole = await resolveActiveMembership(userId, activeOrgId)
   if (!userOrgRole) {
     return { ok: false, status: 404, error: 'Organization not found' }
+  }
+  // 2026-11-A1: only the main recruiter (ORG_ADMIN) edits or deletes branches.
+  if (userOrgRole.role !== TEAM_ADMIN_ROLE) {
+    return { ok: false, status: 403, error: 'Forbidden' }
   }
 
   const branch = await prisma.branch.findUnique({ where: { id: branchId } })

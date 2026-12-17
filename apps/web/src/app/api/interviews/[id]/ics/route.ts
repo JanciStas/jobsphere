@@ -12,7 +12,11 @@
 
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
-import { canViewApplication, scopeFromMembership } from '@/lib/auth/member-scope'
+import {
+  canViewApplication,
+  scopeFromMembership,
+  MEMBER_SCOPE_SELECT,
+} from '@/lib/auth/member-scope'
 import { prisma } from '@/lib/prisma'
 import { logger } from '@/lib/logger'
 import { withRateLimit } from '@/lib/rate-limit'
@@ -51,6 +55,7 @@ export const GET = withRateLimit(
               orgId: true,
               job: {
                 select: {
+                  id: true,
                   title: true,
                   orgId: true,
                   region: true,
@@ -76,7 +81,7 @@ export const GET = withRateLimit(
             deletedAt: null,
             organization: { deletedAt: null },
           },
-          select: { userId: true, orgId: true, role: true, regions: true },
+          select: MEMBER_SCOPE_SELECT,
         })
         // Regional recruiters only get interviews for jobs in their kraje.
         isOrgMember =

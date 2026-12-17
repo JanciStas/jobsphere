@@ -11,7 +11,11 @@
  * be indistinguishable from one that does not exist.
  */
 
-import { canViewApplication, scopeFromMembership } from '@/lib/auth/member-scope'
+import {
+  canViewApplication,
+  scopeFromMembership,
+  MEMBER_SCOPE_SELECT,
+} from '@/lib/auth/member-scope'
 import { prisma } from '@/lib/prisma'
 
 export type ChatSide = 'candidate' | 'org'
@@ -39,7 +43,7 @@ export async function canAccessApplicationChat(
       orgId: true,
       deletedAt: true,
       candidate: { select: { userId: true } },
-      job: { select: { orgId: true, region: true } },
+      job: { select: { id: true, orgId: true, region: true } },
     },
   })
   if (!application || application.deletedAt) return null
@@ -58,7 +62,7 @@ export async function canAccessApplicationChat(
       deletedAt: null,
       organization: { deletedAt: null },
     },
-    select: { userId: true, orgId: true, role: true, regions: true },
+    select: MEMBER_SCOPE_SELECT,
   })
   if (!membership) return null
 

@@ -4,7 +4,11 @@
  */
 
 import { Prisma } from '@prisma/client'
-import { applicationScopeWhere, scopeFromMembership } from '@/lib/auth/member-scope'
+import {
+  applicationScopeWhere,
+  scopeFromMembership,
+  MEMBER_SCOPE_SELECT,
+} from '@/lib/auth/member-scope'
 import { prisma } from '@/lib/prisma'
 import { logger } from '@/lib/logger'
 import { canAccessApplicationChat, type ChatSide } from './access'
@@ -86,6 +90,12 @@ export async function unreadCounts(
               OR cardinality(COALESCE(u."regions", ARRAY[]::text[])) = 0
               OR UPPER(TRIM(jb."region")) = ANY(u."regions")
             )
+            -- AGENCY with assignedJobs: only those jobs (2026-11-A1)
+            AND (
+              u."role" <> 'AGENCY'
+              OR cardinality(COALESCE(u."assignedJobs", ARRAY[]::text[])) = 0
+              OR jb."id" = ANY(u."assignedJobs")
+            )
         )
       )
       ${filter}
@@ -123,7 +133,7 @@ async function portalOrgFilters(
 ): Promise<Prisma.ConversationWhereInput[]> {
   const memberships = await prisma.userOrgRole.findMany({
     where: { userId, deletedAt: null, organization: { deletedAt: null } },
-    select: { userId: true, orgId: true, role: true, regions: true },
+    select: MEMBER_SCOPE_SELECT,
   })
   return memberships
     .filter((m) => (portal === 'agency' ? m.role === 'AGENCY' : m.role !== 'AGENCY'))

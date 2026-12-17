@@ -37,7 +37,7 @@ const { prismaMock } = vi.hoisted(() => {
 })
 vi.mock('@/lib/prisma', () => ({ prisma: prismaMock }))
 
-import { POST } from '../route'
+import { GET, POST } from '../route'
 import { PATCH, DELETE } from '../[branchId]/route'
 import { prisma } from '@/lib/prisma'
 
@@ -45,14 +45,50 @@ function req(body: unknown) {
   return { json: async () => body } as any
 }
 
+describe('GET /api/organizations/current/branches', () => {
+  it('lists branches for any member — the interview dialog uses them as locations', async () => {
+    vi.clearAllMocks()
+    auth.mockResolvedValue({ user: { id: 'user-1' } })
+    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({
+      orgId: 'org-1',
+      role: 'RECRUITER',
+    } as any)
+    vi.mocked(prisma.branch.findMany).mockResolvedValue([{ id: 'branch-1' }] as any)
+
+    const res = await (GET as any)(
+      new Request('http://localhost/api/organizations/current/branches'),
+    )
+
+    expect(res.status).toBe(200)
+    const arg = vi.mocked(prisma.branch.findMany).mock.calls[0][0] as any
+    expect(arg.where).toMatchObject({ orgId: 'org-1', deletedAt: null })
+  })
+})
+
 describe('POST /api/organizations/current/branches', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     auth.mockResolvedValue({ user: { id: 'user-1' } })
-    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({ orgId: 'org-1' } as any)
+    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({
+      orgId: 'org-1',
+      role: 'ORG_ADMIN',
+    } as any)
     vi.mocked(prisma.branch.create).mockResolvedValue({ id: 'branch-1', isPrimary: false } as any)
     vi.mocked(prisma.branch.updateMany).mockResolvedValue({ count: 0 } as any)
   })
+
+  it.each(['RECRUITER', 'SUB_HR', 'HIRING_MANAGER', 'AGENCY'])(
+    'returns 403 for a %s (branches are managed by the ORG_ADMIN only — 2026-11-A1)',
+    async (role) => {
+      vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({ orgId: 'org-1', role } as any)
+
+      const res = await POST(req({ name: 'HQ' }))
+
+      expect(res.status).toBe(403)
+      expect(prisma.branch.create).not.toHaveBeenCalled()
+      expect(prisma.branch.updateMany).not.toHaveBeenCalled()
+    },
+  )
 
   it('returns 401 without a session and never writes', async () => {
     auth.mockResolvedValueOnce(null)
@@ -97,7 +133,10 @@ describe('PATCH/DELETE /api/organizations/current/branches/[branchId]', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     auth.mockResolvedValue({ user: { id: 'user-1' } })
-    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({ orgId: 'org-1' } as any)
+    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({
+      orgId: 'org-1',
+      role: 'ORG_ADMIN',
+    } as any)
     vi.mocked(prisma.branch.findUnique).mockResolvedValue({
       id: 'branch-1',
       orgId: 'org-1',
@@ -106,6 +145,21 @@ describe('PATCH/DELETE /api/organizations/current/branches/[branchId]', () => {
     vi.mocked(prisma.branch.update).mockResolvedValue({ id: 'branch-1' } as any)
     vi.mocked(prisma.branch.updateMany).mockResolvedValue({ count: 0 } as any)
   })
+
+  it.each(['RECRUITER', 'HIRING_MANAGER', 'AGENCY'])(
+    'PATCH and DELETE return 403 for a %s in the same org (2026-11-A1)',
+    async (role) => {
+      vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({ orgId: 'org-1', role } as any)
+
+      const patch = await PATCH(req({ name: 'New' }), ctx as any)
+      const del = await DELETE(req({}), ctx as any)
+
+      expect(patch.status).toBe(403)
+      expect(del.status).toBe(403)
+      expect(prisma.branch.update).not.toHaveBeenCalled()
+      expect(prisma.branch.updateMany).not.toHaveBeenCalled()
+    },
+  )
 
   it('PATCH returns 401 without a session', async () => {
     auth.mockResolvedValueOnce(null)
