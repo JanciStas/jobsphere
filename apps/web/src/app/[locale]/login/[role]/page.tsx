@@ -32,9 +32,12 @@ export default async function LoginRolePage({ params, searchParams }: Props) {
   const rawError = sp.error
   const error = Array.isArray(rawError) ? rawError[0] : rawError
   const rawCallback = sp.callbackUrl
+  // A callback into another portal's area (e.g. the candidate /dashboard while signing in as
+  // employer) is dropped, so the chosen portal's home wins.
   const callbackUrl = safeCallbackPath(
     Array.isArray(rawCallback) ? rawCallback[0] : rawCallback,
     locale,
+    role,
   )
 
   if (role === 'admin') {

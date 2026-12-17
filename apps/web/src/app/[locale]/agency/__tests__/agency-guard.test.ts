@@ -48,6 +48,12 @@ describe('requireAgency guard', () => {
     expect(await redirectTarget()).toBe('/sk/dashboard')
   })
 
+  it('global admin without membership -> /admin, never the candidate dashboard', async () => {
+    mocked(auth).mockResolvedValue({ user: { id: 'u1', isGlobalAdmin: true } })
+    mocked(prisma.userOrgRole.findMany).mockResolvedValue([])
+    expect(await redirectTarget()).toBe('/sk/admin')
+  })
+
   it('agency member gets their agency org', async () => {
     mocked(auth).mockResolvedValue({ user: { id: 'u1' } })
     mocked(prisma.userOrgRole.findMany).mockResolvedValue([

@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { homeWithoutOrganization, portalHome } from '@/lib/portal'
 
 export interface AgencyContext {
   userId: string
@@ -11,7 +12,8 @@ export interface AgencyContext {
 /**
  * Server-side guard for the agency area (also callable from pages, as layouts
  * cannot hand data to their children). Anonymous -> agency login; employer
- * members -> /employer; everybody else (candidates, freelancers) -> /dashboard.
+ * members -> /employer; everybody else -> their own area (admin -> /admin, freelancer ->
+ * /freelancer/dashboard, candidate -> /dashboard).
  */
 export async function requireAgency(locale: string): Promise<AgencyContext> {
   const session = await auth()
@@ -27,7 +29,11 @@ export async function requireAgency(locale: string): Promise<AgencyContext> {
   })
   const agencyOrgs = memberships.filter((m) => m.role === 'AGENCY')
   if (agencyOrgs.length === 0) {
-    redirect(memberships.length > 0 ? `/${locale}/employer` : `/${locale}/dashboard`)
+    redirect(
+      memberships.length > 0
+        ? portalHome('employer', locale)
+        : homeWithoutOrganization(session.user, locale),
+    )
   }
 
   const active = agencyOrgs.find((m) => m.orgId === session.user.orgId)

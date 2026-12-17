@@ -389,6 +389,23 @@ describe('Email Service', () => {
       expect(html).not.toContain('<script>')
     })
 
+    it('CTA links carry a locale and the right area (candidate vs employer)', () => {
+      const received = getApplicationReceivedEmail('Alice', 'Dev', 'ACME', {
+        applicationId: 'app1',
+        locale: 'en',
+      })
+      expect(received).toMatch(/href="[^"]*\/en\/dashboard\/applications\/app1"/)
+
+      const fallback = getApplicationReceivedEmail('Alice', 'Dev', 'ACME')
+      expect(fallback).toMatch(/href="[^"]*\/sk\/dashboard"/)
+
+      const employer = getNewApplicationEmail('Bob', 'Alice', 'Dev', 'app1', 'de')
+      expect(employer).toMatch(/href="[^"]*\/de\/employer\/applicants\/app1"/)
+
+      const status = getApplicationStatusChangeEmail('Alice', 'Dev', 'REVIEWING', 'app1', 'xx')
+      expect(status).toMatch(/href="[^"]*\/sk\/dashboard\/applications\/app1"/)
+    })
+
     it('escapes malicious candidateName in getApplicationStatusChangeEmail', () => {
       const html = getApplicationStatusChangeEmail(
         '"><svg/onload=alert(1)>',

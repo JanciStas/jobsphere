@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { SHORT_DATE } from '@/lib/formats'
+import { homeWithoutOrganization } from '@/lib/portal'
 import {
   Plus,
   Briefcase,
@@ -126,7 +127,10 @@ export default async function EmployerDashboardPage({ params }: { params: { loca
           </CardHeader>
           <CardContent>
             <Button asChild className="w-full">
-              <Link href={`/${params.locale}/dashboard`}>{t('backToDashboard')}</Link>
+              {/* No usable membership: the user's own (non-org) area, never a stale org portal. */}
+              <Link href={homeWithoutOrganization(session.user, params.locale)}>
+                {t('backToDashboard')}
+              </Link>
             </Button>
           </CardContent>
         </Card>

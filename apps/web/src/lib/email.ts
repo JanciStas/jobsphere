@@ -1,6 +1,7 @@
 import { logger } from './logger'
 import { prisma } from './prisma'
 import { unsubscribeFooterHtml } from './unsubscribe'
+import { locales as emailLocales, defaultLocale as defaultEmailLocale } from '@/config/i18n'
 import { Resend as ResendClient } from 'resend'
 
 interface EmailData {
@@ -280,14 +281,36 @@ export async function sendStatusChangeEmail(params: {
  * Email templates
  */
 
+/**
+ * Absolute in-app link for an e-mail CTA. Every page lives under a `[locale]` segment, so a
+ * locale-less link (`/dashboard`) only worked through a middleware redirect that dropped the
+ * deep link. Unknown locales fall back to the default one.
+ */
+export function emailAppLink(path: string, locale?: string | null): string {
+  const safeLocale =
+    locale && (emailLocales as readonly string[]).includes(locale) ? locale : defaultEmailLocale
+  const base = process.env.NEXT_PUBLIC_APP_URL ?? ''
+  return `${base}/${safeLocale}${path.startsWith('/') ? path : `/${path}`}`
+}
+
 export function getApplicationReceivedEmail(
   candidateName: string,
   jobTitle: string,
   companyName: string,
+  options: { applicationId?: string; locale?: string | null } = {},
 ): string {
   const safeCandidateName = escapeHtml(candidateName)
   const safeJobTitle = escapeHtml(jobTitle)
   const safeCompanyName = escapeHtml(companyName)
+  // The candidate's own application detail (falls back to the candidate dashboard).
+  const viewHref = escapeHtml(
+    emailAppLink(
+      options.applicationId
+        ? `/dashboard/applications/${encodeURIComponent(options.applicationId)}`
+        : '/dashboard',
+      options.locale,
+    ),
+  )
   return `
     <!DOCTYPE html>
     <html>
@@ -312,7 +335,7 @@ export function getApplicationReceivedEmail(
             <p>Thank you for applying to <strong>${safeJobTitle}</strong> at <strong>${safeCompanyName}</strong>.</p>
             <p>We have received your application and our team will review it shortly. You will hear from us within 5 business days.</p>
             <p>In the meantime, you can track your application status in your dashboard:</p>
-            <a href="${process.env.NEXT_PUBLIC_APP_URL}/dashboard" class="button">View Application</a>
+            <a href="${viewHref}" class="button">View Application</a>
             <p>Good luck!</p>
             <p>Best regards,<br>The JobSphere Team</p>
           </div>
@@ -330,12 +353,15 @@ export function getNewApplicationEmail(
   candidateName: string,
   jobTitle: string,
   applicationId: string,
+  locale?: string | null,
 ): string {
   const safeEmployerName = escapeHtml(employerName)
   const safeCandidateName = escapeHtml(candidateName)
   const safeJobTitle = escapeHtml(jobTitle)
-  // applicationId is an internal UUID — escape defensively
-  const safeApplicationId = escapeHtml(applicationId)
+  // applicationId is an internal id — encoded for the URL and escaped for the attribute
+  const reviewHref = escapeHtml(
+    emailAppLink(`/employer/applicants/${encodeURIComponent(applicationId)}`, locale),
+  )
   return `
     <!DOCTYPE html>
     <html>
@@ -360,7 +386,7 @@ export function getNewApplicationEmail(
             <p>You have received a new application for <strong>${safeJobTitle}</strong>.</p>
             <p><strong>Candidate:</strong> ${safeCandidateName}</p>
             <p>Review the application and respond to the candidate:</p>
-            <a href="${process.env.NEXT_PUBLIC_APP_URL}/employer/applicants/${safeApplicationId}" class="button">Review Application</a>
+            <a href="${reviewHref}" class="button">Review Application</a>
             <p>Best regards,<br>The JobSphere Team</p>
           </div>
           <div class="footer">
@@ -444,6 +470,7 @@ export function getApplicationStatusChangeEmail(
   jobTitle: string,
   status: string,
   applicationId: string,
+  locale?: string | null,
 ): string {
   const statusMessages: Record<string, string> = {
     REVIEWING: 'Your application is now being reviewed by our team.',
@@ -456,8 +483,10 @@ export function getApplicationStatusChangeEmail(
   const safeCandidateName = escapeHtml(candidateName)
   const safeJobTitle = escapeHtml(jobTitle)
   const safeStatus = escapeHtml(status)
-  // applicationId is an internal UUID — escape defensively
-  const safeApplicationId = escapeHtml(applicationId)
+  // applicationId is an internal id — encoded for the URL and escaped for the attribute
+  const viewHref = escapeHtml(
+    emailAppLink(`/dashboard/applications/${encodeURIComponent(applicationId)}`, locale),
+  )
   // statusMessages values are hardcoded strings — no escaping needed
   const statusMessage = statusMessages[status] || 'Your application status has changed.'
 
@@ -485,7 +514,7 @@ export function getApplicationStatusChangeEmail(
             <p>Your application for <strong>${safeJobTitle}</strong> has been updated.</p>
             <p><strong>Status:</strong> ${safeStatus}</p>
             <p>${statusMessage}</p>
-            <a href="${process.env.NEXT_PUBLIC_APP_URL}/dashboard/applications/${safeApplicationId}" class="button">View Application</a>
+            <a href="${viewHref}" class="button">View Application</a>
             <p>Best regards,<br>The JobSphere Team</p>
           </div>
           <div class="footer">

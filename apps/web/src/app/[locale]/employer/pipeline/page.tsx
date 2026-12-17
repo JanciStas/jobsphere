@@ -49,7 +49,7 @@ export default async function PipelinePage({
 
   const userOrgRole = await resolveActiveMembership(session.user.id, session.user.activeOrgId)
   if (!userOrgRole) {
-    redirect(`/${params.locale}/dashboard`)
+    redirect(`/${params.locale}/employer`)
   }
 
   const orgId = userOrgRole.orgId

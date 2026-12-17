@@ -98,3 +98,78 @@ export function portalForPath(pathWithoutLocale: string): Portal | null {
     return 'candidate'
   return null
 }
+
+// ---------------------------------------------------------------------------
+// Landing-area decisions
+// ---------------------------------------------------------------------------
+
+/** Live (DB-derived) identity used to decide who may stay in the candidate area. */
+export interface CandidateAreaIdentity {
+  orgRoles: readonly string[]
+  hasCandidate: boolean
+  isGlobalAdmin?: boolean
+  /** Role of the session's active org — decides employer vs. agency for dual members. */
+  activeRole?: string | null
+}
+
+/**
+ * `/dashboard/**` is the candidate area. An employer, agency or global-admin account that has
+ * no candidate profile has nothing to do there, so it is sent to its own portal home (same
+ * precedence as `describeAccount` in components/layout/header.tsx: admin > agency > employer).
+ * Dual-role users WITH a candidate profile keep access. Returns the redirect target, or null
+ * when the user may stay.
+ */
+export function candidateAreaRedirect(
+  identity: CandidateAreaIdentity,
+  locale: string,
+): string | null {
+  if (identity.hasCandidate) return null
+  if (identity.isGlobalAdmin) return portalHome('admin', locale)
+
+  const { orgRoles, activeRole } = identity
+  if (orgRoles.length === 0) return null
+
+  const activeIsHeld = !!activeRole && orgRoles.includes(activeRole)
+  if (activeIsHeld && activeRole === 'AGENCY') return portalHome('agency', locale)
+  if (orgRoles.some((r) => EMPLOYER_ROLES.includes(r))) return portalHome('employer', locale)
+  if (orgRoles.includes('AGENCY')) return portalHome('agency', locale)
+  return null
+}
+
+/** Session flags (subset of `session.user`) used to pick a home. */
+export interface SessionAccountFlags {
+  role?: string | null
+  orgId?: string | null
+  isGlobalAdmin?: boolean | null
+  isFreelancer?: boolean | null
+}
+
+/**
+ * Home for a user who turned out to have no (usable) organization membership. Deliberately
+ * ignores `role`/`orgId` — when this is called they are stale or absent — so it can never
+ * bounce the user back into the employer/agency area (redirect loop).
+ */
+export function homeWithoutOrganization(
+  user: SessionAccountFlags | null | undefined,
+  locale: string,
+): string {
+  if (user?.isGlobalAdmin) return portalHome('admin', locale)
+  if (user?.isFreelancer) return portalHome('freelancer', locale)
+  return portalHome('candidate', locale)
+}
+
+/**
+ * Does a (locale-prefixed, already sanitised) callback path fit the portal the user signed in
+ * through? A path that clearly belongs to ANOTHER portal's area must not win over the chosen
+ * portal (e.g. `/sk/dashboard` left over from a candidate link when signing in as employer).
+ * Neutral paths (job detail, apply flow, homepage …) fit every portal.
+ */
+export function callbackFitsPortal(path: string, portal: Portal, locale: string): boolean {
+  const pathname = path.split(/[?#]/, 1)[0] ?? ''
+  const prefix = `/${locale}`
+  const withoutLocale = pathname.startsWith(prefix)
+    ? pathname.slice(prefix.length) || '/'
+    : pathname
+  const owner = portalForPath(withoutLocale)
+  return owner === null || owner === portal
+}

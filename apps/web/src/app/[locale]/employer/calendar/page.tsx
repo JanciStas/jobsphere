@@ -73,7 +73,7 @@ export default async function EmployerCalendarPage({ params }: { params: { local
 
   const result = await getInterviews(session.user.id, session.user.activeOrgId)
   if (!result) {
-    redirect(`/${params.locale}/dashboard`)
+    redirect(`/${params.locale}/employer`)
   }
 
   const format = await getFormatter()
