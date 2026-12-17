@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { jobLocationOr } from '@/lib/job-location'
 import { prisma } from '@/lib/prisma'
 import { logger } from '@/lib/logger'
 import { errorResponse } from '@/lib/errors'
@@ -102,12 +103,7 @@ export const GET = withRateLimit(
             },
           ]
         : undefined
-      const locationOr = params.location
-        ? [
-            { city: { contains: params.location, mode: 'insensitive' as const } },
-            { region: { contains: params.location, mode: 'insensitive' as const } },
-          ]
-        : undefined
+      const locationOr = jobLocationOr(params.location)
 
       const where = {
         status: 'PUBLISHED' as const,

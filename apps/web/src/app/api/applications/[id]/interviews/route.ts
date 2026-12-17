@@ -21,7 +21,13 @@ const createInterviewSchema = z.object({
     .max(24 * 60)
     .optional(),
   branchId: z.string().optional(),
-  meetingUrl: z.string().url().max(2000).optional(),
+  // Only http(s): a `javascript:` link would run in the recruiter's or candidate's browser.
+  meetingUrl: z
+    .string()
+    .url()
+    .max(2000)
+    .regex(/^https?:\/\//i)
+    .optional(),
   location: z.string().trim().max(500).optional(),
   invitedUserIds: z.array(z.string()).max(50).optional(),
   notes: z.string().max(5000).optional(),
@@ -134,6 +140,19 @@ export const POST = withCsrfProtection(
           }
         }
 
+        // Invited colleagues must be active members of this org; otherwise interview
+        // details (and the candidate's name) would be e-mailed to arbitrary accounts.
+        const invitedUserIds = [...new Set(data.invitedUserIds ?? [])]
+        if (invitedUserIds.length > 0) {
+          const members = await prisma.userOrgRole.findMany({
+            where: { orgId, userId: { in: invitedUserIds }, deletedAt: null },
+            select: { userId: true },
+          })
+          if (members.length !== invitedUserIds.length) {
+            return NextResponse.json({ error: 'Invalid invited users' }, { status: 400 })
+          }
+        }
+
         const interview = await prisma.interview.create({
           data: {
             applicationId: params.id,
@@ -145,7 +164,7 @@ export const POST = withCsrfProtection(
             branchId,
             meetingUrl: data.meetingUrl ?? null,
             createdBy: session.user.id,
-            invitedUserIds: data.invitedUserIds ?? [],
+            invitedUserIds,
             notes: data.notes ? sanitizeNote(data.notes) : null,
           },
         })

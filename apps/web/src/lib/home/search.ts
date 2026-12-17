@@ -6,11 +6,9 @@
 import { defaultLocale, locales } from '@/config/i18n'
 
 /**
- * The eight Slovak regions (kraje). `stem` is what the homepage sends as the listing's
- * `location` param: the listing matches it with a case-insensitive `contains` on both
- * `Job.city` and `Job.region`, and each stem is a prefix of the regional capital AND of the
- * region's adjective ("Košic" → "Košice", "Košický kraj"). Two-letter codes (BA, KE…) are
- * deliberately not sent — `contains "ba"` would match half the cities in the country.
+ * The eight Slovak regions (kraje). The homepage sends the code as the listing's `location`
+ * param; the listing (lib/job-location.ts) matches a code against the whole kraj — the
+ * region code, the kraj's name and the regional capital. `stem` is kept for display hints.
  */
 export const SK_REGIONS = [
   { code: 'BA', stem: 'Bratislav' },
@@ -62,7 +60,7 @@ export function buildJobSearchUrl(locale: string, input: JobSearchInput): string
     workMode = 'REMOTE'
   } else if (input.location) {
     const region = SK_REGIONS.find((r) => r.code === input.location)
-    if (region) params.set('location', region.stem)
+    if (region) params.set('location', region.code)
   }
   if (workMode) params.set('workMode', workMode)
   if (JOB_TYPES.includes(input.jobType as JobType)) params.set('jobType', input.jobType as string)

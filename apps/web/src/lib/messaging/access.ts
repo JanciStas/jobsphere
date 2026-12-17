@@ -11,6 +11,7 @@
  * be indistinguishable from one that does not exist.
  */
 
+import { canViewApplication, scopeFromMembership } from '@/lib/auth/member-scope'
 import { prisma } from '@/lib/prisma'
 
 export type ChatSide = 'candidate' | 'org'
@@ -38,6 +39,7 @@ export async function canAccessApplicationChat(
       orgId: true,
       deletedAt: true,
       candidate: { select: { userId: true } },
+      job: { select: { orgId: true, region: true } },
     },
   })
   if (!application || application.deletedAt) return null
@@ -56,12 +58,21 @@ export async function canAccessApplicationChat(
       deletedAt: null,
       organization: { deletedAt: null },
     },
-    select: { role: true },
+    select: { userId: true, orgId: true, role: true, regions: true },
   })
   if (!membership) return null
 
-  // Extension point: regional recruiter scoping (UserOrgRole.regions) plugs in here, so
-  // that every chat endpoint inherits it without further changes.
+  // Regional recruiters only reach applications for jobs in their kraje; every chat
+  // endpoint goes through here, so they all inherit the restriction.
+  if (
+    !application.job ||
+    !canViewApplication(scopeFromMembership(membership), {
+      orgId: application.orgId,
+      job: application.job,
+    })
+  ) {
+    return null
+  }
 
   return { ...base, side: 'org', orgRole: membership.role }
 }

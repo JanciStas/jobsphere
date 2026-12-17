@@ -29,7 +29,7 @@ vi.mock('@/lib/auth', () => ({ auth }))
 vi.mock('@/lib/prisma', () => ({
   prisma: {
     application: { findUnique: vi.fn(), update: vi.fn() },
-    userOrgRole: { findFirst: vi.fn() },
+    userOrgRole: { findFirst: vi.fn(), findMany: vi.fn() },
     branch: { findUnique: vi.fn() },
     interview: { create: vi.fn() },
     applicationActivity: { create: vi.fn() },
@@ -167,5 +167,35 @@ describe('POST /api/applications/[id]/interviews', () => {
 
     expect(res.status).toBe(400)
     expect(prisma.interview.create).not.toHaveBeenCalled()
+  })
+
+  it('rejects a javascript: meeting link', async () => {
+    const res = await POST(
+      req({ ...validVideoBody, meetingUrl: 'javascript:alert(1)' }),
+      ctx as any,
+    )
+    expect(res.status).toBe(400)
+    expect(prisma.interview.create).not.toHaveBeenCalled()
+  })
+
+  it('rejects invited users who are not members of the org', async () => {
+    vi.mocked(prisma.userOrgRole.findMany).mockResolvedValue([{ userId: 'colleague' }] as any)
+    const res = await POST(
+      req({ ...validVideoBody, invitedUserIds: ['colleague', 'outsider'] }),
+      ctx as any,
+    )
+    expect(res.status).toBe(400)
+    expect(prisma.interview.create).not.toHaveBeenCalled()
+    const where = (vi.mocked(prisma.userOrgRole.findMany).mock.calls[0][0] as any).where
+    expect(where).toMatchObject({ orgId: 'org-1', deletedAt: null })
+  })
+
+  it('accepts invited colleagues from the same org', async () => {
+    vi.mocked(prisma.userOrgRole.findMany).mockResolvedValue([{ userId: 'colleague' }] as any)
+    const res = await POST(req({ ...validVideoBody, invitedUserIds: ['colleague'] }), ctx as any)
+    expect(res.status).toBeLessThan(300)
+    expect(
+      (vi.mocked(prisma.interview.create).mock.calls[0][0] as any).data.invitedUserIds,
+    ).toEqual(['colleague'])
   })
 })

@@ -110,6 +110,13 @@ describe('POST /api/employer/jobs/import — authorization', () => {
     expect((await IMPORT(importReq({ action: 'preview' }))).status).toBe(403)
   })
 
+  it('403 for a regional recruiter (bulk import/export is org-wide)', async () => {
+    p.userOrgRole.findFirst.mockResolvedValue({ ...membership('RECRUITER'), regions: ['BA'] })
+    const res = await IMPORT(importReq({ action: 'preview' }))
+    expect(res.status).toBe(403)
+    expect(await res.json()).toMatchObject({ code: 'region_scoped' })
+  })
+
   it('403 for a suspended organization', async () => {
     p.userOrgRole.findFirst.mockResolvedValue(membership('ORG_ADMIN', new Date()))
     expect((await IMPORT(importReq({ action: 'preview' }))).status).toBe(403)

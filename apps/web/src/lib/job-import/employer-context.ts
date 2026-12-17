@@ -8,6 +8,7 @@
 
 import { NextResponse } from 'next/server'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import { isUnrestricted, scopeFromMembership } from '@/lib/auth/member-scope'
 
 /** Roles that may create jobs — same rule as POST /api/jobs (AUTH-006). */
 export const JOB_WRITE_ROLES = ['ORG_ADMIN', 'RECRUITER'] as const
@@ -45,6 +46,18 @@ export async function resolveJobImportOrg(
       ok: false,
       response: NextResponse.json(
         { error: 'You do not have permission to import jobs' },
+        { status: 403 },
+      ),
+    }
+  }
+  // Import and export work on the whole org's job list. A regional recruiter is limited to
+  // their kraje, so bulk import/export is reserved for unrestricted members (main recruiter,
+  // or recruiters without a region limit) — otherwise export would leak other regions' jobs.
+  if (!isUnrestricted(scopeFromMembership(membership))) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: 'Regional recruiters cannot import or export jobs', code: 'region_scoped' },
         { status: 403 },
       ),
     }

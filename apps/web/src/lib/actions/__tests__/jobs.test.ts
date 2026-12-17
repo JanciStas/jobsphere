@@ -109,7 +109,11 @@ describe.each([
 
 describe('updateJobStatus — input validation', () => {
   beforeEach(() => {
-    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue({ role: 'ORG_ADMIN' })
+    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue({
+      userId: 'user-1',
+      orgId: 'org-1',
+      role: 'ORG_ADMIN',
+    })
   })
 
   it('rejects a status outside the allowed set before touching the database', async () => {
@@ -125,7 +129,11 @@ describe('updateJobStatus — input validation', () => {
 
 describe('soft-deleted jobs stay deleted', () => {
   beforeEach(() => {
-    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue({ role: 'ORG_ADMIN' })
+    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue({
+      userId: 'user-1',
+      orgId: 'org-1',
+      role: 'ORG_ADMIN',
+    })
   })
 
   // The lookup must go through findFirst, which the soft-delete middleware in
@@ -153,7 +161,11 @@ describe('soft-deleted jobs stay deleted', () => {
 
 describe('deleteJob is a soft delete', () => {
   it('stamps deletedAt and CLOSED rather than removing the row', async () => {
-    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue({ role: 'ORG_ADMIN' })
+    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue({
+      userId: 'user-1',
+      orgId: 'org-1',
+      role: 'ORG_ADMIN',
+    })
     await deleteJob('job-1')
 
     expect(prisma.job.update).toHaveBeenCalledWith(
@@ -167,7 +179,11 @@ describe('deleteJob is a soft delete', () => {
 
 describe('createJob', () => {
   beforeEach(() => {
-    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue({ role: 'RECRUITER' })
+    ;(prisma.userOrgRole.findFirst as any).mockResolvedValue({
+      userId: 'user-1',
+      orgId: 'org-1',
+      role: 'RECRUITER',
+    })
   })
 
   it('scopes the new job to the requested organisation', async () => {

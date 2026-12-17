@@ -52,8 +52,13 @@ describe('getOrCreateConversation', () => {
       orgId: 'org-1',
       deletedAt: null,
       candidate: { userId: null },
+      job: { orgId: 'org-1', region: 'BA' },
     })
-    p.userOrgRole.findFirst.mockResolvedValue({ role: 'RECRUITER' })
+    p.userOrgRole.findFirst.mockResolvedValue({
+      userId: 'recruiter',
+      orgId: 'org-1',
+      role: 'RECRUITER',
+    })
     expect(await getOrCreateConversation('recruiter', 'app-1')).toEqual({
       ok: false,
       reason: 'NO_CANDIDATE_ACCOUNT',
@@ -67,6 +72,7 @@ describe('getOrCreateConversation', () => {
       orgId: 'org-1',
       deletedAt: null,
       candidate: { userId: 'cand' },
+      job: { orgId: 'org-1', region: 'BA' },
     })
     p.userOrgRole.findFirst.mockResolvedValue(null)
     expect(await getOrCreateConversation('stranger', 'app-1')).toEqual({

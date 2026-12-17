@@ -18,6 +18,7 @@ const APP = {
   orgId: 'org-1',
   deletedAt: null,
   candidate: { userId: 'cand-user' },
+  job: { orgId: 'org-1', region: 'BA' },
 }
 
 beforeEach(() => {
@@ -42,7 +43,11 @@ describe('canAccessApplicationChat', () => {
   })
 
   it('lets an active member of the owning org in, scoped to application.orgId', async () => {
-    p.userOrgRole.findFirst.mockResolvedValue({ role: 'RECRUITER' })
+    p.userOrgRole.findFirst.mockResolvedValue({
+      userId: 'recruiter',
+      orgId: 'org-1',
+      role: 'RECRUITER',
+    })
     const access = await canAccessApplicationChat('recruiter', 'app-1')
     expect(access).toMatchObject({ side: 'org', orgRole: 'RECRUITER' })
     const where = p.userOrgRole.findFirst.mock.calls[0][0].where
@@ -52,6 +57,26 @@ describe('canAccessApplicationChat', () => {
       deletedAt: null,
       organization: { deletedAt: null },
     })
+  })
+
+  it('rejects a regional recruiter outside the job region (404)', async () => {
+    p.userOrgRole.findFirst.mockResolvedValue({
+      userId: 'recruiter',
+      orgId: 'org-1',
+      role: 'RECRUITER',
+      regions: ['KE'],
+    })
+    expect(await canAccessApplicationChat('recruiter', 'app-1')).toBeNull()
+  })
+
+  it('lets a regional recruiter in when the job is in their region', async () => {
+    p.userOrgRole.findFirst.mockResolvedValue({
+      userId: 'recruiter',
+      orgId: 'org-1',
+      role: 'RECRUITER',
+      regions: ['BA', 'TT'],
+    })
+    expect(await canAccessApplicationChat('recruiter', 'app-1')).toMatchObject({ side: 'org' })
   })
 
   it('rejects a member of another org', async () => {
@@ -68,7 +93,11 @@ describe('canAccessApplicationChat', () => {
 
   it('reports a candidate without account (org side still has access)', async () => {
     p.application.findUnique.mockResolvedValue({ ...APP, candidate: { userId: null } })
-    p.userOrgRole.findFirst.mockResolvedValue({ role: 'ORG_ADMIN' })
+    p.userOrgRole.findFirst.mockResolvedValue({
+      userId: 'admin',
+      orgId: 'org-1',
+      role: 'ORG_ADMIN',
+    })
     const access = await canAccessApplicationChat('admin', 'app-1')
     expect(access).toMatchObject({ side: 'org', candidateUserId: null })
   })

@@ -4,6 +4,7 @@
  */
 
 import { Prisma } from '@prisma/client'
+import { applicationScopeWhere, scopeFromMembership } from '@/lib/auth/member-scope'
 import { prisma } from '@/lib/prisma'
 import { logger } from '@/lib/logger'
 import { canAccessApplicationChat, type ChatSide } from './access'
@@ -103,15 +104,24 @@ export interface ConversationListItem {
   unread: number
 }
 
-/** Org ids whose conversations a portal shows (agency portal = AGENCY memberships). */
-async function portalOrgIds(userId: string, portal: ChatPortal): Promise<string[]> {
+/**
+ * Conversation filters for the orgs a portal shows (agency portal = AGENCY memberships),
+ * each narrowed to the member's regions (regional recruiters see only their kraje).
+ */
+async function portalOrgFilters(
+  userId: string,
+  portal: ChatPortal,
+): Promise<Prisma.ConversationWhereInput[]> {
   const memberships = await prisma.userOrgRole.findMany({
     where: { userId, deletedAt: null, organization: { deletedAt: null } },
-    select: { orgId: true, role: true },
+    select: { userId: true, orgId: true, role: true, regions: true },
   })
   return memberships
     .filter((m) => (portal === 'agency' ? m.role === 'AGENCY' : m.role !== 'AGENCY'))
-    .map((m) => m.orgId)
+    .map((m) => ({
+      orgId: m.orgId,
+      application: applicationScopeWhere(scopeFromMembership(m)),
+    }))
 }
 
 export async function listConversations(
@@ -122,13 +132,13 @@ export async function listConversations(
   if (portal === 'candidate') {
     where = { candidateUserId: userId }
   } else {
-    const orgIds = await portalOrgIds(userId, portal)
-    if (orgIds.length === 0) return []
-    where = { orgId: { in: orgIds } }
+    const filters = await portalOrgFilters(userId, portal)
+    if (filters.length === 0) return []
+    where = { OR: filters }
   }
 
   const rows = await prisma.conversation.findMany({
-    where: { ...where, application: { deletedAt: null } },
+    where: { AND: [where, { application: { deletedAt: null } }] },
     orderBy: { lastMessageAt: 'desc' },
     take: 100,
     select: {

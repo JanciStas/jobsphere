@@ -34,7 +34,13 @@ const updateInterviewSchema = z.object({
   type: z.enum(['VIDEO', 'ONSITE', 'PHONE']).optional(),
   location: z.string().max(500).optional().nullable(),
   branchId: z.string().optional().nullable(),
-  meetingUrl: z.string().url().max(500).optional().nullable(),
+  meetingUrl: z
+    .string()
+    .url()
+    .max(500)
+    .regex(/^https?:\/\//i)
+    .optional()
+    .nullable(),
   notes: z.string().max(5000).optional().nullable(),
   status: z.enum(['SCHEDULED', 'DONE', 'CANCELED']).optional(),
 })

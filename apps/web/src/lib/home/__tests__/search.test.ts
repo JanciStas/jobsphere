@@ -21,12 +21,10 @@ describe('buildJobSearchUrl', () => {
     )
   })
 
-  it('maps a region to its `location` stem (matches city and "… kraj")', () => {
-    expect(buildJobSearchUrl('sk', { location: 'KE' })).toBe(
-      `/sk/jobs?location=${encodeURIComponent('Košic')}`,
-    )
+  it('sends the region code as `location` (the listing matches the whole kraj)', () => {
+    expect(buildJobSearchUrl('sk', { location: 'KE' })).toBe(`/sk/jobs?location=KE`)
     expect(buildJobSearchUrl('sk', { keyword: 'skladník', location: 'BA' })).toBe(
-      `/sk/jobs?search=skladn%C3%ADk&location=Bratislav`,
+      `/sk/jobs?search=skladn%C3%ADk&location=BA`,
     )
   })
 

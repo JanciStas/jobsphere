@@ -58,11 +58,12 @@ beforeEach(() => {
     orgId: 'org-1',
     deletedAt: null,
     candidate: { userId: 'cand' },
+    job: { orgId: 'org-1', region: 'BA' },
   })
   // Only "recruiter" is a member of org-1.
   p.userOrgRole.findFirst.mockImplementation(async (args: any) =>
     args.where.userId === 'recruiter' && args.where.orgId === 'org-1'
-      ? { role: 'RECRUITER' }
+      ? { userId: 'recruiter', orgId: 'org-1', role: 'RECRUITER' }
       : null,
   )
   service.sendMessage.mockResolvedValue({ id: 'm1', body: 'Ahoj' })

@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { jobLocationOr } from '@/lib/job-location'
 import { prisma } from '@/lib/prisma'
 import { logger } from '@/lib/logger'
 import JobsClient from './jobs-client'
@@ -56,12 +57,7 @@ async function getPublishedJobs({
           { organization: { name: { contains: search, mode: 'insensitive' as const } } },
         ]
       : undefined
-    const locationOr = location
-      ? [
-          { city: { contains: location, mode: 'insensitive' as const } },
-          { region: { contains: location, mode: 'insensitive' as const } },
-        ]
-      : undefined
+    const locationOr = jobLocationOr(location)
 
     const where = {
       status: 'PUBLISHED' as const,
