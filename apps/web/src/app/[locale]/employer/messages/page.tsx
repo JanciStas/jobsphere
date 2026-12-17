@@ -23,7 +23,7 @@ export default async function EmployerMessagesPage({ params, searchParams }: Pro
   const { locale } = await params
   const { c } = await searchParams
   const t = await getTranslations({ locale, namespace: 'chat' })
-  const tBack = await getTranslations({ locale, namespace: 'employer.calendar' })
+  const tBack = await getTranslations({ locale, namespace: 'employer' })
   return (
     <div className="container mx-auto space-y-4 px-4 py-8">
       <Button variant="ghost" asChild className="-ml-2">

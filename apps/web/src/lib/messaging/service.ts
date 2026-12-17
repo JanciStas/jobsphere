@@ -529,9 +529,23 @@ export async function respondToInterview(input: {
       kind: 'INTERVIEW_PROPOSAL',
       interviewId: interview.id,
     },
-    select: { id: true },
+    orderBy: { createdAt: 'desc' },
+    select: { id: true, createdAt: true },
   })
   if (!proposed) return null
+
+  // One answer per proposal: a repeated click (or a replayed request) must not post a
+  // second "confirmed" message and notify the recruiter again. A new proposal re-opens it.
+  const answered = await prisma.message.findFirst({
+    where: {
+      conversationId: input.conversation.id,
+      kind: 'SYSTEM',
+      interviewId: interview.id,
+      createdAt: { gt: proposed.createdAt },
+    },
+    select: { id: true },
+  })
+  if (answered) return null
 
   const message = await sendMessage({
     conversation: input.conversation,

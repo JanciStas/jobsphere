@@ -129,9 +129,25 @@ describe('respondToInterview', () => {
     expect(p.$transaction).not.toHaveBeenCalled()
   })
 
+  it('null when this proposal was already answered (no duplicate confirmation)', async () => {
+    p.interview.findFirst.mockResolvedValue({ id: 'int-1', status: 'SCHEDULED' })
+    p.message.findFirst
+      .mockResolvedValueOnce({ id: 'proposal', createdAt: new Date('2026-12-17T10:00:00Z') })
+      .mockResolvedValueOnce({ id: 'answer' })
+    expect(await respondToInterview(input)).toBeNull()
+    expect(p.message.findFirst.mock.calls[1][0].where).toMatchObject({
+      kind: 'SYSTEM',
+      interviewId: 'int-1',
+      createdAt: { gt: new Date('2026-12-17T10:00:00Z') },
+    })
+    expect(p.$transaction).not.toHaveBeenCalled()
+  })
+
   it('posts a SYSTEM message and notifies the recruiter in-app', async () => {
     p.interview.findFirst.mockResolvedValue({ id: 'int-1', status: 'SCHEDULED' })
-    p.message.findFirst.mockResolvedValue({ id: 'proposal' })
+    p.message.findFirst
+      .mockResolvedValueOnce({ id: 'proposal', createdAt: new Date('2026-12-17T10:00:00Z') })
+      .mockResolvedValueOnce(null)
     notify.resolveOrgRecipients.mockResolvedValue([{ userId: 'recruiter', portal: 'employer' }])
     p.user.findMany.mockResolvedValue([{ id: 'recruiter', locale: 'sk', name: 'R' }])
 
