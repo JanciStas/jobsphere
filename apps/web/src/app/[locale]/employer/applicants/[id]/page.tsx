@@ -22,9 +22,10 @@ import {
   StickyNote,
   FileText,
   CalendarClock,
-  Video,
 } from 'lucide-react'
 import { ApplicantActions } from '@/components/applicant-actions'
+import { InterviewActions } from '@/components/interviews/interview-actions'
+import { toInterviewActionsData } from '@/lib/interviews/serialize'
 import { ApplicantSummaryCard } from '@/components/employer/applicant-summary-card'
 import { APPLICATION_STAGES, STAGE_COLORS } from '@/lib/constants/application-stages'
 import { LONG_DATE, SHORT_DATE } from '@/lib/formats'
@@ -213,8 +214,6 @@ export default async function EmployerApplicationDetailPage({
   // Locale-aware date helpers, bound to the formatter for this request.
   const relativeTime = (date: Date) => format.relativeTime(date, Date.now())
   const dayLabel = (date: Date) => format.dateTime(date, LONG_DATE)
-  const formatInterviewDateTime = (date: Date) =>
-    format.dateTime(new Date(date), { ...LONG_DATE, hour: '2-digit', minute: '2-digit' })
 
   const result = await getApplicationDetail(params.id, session.user.id, session.user.activeOrgId)
   if (!result) {
@@ -271,19 +270,8 @@ export default async function EmployerApplicationDetailPage({
     educationMatch: tDetail('education'),
   }
 
-  // Enum -> label maps built from the catalog; an unknown enum value still falls
-  // through to the raw value, exactly as before the i18n migration.
-  const interviewTypeLabels: Record<string, string> = {
-    VIDEO: t('interviewType.VIDEO'),
-    ONSITE: t('interviewType.ONSITE'),
-    PHONE: t('interviewType.PHONE'),
-  }
-
-  const interviewStatusLabels: Record<string, string> = {
-    SCHEDULED: t('interviewStatus.SCHEDULED'),
-    DONE: t('interviewStatus.DONE'),
-    CANCELED: t('interviewStatus.CANCELED'),
-  }
+  // Render-time "now" handed to the client interview action buttons.
+  const serverNow = new Date().toISOString()
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
@@ -560,51 +548,18 @@ export default async function EmployerApplicationDetailPage({
                 ) : (
                   <div className="space-y-3">
                     {application.interviews.map((interview) => (
-                      <div
-                        key={interview.id}
-                        className="flex items-start gap-3 rounded-lg border p-4"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                          {interview.type === 'VIDEO' ? (
-                            <Video className="h-4 w-4" />
-                          ) : (
-                            <CalendarClock className="h-4 w-4" />
-                          )}
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-medium">
-                              {interviewTypeLabels[interview.type] ?? interview.type}
-                            </p>
-                            <Badge variant="outline" className="text-xs">
-                              {interviewStatusLabels[interview.status] ?? interview.status}
-                            </Badge>
-                          </div>
-                          <p className="mt-1 text-sm text-muted-foreground">
-                            {formatInterviewDateTime(interview.scheduledAt)}
-                            {interview.durationMin ? ` · ${interview.durationMin} min` : ''}
+                      <div key={interview.id} className="rounded-lg border p-4">
+                        <InterviewActions
+                          variant="employer"
+                          interview={toInterviewActionsData(interview)}
+                          serverNow={serverNow}
+                          candidatePhone={contact?.phone ?? null}
+                        />
+                        {interview.notes && (
+                          <p className="mt-3 whitespace-pre-wrap border-t pt-3 text-sm">
+                            {interview.notes}
                           </p>
-                          {interview.location && (
-                            <p className="mt-1 flex items-center gap-1 text-sm">
-                              <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
-                              {interview.location}
-                            </p>
-                          )}
-                          {interview.meetingUrl && (
-                            <a
-                              href={interview.meetingUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mt-1 inline-flex items-center gap-1 text-sm text-primary hover:underline"
-                            >
-                              <Video className="h-3.5 w-3.5" />
-                              {t('joinCall')}
-                            </a>
-                          )}
-                          {interview.notes && (
-                            <p className="mt-2 whitespace-pre-wrap text-sm">{interview.notes}</p>
-                          )}
-                        </div>
+                        )}
                       </div>
                     ))}
                   </div>

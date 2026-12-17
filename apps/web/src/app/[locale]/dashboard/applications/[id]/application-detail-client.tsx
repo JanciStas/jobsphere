@@ -22,8 +22,11 @@ import {
 
 export default function ApplicationDetailClient({
   params,
+  interviewsSlot = null,
 }: {
   params: { locale: string; id: string }
+  /** Server-rendered "Pohovor" card (upcoming interviews of this application), if any. */
+  interviewsSlot?: React.ReactNode
 }) {
   const locale = params.locale
   const applicationId = params.id
@@ -170,6 +173,9 @@ export default function ApplicationDetailClient({
                 </div>
               </CardContent>
             </Card>
+
+            {/* Upcoming interviews */}
+            {interviewsSlot}
 
             {/* Cover Letter */}
             {application.coverLetter && (

@@ -3834,5 +3834,51 @@
       "employers": "Dla pracodawców"
     },
     "footerLink": "FAQ"
+  },
+  "interviewActions": {
+    "type": {
+      "VIDEO": "Rozmowa wideo",
+      "ONSITE": "Na miejscu",
+      "PHONE": "Telefonicznie"
+    },
+    "status": {
+      "SCHEDULED": "Zaplanowana",
+      "DONE": "Odbyta",
+      "CANCELED": "Odwołana"
+    },
+    "phase": {
+      "live": "Trwa teraz",
+      "ended": "Zakończona"
+    },
+    "startsIn": {
+      "minute": "Zaczyna się za {count, plural, one {# minutę} few {# minuty} other {# minut}}",
+      "hour": "Zaczyna się za {count, plural, one {# godzinę} few {# godziny} other {# godzin}}",
+      "day": "Zaczyna się za {count, plural, one {# dzień} other {# dni}}"
+    },
+    "join": "Dołącz",
+    "missingMeetingUrl": "Brak linku do spotkania",
+    "missingMeetingUrlCandidate": "Pracodawca prześle Ci jeszcze link do rozmowy wideo.",
+    "addMeetingUrl": "Uzupełnij link",
+    "navigate": "Nawiguj",
+    "call": "Zadzwoń",
+    "phoneUnknown": "Numer telefonu kandydata nie jest znany",
+    "phoneCandidateHint": "Pracodawca zadzwoni do Ciebie w ustalonym terminie.",
+    "addToCalendar": "Dodaj do kalendarza",
+    "applicantDetail": "Szczegóły kandydata",
+    "candidateCard": {
+      "title": "Rozmowa kwalifikacyjna",
+      "description": "Zaplanowane rozmowy dotyczące tej aplikacji"
+    },
+    "meetingDialog": {
+      "title": "Link do spotkania",
+      "description": "Wklej link do rozmowy wideo (Google Meet, Teams, Zoom…). Kandydat zobaczy go w swoim panelu.",
+      "label": "Link do rozmowy wideo",
+      "placeholder": "https://meet.google.com/…",
+      "save": "Zapisz",
+      "cancel": "Anuluj",
+      "invalid": "Podaj prawidłowy link zaczynający się od https://",
+      "saved": "Link do spotkania zapisany",
+      "error": "Nie udało się zapisać linku"
+    }
   }
 }

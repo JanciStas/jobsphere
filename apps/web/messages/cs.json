@@ -3834,5 +3834,51 @@
       "employers": "Pro zaměstnavatele"
     },
     "footerLink": "Časté dotazy"
+  },
+  "interviewActions": {
+    "type": {
+      "VIDEO": "Videohovor",
+      "ONSITE": "Osobně",
+      "PHONE": "Telefonicky"
+    },
+    "status": {
+      "SCHEDULED": "Naplánovaný",
+      "DONE": "Uskutečněný",
+      "CANCELED": "Zrušený"
+    },
+    "phase": {
+      "live": "Právě probíhá",
+      "ended": "Skončil"
+    },
+    "startsIn": {
+      "minute": "Začíná za {count, plural, one {# minutu} few {# minuty} other {# minut}}",
+      "hour": "Začíná za {count, plural, one {# hodinu} few {# hodiny} other {# hodin}}",
+      "day": "Začíná za {count, plural, one {# den} few {# dny} other {# dní}}"
+    },
+    "join": "Připojit se",
+    "missingMeetingUrl": "Chybí odkaz na meeting",
+    "missingMeetingUrlCandidate": "Odkaz na videohovor vám zaměstnavatel ještě pošle.",
+    "addMeetingUrl": "Doplnit odkaz",
+    "navigate": "Navigovat",
+    "call": "Zavolat",
+    "phoneUnknown": "Telefon uchazeče není uveden",
+    "phoneCandidateHint": "Zaměstnavatel vám zavolá v domluvený čas.",
+    "addToCalendar": "Přidat do kalendáře",
+    "applicantDetail": "Detail uchazeče",
+    "candidateCard": {
+      "title": "Pohovor",
+      "description": "Naplánované pohovory k této přihlášce"
+    },
+    "meetingDialog": {
+      "title": "Odkaz na meeting",
+      "description": "Vložte odkaz na videohovor (Google Meet, Teams, Zoom…). Uchazeč ho uvidí ve svém přehledu.",
+      "label": "Odkaz na videohovor",
+      "placeholder": "https://meet.google.com/…",
+      "save": "Uložit",
+      "cancel": "Zrušit",
+      "invalid": "Zadejte platný odkaz začínající https://",
+      "saved": "Odkaz na meeting byl uložen",
+      "error": "Odkaz se nepodařilo uložit"
+    }
   }
 }
