@@ -5,6 +5,13 @@ import Link from 'next/link'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import {
+  scopeFromMembership,
+  jobScopeWhere,
+  applicationScopeWhere,
+  canManageJob,
+} from '@/lib/auth/member-scope'
+import { toRegionCode } from '@/lib/regions'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -46,15 +53,21 @@ async function getEmployerData(userId: string, activeOrgId?: string | null) {
     return null
   }
 
-  // Get jobs for this organization
+  // 2026-11-A1: a regional member sees (and edits) only their regions' jobs.
+  const scope = scopeFromMembership(userOrgRole)
+
+  // Every job of the organization (in the member's regions), so the main recruiter
+  // can open "Upraviť" on any of them — the list used to stop at the newest 10.
   const jobs = await prisma.job.findMany({
     where: {
       orgId: userOrgRole.orgId,
+      ...jobScopeWhere(scope),
     },
     select: {
       id: true,
       title: true,
       status: true,
+      region: true,
       createdAt: true,
       viewCount: true,
       _count: {
@@ -64,7 +77,7 @@ async function getEmployerData(userId: string, activeOrgId?: string | null) {
     orderBy: {
       createdAt: 'desc',
     },
-    take: 10,
+    take: 500,
   })
 
   // Get recent applications
@@ -73,6 +86,7 @@ async function getEmployerData(userId: string, activeOrgId?: string | null) {
     // can serve this instead of joining Job.
     where: {
       orgId: userOrgRole.orgId,
+      ...applicationScopeWhere(scope),
     },
     include: {
       job: {
@@ -101,6 +115,7 @@ async function getEmployerData(userId: string, activeOrgId?: string | null) {
     organization: userOrgRole.organization,
     jobs,
     recentApplications,
+    scope,
   }
 }
 
@@ -139,7 +154,8 @@ export default async function EmployerDashboardPage({ params }: { params: { loca
     )
   }
 
-  const { organization, jobs, recentApplications } = data
+  const { organization, jobs, recentApplications, scope } = data
+  const tRegions = await getTranslations({ locale: params.locale, namespace: 'teamRegions' })
 
   type JobWithApplications = typeof jobs extends (infer T)[] ? T : never
   type ApplicationWithRelations = typeof recentApplications extends (infer T)[] ? T : never
@@ -264,6 +280,11 @@ export default async function EmployerDashboardPage({ params }: { params: { loca
                         <div className="mb-2 flex items-center gap-2">
                           <h3 className="font-semibold">{job.title}</h3>
                           {getStatusBadge(job.status)}
+                          {toRegionCode(job.region) && (
+                            <Badge variant="outline">
+                              {tRegions(`regionNames.${toRegionCode(job.region)!}`)}
+                            </Badge>
+                          )}
                         </div>
                         <div className="flex items-center gap-4 text-sm text-muted-foreground">
                           <span className="flex items-center gap-1">
@@ -283,11 +304,13 @@ export default async function EmployerDashboardPage({ params }: { params: { loca
                         <Button variant="outline" size="sm" asChild>
                           <Link href={`/${params.locale}/jobs/${job.id}`}>{t('view')}</Link>
                         </Button>
-                        <Button variant="default" size="sm" asChild>
-                          <Link href={`/${params.locale}/employer/jobs/${job.id}/edit`}>
-                            {t('edit')}
-                          </Link>
-                        </Button>
+                        {canManageJob(scope, { orgId: scope.orgId, region: job.region }) && (
+                          <Button variant="default" size="sm" asChild>
+                            <Link href={`/${params.locale}/employer/jobs/${job.id}/edit`}>
+                              {t('edit')}
+                            </Link>
+                          </Button>
+                        )}
                       </div>
                     </div>
                   ))}

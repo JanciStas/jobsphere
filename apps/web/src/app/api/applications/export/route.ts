@@ -5,6 +5,7 @@ import { resolveActiveMembership } from '@/lib/api-helpers'
 import { logger } from '@/lib/logger'
 import { errorResponse } from '@/lib/errors'
 import { withRateLimit } from '@/lib/rate-limit'
+import { scopeFromMembership, applicationScopeWhere } from '@/lib/auth/member-scope'
 
 export const runtime = 'nodejs'
 
@@ -40,6 +41,8 @@ export const GET = withRateLimit(
           // Application.orgId (own column) — avoids a join against Job and lets
           // @@index([orgId, stage, createdAt]) serve the org scan.
           orgId: membership.orgId,
+          // 2026-11-A1: a regional recruiter exports only their regions.
+          ...applicationScopeWhere(scopeFromMembership(membership)),
         },
         include: {
           job: {

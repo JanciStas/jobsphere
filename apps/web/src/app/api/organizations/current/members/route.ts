@@ -7,16 +7,66 @@ import { hash } from 'bcryptjs'
 import { logger } from '@/lib/logger'
 import { withRateLimit } from '@/lib/rate-limit'
 import { withCsrfProtection } from '@/lib/csrf'
-import { sendEmail, getInvitationEmail } from '@/lib/email'
+import { createAuditLog } from '@/lib/audit-log'
+import { SK_REGION_CODES, normalizeRegionCodes } from '@/lib/regions'
+import {
+  TEAM_ROLES,
+  issueInviteLink,
+  sendTeamInviteEmail,
+  isInvitePending,
+} from '@/lib/team-invite'
 
 export const runtime = 'nodejs'
 
 const inviteMemberSchema = z.object({
-  email: z.string().email(),
-  // SUB_HR = a sub-HR member managed by the main HR (ORG_ADMIN): works with
-  // candidates/applications/pipeline but not billing, members or org settings.
-  role: z.enum(['ORG_ADMIN', 'RECRUITER', 'SUB_HR', 'HIRING_MANAGER', 'AGENCY']),
+  email: z.string().trim().toLowerCase().email().max(254),
+  // ORG_ADMIN = "Hlavný náborár" (manages the team, sees everything).
+  // RECRUITER / SUB_HR = "Náborár", limited to `regions` (empty = every region).
+  role: z.enum(TEAM_ROLES),
+  regions: z.array(z.enum(SK_REGION_CODES)).max(SK_REGION_CODES.length).optional(),
 })
+
+const memberInclude = {
+  user: {
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      avatar: true,
+      lastLoginAt: true,
+      _count: { select: { accounts: true } },
+    },
+  },
+} as const
+
+type MemberRow = {
+  userId: string
+  orgId: string
+  role: string
+  regions: string[]
+  createdAt: Date
+  user: {
+    id: string
+    name: string | null
+    email: string
+    avatar: string | null
+    lastLoginAt: Date | null
+    _count: { accounts: number }
+  }
+}
+
+/** Response shape: never leaks lastLoginAt / account counts, only the derived flag. */
+function presentMember(m: MemberRow) {
+  return {
+    userId: m.userId,
+    orgId: m.orgId,
+    role: m.role,
+    regions: m.role === 'ORG_ADMIN' ? [] : normalizeRegionCodes(m.regions),
+    createdAt: m.createdAt,
+    invitePending: isInvitePending(m.user),
+    user: { id: m.user.id, name: m.user.name, email: m.user.email, avatar: m.user.avatar },
+  }
+}
 
 export const GET = withRateLimit(
   async function GET(request: Request) {
@@ -54,29 +104,22 @@ export const GET = withRateLimit(
         deletedAt: null,
       }
 
-      const members = await prisma.userOrgRole.findMany({
+      const members = (await prisma.userOrgRole.findMany({
         where,
-        include: {
-          user: {
-            select: {
-              id: true,
-              name: true,
-              email: true,
-              avatar: true,
-            },
-          },
-        },
+        include: memberInclude,
         orderBy: {
           createdAt: 'desc',
         },
         take: limit,
         skip,
-      })
+      })) as unknown as MemberRow[]
       const total = await prisma.userOrgRole.count({ where })
 
       return NextResponse.json({
-        members,
+        members: members.map(presentMember),
         currentUserRole: userOrgRole.role,
+        currentUserRegions:
+          userOrgRole.role === 'ORG_ADMIN' ? [] : normalizeRegionCodes(userOrgRole.regions),
         pagination: {
           page,
           limit,
@@ -121,144 +164,90 @@ export const POST = withCsrfProtection(
           )
         }
 
-        const body = await request.json()
-        const { email, role } = inviteMemberSchema.parse(body)
-
-        const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-        const orgName = userOrgRole.organization?.name || 'your organization'
-
-        // Tracks whether the invite/notification e-mail actually left the system,
-        // so the UI can warn the admin instead of silently reporting success.
-        let inviteEmailSent = true
-
-        // Check if user already exists
-        let user = await prisma.user.findUnique({
-          where: { email },
-        })
-        const isNewUser = !user
-
-        // If user doesn't exist, create a new user account
-        if (!user) {
-          // Generate a random temporary password (the account still needs a
-          // password hash). The user sets their real password via the invite
-          // link below.
-          const tempPassword = crypto.randomBytes(16).toString('hex')
-          const hashedPassword = await hash(tempPassword, 12)
-
-          user = await prisma.user.create({
-            data: {
-              email,
-              password: hashedPassword,
-              name: email.split('@')[0], // Use email prefix as default name
-            },
-          })
-
-          // Issue a set-password (reset-password) token so the invited user can
-          // choose their own password and log in. resetPassword() looks this up
-          // by plaintext token value, so a plaintext UUID is a valid link.
-          const inviteToken = crypto.randomUUID()
-          await prisma.verificationToken.create({
-            data: {
-              identifier: email,
-              token: inviteToken,
-              expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-            },
-          })
-          const actionUrl = `${appUrl}/reset-password?token=${inviteToken}`
-
-          // Best-effort invite email — never fail the request if email fails,
-          // but remember whether it actually left so the UI can warn the admin.
-          try {
-            const emailResult = await sendEmail({
-              to: email,
-              subject: `You're invited to join ${orgName} on JobSphere`,
-              html: getInvitationEmail({ isNewUser: true, orgName, role, actionUrl }),
-            })
-            if (!emailResult.success) inviteEmailSent = false
-          } catch (emailError) {
-            inviteEmailSent = false
-            logger.error('Failed to send invitation email to new user:', emailError)
-          }
-        }
-
-        // Check if user is already a member
-        const existingMember = await prisma.userOrgRole.findUnique({
-          where: {
-            userId_orgId: {
-              userId: user.id,
-              orgId: userOrgRole.orgId,
-            },
-          },
-        })
-
-        if (existingMember && !existingMember.deletedAt) {
+        const parsed = inviteMemberSchema.safeParse(await request.json())
+        if (!parsed.success) {
           return NextResponse.json(
-            { error: 'User is already a member of this organization' },
+            { error: 'Invalid request data', details: parsed.error.errors },
             { status: 400 },
           )
         }
+        const { email, role } = parsed.data
+        // The main recruiter sees every region; storing a list would only mislead.
+        const regions = role === 'ORG_ADMIN' ? [] : normalizeRegionCodes(parsed.data.regions)
 
-        const memberInclude = {
-          user: {
-            select: {
-              id: true,
-              name: true,
-              email: true,
-              avatar: true,
+        const orgName = userOrgRole.organization?.name || 'your organization'
+
+        // Existing account → only the membership is added and the "you were added"
+        // e-mail goes out; no second user, no password link.
+        let user = await prisma.user.findUnique({ where: { email } })
+        const isNewUser = !user
+        let removedMember = false
+
+        if (user) {
+          const existingMember = await prisma.userOrgRole.findUnique({
+            where: { userId_orgId: { userId: user.id, orgId: userOrgRole.orgId } },
+          })
+          removedMember = !!existingMember?.deletedAt
+          if (existingMember && !existingMember.deletedAt) {
+            return NextResponse.json(
+              { error: 'User is already a member of this organization', code: 'ALREADY_MEMBER' },
+              { status: 400 },
+            )
+          }
+        } else {
+          // The account still needs a password hash; the invitee replaces this
+          // random one through the set-password link below.
+          const tempPassword = crypto.randomBytes(16).toString('hex')
+          user = await prisma.user.create({
+            data: {
+              email,
+              password: await hash(tempPassword, 12),
+              name: email.split('@')[0],
             },
-          },
+          })
         }
 
-        // (userId, orgId) is the primary key, so a previously removed member cannot be
-        // created again — reinstate the soft-deleted row with the new role instead.
-        const newMember = existingMember
+        // (userId, orgId) is the primary key, so a previously removed member cannot
+        // be created again — reinstate the soft-deleted row with the new role.
+        const newMember = (removedMember
           ? await prisma.userOrgRole.update({
               where: { userId_orgId: { userId: user.id, orgId: userOrgRole.orgId } },
-              data: { role, deletedAt: null },
+              data: { role, regions, deletedAt: null },
               include: memberInclude,
             })
           : await prisma.userOrgRole.create({
-              data: {
-                userId: user.id,
-                orgId: userOrgRole.orgId,
-                role,
-              },
+              data: { userId: user.id, orgId: userOrgRole.orgId, role, regions },
               include: memberInclude,
-            })
+            })) as unknown as MemberRow
 
-        // Best-effort notification email for users who already had an account.
-        // New users were already emailed the set-password invite above, so we
-        // do not double-send. Never fail the request if email fails.
-        if (!isNewUser) {
-          try {
-            const actionUrl = `${appUrl}/login`
-            const emailResult = await sendEmail({
-              to: user.email,
-              subject: `You've been added to ${orgName}`,
-              html: getInvitationEmail({ isNewUser: false, orgName, role, actionUrl }),
-            })
-            if (!emailResult.success) inviteEmailSent = false
-          } catch (emailError) {
-            inviteEmailSent = false
-            logger.error('Failed to send notification email to existing user:', emailError)
-          }
-        }
+        const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+        const actionUrl = isNewUser ? await issueInviteLink(email) : `${appUrl}/sk/login`
+        const emailSent = await sendTeamInviteEmail({
+          to: email,
+          orgName,
+          role,
+          isNewUser,
+          actionUrl,
+        })
+
+        await createAuditLog({
+          userId: session.user.id,
+          orgId: userOrgRole.orgId,
+          action: isNewUser ? 'USER_CREATED' : 'UPDATE',
+          resource: 'USER',
+          resourceId: user.id,
+          metadata: { event: 'TEAM_MEMBER_INVITED', role, regions, emailSent },
+        })
 
         return NextResponse.json({
-          member: newMember,
-          emailSent: inviteEmailSent,
-          message: inviteEmailSent
+          member: newMember ? presentMember(newMember) : null,
+          isNewUser,
+          emailSent,
+          message: emailSent
             ? 'Member invited successfully'
             : 'Member added, but the invitation e-mail could not be sent — check the e-mail (Resend) configuration.',
         })
       } catch (error) {
-        if (error instanceof z.ZodError) {
-          return NextResponse.json(
-            { error: 'Invalid request data', details: error.errors },
-            { status: 400 },
-          )
-        }
-
         logger.error('Error inviting team member:', error)
         return NextResponse.json({ error: 'Failed to invite team member' }, { status: 500 })
       }

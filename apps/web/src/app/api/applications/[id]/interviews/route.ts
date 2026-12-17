@@ -7,6 +7,7 @@ import { sanitizeNote } from '@/lib/sanitize'
 import { logger } from '@/lib/logger'
 import { notifyInterviewScheduled } from '@/lib/interviews/notifications'
 import { z } from 'zod'
+import { scopeFromMembership, canViewApplication } from '@/lib/auth/member-scope'
 
 export const runtime = 'nodejs'
 
@@ -47,7 +48,7 @@ function branchAddressSnapshot(branch: {
 async function authorizeApplication(userId: string, applicationId: string) {
   const application = await prisma.application.findUnique({
     where: { id: applicationId },
-    include: { job: { select: { orgId: true, title: true } } },
+    include: { job: { select: { orgId: true, title: true, region: true } } },
   })
   if (!application) {
     return { ok: false as const, status: 404 as const, error: 'Application not found' }
@@ -57,6 +58,10 @@ async function authorizeApplication(userId: string, applicationId: string) {
   })
   if (!membership) {
     return { ok: false as const, status: 403 as const, error: 'Forbidden' }
+  }
+  // 2026-11-A1: out-of-region applications do not exist for a regional member.
+  if (!canViewApplication(scopeFromMembership(membership), application)) {
+    return { ok: false as const, status: 404 as const, error: 'Application not found' }
   }
   return { ok: true as const, application, orgId: application.job.orgId }
 }

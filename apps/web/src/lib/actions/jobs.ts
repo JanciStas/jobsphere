@@ -6,6 +6,12 @@ import { revalidatePath } from 'next/cache'
 import { addEmbeddingJob, addMatchScoreCacheJob } from '@/lib/queue'
 import { logger } from '@/lib/logger'
 import type { Job } from '@prisma/client'
+import {
+  scopeFromMembership,
+  canManageJobs,
+  canManageJob,
+  canAssignJobRegion,
+} from '@/lib/auth/member-scope'
 
 export async function createJob(formData: {
   title: string
@@ -37,7 +43,8 @@ export async function createJob(formData: {
     throw new Error('You are not a member of this organization')
   }
 
-  if (!JOB_WRITE_ROLES.includes(membership.role)) {
+  // This action creates region-less jobs, which a regional recruiter may not own.
+  if (!canAssignJobRegion(scopeFromMembership(membership), null)) {
     throw new Error('Forbidden')
   }
 
@@ -80,14 +87,13 @@ export async function createJob(formData: {
 const VALID_JOB_STATUSES = ['DRAFT', 'PUBLISHED', 'PAUSED', 'CLOSED'] as const
 
 /**
- * Roles allowed to modify a job posting — the same set `PATCH`/`DELETE
- * /api/jobs/[id]` enforces. Server actions reach the identical mutation without
- * passing through `withCsrfProtection`/`withRateLimit`, so they must not be the
- * softer of the two doors: before this, any member (including AGENCY) could
- * close or delete another team's posting through the action while the API
- * refused them.
+ * Write access mirrors `PATCH`/`DELETE /api/jobs/[id]` (lib/auth/member-scope:
+ * job-manager role AND the job's region within the member's regions). Server
+ * actions reach the identical mutation without passing through
+ * `withCsrfProtection`/`withRateLimit`, so they must not be the softer of the two
+ * doors: before this, any member (including AGENCY) could close or delete
+ * another team's posting through the action while the API refused them.
  */
-const JOB_WRITE_ROLES = ['ORG_ADMIN', 'RECRUITER']
 
 /**
  * Loads a job and asserts the caller may write to it.
@@ -114,8 +120,11 @@ async function requireJobWriteAccess(jobId: string, userId: string): Promise<Job
     },
   })
 
-  if (!membership || !JOB_WRITE_ROLES.includes(membership.role)) {
+  if (!membership || !canManageJobs(scopeFromMembership(membership))) {
     throw new Error('Forbidden')
+  }
+  if (!canManageJob(scopeFromMembership(membership), job)) {
+    throw new Error('Job not found')
   }
 
   return job

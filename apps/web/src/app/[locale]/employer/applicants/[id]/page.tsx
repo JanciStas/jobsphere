@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import { scopeFromMembership, applicationScopeWhere } from '@/lib/auth/member-scope'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -124,6 +125,8 @@ async function getApplicationDetail(
       // Tenant boundary: Application.orgId is a non-nullable column always written
       // as job.orgId on create, so this is equivalent to `job: { orgId }` without the join.
       orgId: userOrgRole.orgId,
+      // 2026-11-A1: out-of-region applications resolve to "not found".
+      ...applicationScopeWhere(scopeFromMembership(userOrgRole)),
     },
     include: {
       job: {

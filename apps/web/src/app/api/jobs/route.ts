@@ -8,6 +8,8 @@ import { requireAuth } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { checkEntitlement, consumeEntitlement } from '@/lib/entitlements'
+import { scopeFromMembership, canManageJobs, canAssignJobRegion } from '@/lib/auth/member-scope'
+import { toRegionCode } from '@/lib/regions'
 
 export const runtime = 'nodejs'
 
@@ -245,9 +247,19 @@ export const POST = withCsrfProtection(
         }
 
         // AUTH-006: only admins and recruiters may create jobs
-        if (!['ORG_ADMIN', 'RECRUITER'].includes(membership.role)) {
+        const scope = scopeFromMembership(membership)
+        if (!canManageJobs(scope)) {
           return NextResponse.json(
             { error: 'You do not have permission to create jobs' },
+            { status: 403 },
+          )
+        }
+
+        // 2026-11-A1: a regional recruiter may only post into their own regions.
+        const region = data.region ? (toRegionCode(data.region) ?? data.region) : null
+        if (!canAssignJobRegion(scope, region)) {
+          return NextResponse.json(
+            { error: 'The job region is outside the regions assigned to you' },
             { status: 403 },
           )
         }
@@ -323,7 +335,7 @@ export const POST = withCsrfProtection(
             requirements: data.requirements || null,
             benefits: data.benefits || null,
             city: data.location || null,
-            region: data.region || null,
+            region,
             remote: data.workMode === 'REMOTE',
             hybrid: data.workMode === 'HYBRID',
             salaryMin: data.salaryMin ? Number(data.salaryMin) : null,

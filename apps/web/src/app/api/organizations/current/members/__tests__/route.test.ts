@@ -42,9 +42,11 @@ vi.mock('@/lib/prisma', () => ({
   prisma: {
     userOrgRole: { findFirst: vi.fn(), findUnique: vi.fn(), create: vi.fn() },
     user: { findUnique: vi.fn(), create: vi.fn() },
-    verificationToken: { create: vi.fn() },
+    verificationToken: { create: vi.fn(), deleteMany: vi.fn() },
   },
 }))
+
+vi.mock('@/lib/audit-log', () => ({ createAuditLog: vi.fn().mockResolvedValue(undefined) }))
 
 import { POST } from '../route'
 import { prisma } from '@/lib/prisma'
@@ -88,14 +90,20 @@ describe('POST /api/organizations/current/members — invite emails', () => {
     expect(prisma.verificationToken.create).toHaveBeenCalledTimes(1)
     const tokenArg = vi.mocked(prisma.verificationToken.create).mock.calls[0][0] as any
     expect(tokenArg.data.identifier).toBe('new@example.com')
-    expect(typeof tokenArg.data.token).toBe('string')
+    expect(tokenArg.data.type).toBe('PASSWORD_RESET')
     expect(tokenArg.data.expires).toBeInstanceOf(Date)
 
-    // Exactly one email, whose html contains the set-password link.
+    // Exactly one email, whose html contains the set-password link. The link
+    // carries the raw token and the DB holds its SHA-256 — the shape
+    // POST /api/auth/reset-password looks up. (This test used to pin a plaintext
+    // token equal to the link, which that endpoint could never match.)
     expect(sendEmail).toHaveBeenCalledTimes(1)
     const emailArg = sendEmail.mock.calls[0][0]
     expect(emailArg.to).toBe('new@example.com')
-    expect(emailArg.html).toContain(`/reset-password?token=${tokenArg.data.token}`)
+    const rawToken = emailArg.html.match(/\/reset-password\?token=([a-f0-9]+)/)?.[1]
+    expect(rawToken).toBeTruthy()
+    const { createHash } = await import('node:crypto')
+    expect(tokenArg.data.token).toBe(createHash('sha256').update(rawToken).digest('hex'))
   })
 
   it('(b) existing user: sends the notification-variant email (no new token)', async () => {

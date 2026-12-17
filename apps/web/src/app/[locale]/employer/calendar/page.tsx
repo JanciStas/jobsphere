@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import { scopeFromMembership, interviewScopeWhere } from '@/lib/auth/member-scope'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft, CalendarClock } from 'lucide-react'
@@ -35,6 +36,8 @@ async function getInterviews(userId: string, activeOrgId?: string | null) {
   const interviews = await prisma.interview.findMany({
     where: {
       orgId: userOrgRole.orgId,
+      // 2026-11-A1: a regional member sees interviews for their regions only.
+      ...interviewScopeWhere(scopeFromMembership(userOrgRole)),
       scheduledAt: { gte: startOfToday },
     },
     include: {

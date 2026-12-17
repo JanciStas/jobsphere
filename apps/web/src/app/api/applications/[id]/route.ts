@@ -7,6 +7,7 @@ import { withRateLimit } from '@/lib/rate-limit'
 import { logger } from '@/lib/logger'
 import { z } from 'zod'
 import { APPLICATION_STAGES } from '@/lib/constants/application-stages'
+import { scopeFromMembership, canViewApplication } from '@/lib/auth/member-scope'
 
 export const runtime = 'nodejs'
 
@@ -74,6 +75,14 @@ async function getApplication(req: Request, context?: { params?: Record<string, 
     if (!isCandidate && !isEmployer) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
+    // 2026-11-A1: a regional member does not see applications outside their regions.
+    if (
+      !isCandidate &&
+      isEmployer &&
+      !canViewApplication(scopeFromMembership(isEmployer), application)
+    ) {
+      return NextResponse.json({ error: 'Application not found' }, { status: 404 })
+    }
 
     return NextResponse.json(application)
   } catch (error) {
@@ -126,6 +135,9 @@ export const PATCH = withCsrfProtection(
 
         if (!isEmployer) {
           return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+        }
+        if (!canViewApplication(scopeFromMembership(isEmployer), application)) {
+          return NextResponse.json({ error: 'Application not found' }, { status: 404 })
         }
 
         // Update application

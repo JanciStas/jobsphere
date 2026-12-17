@@ -8,6 +8,15 @@ import { withCsrfProtection } from '@/lib/csrf'
 import { requireAuth } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
+import {
+  scopeFromMembership,
+  getMemberScope,
+  canManageJobs,
+  canManageJob,
+  canAssignJobRegion,
+  canViewJob,
+} from '@/lib/auth/member-scope'
+import { toRegionCode } from '@/lib/regions'
 
 export const runtime = 'nodejs'
 
@@ -82,8 +91,13 @@ export const GET = withRateLimit(
         return NextResponse.json({ error: 'Job not found' }, { status: 404 })
       }
 
-      // Verejní používatelia vidia len PUBLISHED joby
-      const isOwner = orgId && job.orgId === orgId
+      // Verejní používatelia vidia len PUBLISHED joby. A regional recruiter is an
+      // "owner" only of jobs in their regions (2026-11-A1).
+      let isOwner = false
+      if (orgId && session?.user?.id && job.orgId === orgId) {
+        const scope = await getMemberScope(session.user.id, orgId)
+        isOwner = !!scope && canViewJob(scope, job)
+      }
       if (job.status !== 'PUBLISHED' && !isOwner) {
         return NextResponse.json({ error: 'Job not found' }, { status: 404 })
       }
@@ -143,17 +157,32 @@ export const PUT = withCsrfProtection(
         }
 
         // AUTH-006: only admins and recruiters may modify jobs
-        const memberRole = job.organization.users[0].role
-        if (!['ORG_ADMIN', 'RECRUITER'].includes(memberRole)) {
+        const scope = scopeFromMembership({ ...job.organization.users[0], orgId: job.orgId })
+        if (!canManageJobs(scope)) {
           return NextResponse.json(
             { error: 'You do not have permission to update jobs' },
             { status: 403 },
           )
         }
+        // 2026-11-A1: a job outside the recruiter's regions does not exist for them.
+        if (!canManageJob(scope, job)) {
+          return NextResponse.json({ error: 'Job not found' }, { status: 404 })
+        }
 
         // Validate and update job
         const rawData = await req.json()
         const data = updateJobSchema.parse(rawData)
+
+        // ...and they cannot move one of their jobs into someone else's region.
+        if (data.region !== undefined) {
+          data.region = data.region ? (toRegionCode(data.region) ?? data.region) : null
+          if (!canAssignJobRegion(scope, data.region)) {
+            return NextResponse.json(
+              { error: 'The job region is outside the regions assigned to you' },
+              { status: 403 },
+            )
+          }
+        }
 
         if (data.status && !canTransition(job.status, data.status)) {
           return NextResponse.json(
@@ -278,12 +307,15 @@ export const DELETE = withCsrfProtection(
         }
 
         // AUTH-006: only admins and recruiters may delete jobs
-        const memberRole = job.organization.users[0].role
-        if (!['ORG_ADMIN', 'RECRUITER'].includes(memberRole)) {
+        const scope = scopeFromMembership({ ...job.organization.users[0], orgId: job.orgId })
+        if (!canManageJobs(scope)) {
           return NextResponse.json(
             { error: 'You do not have permission to delete jobs' },
             { status: 403 },
           )
+        }
+        if (!canManageJob(scope, job)) {
+          return NextResponse.json({ error: 'Job not found' }, { status: 404 })
         }
 
         // Soft delete - set status to CLOSED

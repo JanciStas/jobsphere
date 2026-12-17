@@ -73,6 +73,9 @@ export const POST = withRateLimit(
         data: {
           password: hashedPassword,
           sessionEpoch: { increment: 1 },
+          // The token only ever reached this address by e-mail, so using it proves
+          // ownership — a team invitee setting their first password is verified.
+          ...(user.emailVerified ? {} : { emailVerified: new Date() }),
         },
       })
 
