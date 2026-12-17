@@ -90,6 +90,9 @@ model User {
   // Dual-role (L17): active org context for the session switcher. Null = derive first membership.
   activeOrgId String?
 
+  // Messaging: minutes between e-mail digests of unread chat messages (0 = never e-mail).
+  messageDigestMinutes Int @default(30)
+
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?
@@ -211,6 +214,10 @@ model UserOrgRole {
   // Agency specific - assigned jobs/candidates
   assignedJobs       String[] @default([])
   assignedCandidates String[] @default([])
+
+  // Regional recruiter scope: Slovak region codes (BA, TT, TN, NR, ZA, BB, PO, KE).
+  // Empty = every region. ORG_ADMIN always sees everything.
+  regions String[] @default([])
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -610,6 +617,7 @@ model Application {
   activities   ApplicationActivity[]
   interviews   Interview[]
   tasks        Task[]
+  conversation Conversation?
 
   @@unique([candidateId, jobId])
   @@index([candidateId]) // Candidate viewing their own applications
@@ -1532,21 +1540,24 @@ model Branch {
 
 // A scheduled interview for an application (L24/L28/L32).
 model Interview {
-  id             String   @id @default(cuid())
-  applicationId  String
-  orgId          String
-  type           String // VIDEO, ONSITE, PHONE
-  scheduledAt    DateTime
-  durationMin    Int?
-  location       String? // free-text address (snapshot) for ONSITE
-  branchId       String? // optional link to a Branch
-  meetingUrl     String? // video link for VIDEO
-  status         String   @default("SCHEDULED") // SCHEDULED, DONE, CANCELED
-  createdBy      String
-  invitedUserIds String[] @default([]) // colleagues / other HR invited
-  notes          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id                       String    @id @default(cuid())
+  applicationId            String
+  orgId                    String
+  type                     String // VIDEO, ONSITE, PHONE
+  scheduledAt              DateTime
+  durationMin              Int?
+  location                 String? // free-text address (snapshot) for ONSITE
+  branchId                 String? // optional link to a Branch
+  meetingUrl               String? // video link for VIDEO
+  status                   String    @default("SCHEDULED") // SCHEDULED, DONE, CANCELED
+  createdBy                String
+  invitedUserIds           String[]  @default([]) // colleagues / other HR invited
+  // Set by /api/cron/interview-reminders once the reminder went out (never sent twice).
+  reminderDayBeforeSentAt  DateTime?
+  reminderHourBeforeSentAt DateTime?
+  notes                    String?
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
 
   application Application @relation(fields: [applicationId], references: [id])
 
@@ -1781,7 +1792,60 @@ model CareerPage {
   coverImage   String?
   brandColor   String?
   videoUrl     String?
+  /// Ordered content blocks (gallery, stats, testimonials, team), validated by lib/career/sections.ts.
+  sections     Json?
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
   organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+}
+
+// ============ MESSAGING ============
+
+/// One chat thread per application: the candidate and the organization that owns the job
+/// (company or agency). Org members with access to the application can read and reply.
+model Conversation {
+  id              String   @id @default(cuid())
+  applicationId   String   @unique
+  orgId           String
+  /// The candidate's user account (a candidate without an account cannot chat).
+  candidateUserId String
+  lastMessageAt   DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  application Application        @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  messages    Message[]
+  reads       ConversationRead[]
+
+  @@index([orgId, lastMessageAt])
+  @@index([candidateUserId, lastMessageAt])
+}
+
+model Message {
+  id             String   @id @default(cuid())
+  conversationId String
+  senderId       String
+  body           String
+  /// TEXT, INTERVIEW_PROPOSAL (interviewId set), SYSTEM
+  kind           String   @default("TEXT")
+  interviewId    String?
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+/// Per-user read and e-mail state of a conversation (drives unread badges and digests).
+model ConversationRead {
+  conversationId String
+  userId         String
+  lastReadAt     DateTime?
+  /// Last time this user was e-mailed about this conversation (first-message mail or digest).
+  lastEmailedAt  DateTime?
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId])
 }
