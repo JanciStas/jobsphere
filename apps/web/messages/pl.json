@@ -3834,5 +3834,85 @@
       "employers": "Dla pracodawców"
     },
     "footerLink": "FAQ"
+  },
+  "homePage": {
+    "search": {
+      "formLabel": "Wyszukiwanie ofert pracy",
+      "keywordLabel": "Stanowisko, firma lub słowo kluczowe",
+      "keywordPlaceholder": "np. księgowy, magazynier, Java",
+      "locationLabel": "Lokalizacja",
+      "anywhere": "Cała Słowacja",
+      "remote": "Praca zdalna",
+      "regionsGroup": "Kraje",
+      "submit": "Szukaj ofert"
+    },
+    "regions": {
+      "BA": "Kraj bratysławski",
+      "TT": "Kraj trnawski",
+      "TN": "Kraj trenczyński",
+      "NR": "Kraj nitrzański",
+      "ZA": "Kraj żyliński",
+      "BB": "Kraj bańskobystrzycki",
+      "PO": "Kraj preszowski",
+      "KE": "Kraj koszycki"
+    },
+    "quickLinks": {
+      "regions": "Oferty według kraju",
+      "workModes": "Tryb pracy",
+      "jobTypes": "Rodzaj zatrudnienia"
+    },
+    "workModes": {
+      "REMOTE": "Zdalnie",
+      "HYBRID": "Hybrydowo",
+      "ONSITE": "Stacjonarnie"
+    },
+    "jobTypes": {
+      "FULL_TIME": "Pełny etat",
+      "PART_TIME": "Niepełny etat",
+      "CONTRACT": "Umowa / B2B",
+      "FREELANCE": "Freelance",
+      "INTERNSHIP": "Staż"
+    },
+    "stats": {
+      "label": "JobSphere w liczbach",
+      "jobs": "aktywnych ofert",
+      "companies": "firm rekrutuje",
+      "gigs": "otwartych zleceń"
+    },
+    "heroLinks": "Szybkie linki",
+    "latestJobs": {
+      "title": "Najnowsze oferty",
+      "subtitle": "Świeżo opublikowane oferty od zweryfikowanych pracodawców.",
+      "viewAll": "Zobacz wszystkie oferty",
+      "empty": "Obecnie nie ma opublikowanych ofert.",
+      "emptyCta": "Dodaj ofertę",
+      "salaryFrom": "od {amount}",
+      "salaryUpTo": "do {amount}"
+    },
+    "gigs": {
+      "title": "Zadania jednorazowe i zlecenia",
+      "subtitle": "Krótkoterminowe projekty dla freelancerów — wybierz i wyślij ofertę.",
+      "viewAll": "Wszystkie zlecenia",
+      "empty": "Obecnie nie ma otwartych zleceń.",
+      "emptyCta": "Utwórz profil freelancera",
+      "budget": "Budżet",
+      "budgetNegotiable": "Budżet do uzgodnienia",
+      "duration": "{days, plural, one {# dzień} other {# dni}}"
+    },
+    "companies": {
+      "title": "Firmy, które u nas rekrutują",
+      "subtitle": "Zobacz, kto właśnie zatrudnia nowych ludzi.",
+      "viewAll": "Wszystkie firmy",
+      "openJobs": "{count, plural, =0 {brak otwartych ofert} one {# oferta} few {# oferty} many {# ofert} other {# oferty}}"
+    },
+    "employers": {
+      "title": "Szukasz nowych współpracowników?",
+      "subtitle": "Opublikuj ofertę w kilka minut i zarządzaj kandydatami w jednym miejscu — z AI, która pomoże znaleźć właściwe osoby.",
+      "point1": "Oferta widoczna dla tysięcy kandydatów",
+      "point2": "Przejrzysta selekcja kandydatów i rozmowy",
+      "point3": "Własna strona kariery firmy",
+      "postJob": "Dodaj ofertę",
+      "pricing": "Zobacz cennik"
+    }
   }
 }

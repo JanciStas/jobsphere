@@ -3834,5 +3834,85 @@
       "employers": "Pre zamestnávateľov"
     },
     "footerLink": "Časté otázky"
+  },
+  "homePage": {
+    "search": {
+      "formLabel": "Vyhľadávanie pracovných ponúk",
+      "keywordLabel": "Pozícia, firma alebo kľúčové slovo",
+      "keywordPlaceholder": "napr. účtovník, skladník, Java",
+      "locationLabel": "Lokalita",
+      "anywhere": "Celé Slovensko",
+      "remote": "Práca na diaľku (remote)",
+      "regionsGroup": "Kraje",
+      "submit": "Hľadať ponuky"
+    },
+    "regions": {
+      "BA": "Bratislavský kraj",
+      "TT": "Trnavský kraj",
+      "TN": "Trenčiansky kraj",
+      "NR": "Nitriansky kraj",
+      "ZA": "Žilinský kraj",
+      "BB": "Banskobystrický kraj",
+      "PO": "Prešovský kraj",
+      "KE": "Košický kraj"
+    },
+    "quickLinks": {
+      "regions": "Ponuky podľa kraja",
+      "workModes": "Spôsob práce",
+      "jobTypes": "Typ úväzku"
+    },
+    "workModes": {
+      "REMOTE": "Na diaľku",
+      "HYBRID": "Hybridne",
+      "ONSITE": "Na pracovisku"
+    },
+    "jobTypes": {
+      "FULL_TIME": "Plný úväzok",
+      "PART_TIME": "Skrátený úväzok",
+      "CONTRACT": "Na zmluvu / živnosť",
+      "FREELANCE": "Freelance",
+      "INTERNSHIP": "Stáž"
+    },
+    "stats": {
+      "label": "JobSphere v číslach",
+      "jobs": "aktívnych ponúk",
+      "companies": "firiem hľadá",
+      "gigs": "otvorených zákaziek"
+    },
+    "heroLinks": "Rýchle odkazy",
+    "latestJobs": {
+      "title": "Najnovšie ponuky",
+      "subtitle": "Čerstvo zverejnené pracovné miesta od overených zamestnávateľov.",
+      "viewAll": "Zobraziť všetky ponuky",
+      "empty": "Momentálne tu nie sú žiadne zverejnené ponuky.",
+      "emptyCta": "Zverejniť ponuku",
+      "salaryFrom": "od {amount}",
+      "salaryUpTo": "do {amount}"
+    },
+    "gigs": {
+      "title": "Jednorazové úlohy a zákazky",
+      "subtitle": "Krátkodobé projekty pre freelancerov a živnostníkov — vyberte si a pošlite ponuku.",
+      "viewAll": "Všetky zákazky",
+      "empty": "Momentálne nie sú otvorené žiadne zákazky.",
+      "emptyCta": "Vytvoriť profil freelancera",
+      "budget": "Rozpočet",
+      "budgetNegotiable": "Rozpočet dohodou",
+      "duration": "{days, plural, one {# deň} few {# dni} other {# dní}}"
+    },
+    "companies": {
+      "title": "Firmy, ktoré u nás hľadajú",
+      "subtitle": "Pozrite sa, kto práve prijíma nových ľudí.",
+      "viewAll": "Všetky firmy",
+      "openJobs": "{count, plural, =0 {bez otvorených ponúk} one {# ponuka} few {# ponuky} other {# ponúk}}"
+    },
+    "employers": {
+      "title": "Hľadáte nových kolegov?",
+      "subtitle": "Zverejnite ponuku za pár minút a spravujte uchádzačov na jednom mieste — s AI, ktorá vám pomôže nájsť tých správnych.",
+      "point1": "Ponuka viditeľná pre tisíce uchádzačov",
+      "point2": "Prehľadný výber kandidátov a pohovory",
+      "point3": "Vlastná kariérna stránka firmy",
+      "postJob": "Zverejniť ponuku",
+      "pricing": "Pozrieť cenník"
+    }
   }
 }
