@@ -89,7 +89,7 @@
     "searchPlaceholder": "Hledat podle pozice, firmy nebo lokality...",
     "workMode": "Pracovní režim",
     "jobType": "Typ úvazku",
-    "seniority": "Seniority",
+    "seniority": "Seniorita",
     "seniorityLevel": "Úroveň seniorita",
     "perMonth": "měsíc",
     "upTo": "až",
@@ -132,7 +132,7 @@
     "login": {
       "title": "Vítejte zpět",
       "subtitle": "Přihlaste se ke svému účtu",
-      "email": "Email",
+      "email": "E-mail",
       "password": "Heslo",
       "rememberMe": "Zapamatovat si mě",
       "forgotPassword": "Zapomněli jste heslo?",
@@ -190,7 +190,7 @@
       "title": "Vytvořit účet",
       "subtitle": "Začněte s JobSphere ještě dnes",
       "name": "Celé jméno",
-      "email": "Email",
+      "email": "E-mail",
       "password": "Heslo",
       "confirmPassword": "Potvrdit heslo",
       "terms": "Souhlasím s Podmínkami a Zásadami ochrany osobních údajů",
@@ -304,7 +304,7 @@
     "noteAddFailed": "Nepodařilo se přidat poznámku"
   },
   "employer": {
-    "dashboard": "ATS Dashboard",
+    "dashboard": "Přehled ATS",
     "manage": "Spravujte vaše pracovní nabídky a kandidáty",
     "newPosition": "Nová pozice",
     "activePositions": "Aktivní pozice",
@@ -347,14 +347,14 @@
       "fullTime": "Plný úvazek",
       "partTime": "Částečný úvazek",
       "contract": "Kontrakt",
-      "freelance": "Freelance",
+      "freelance": "Živnost / freelance",
       "internship": "Stáž",
       "seniorityLevel": "Úroveň seniorita",
       "junior": "Junior",
       "mid": "Střední úroveň",
       "senior": "Senior",
-      "lead": "Lead",
-      "executive": "Executive",
+      "lead": "Vedoucí týmu",
+      "executive": "Vrcholový management",
       "department": "Oddělení",
       "departmentPlaceholder": "např. IT, Marketing",
       "locationWorkMode": "Lokalita a pracovní režim",
@@ -388,7 +388,7 @@
       "jobPostedSuccess": "Nabídka práce byla úspěšně zveřejněna!",
       "assignRecruiter": "Přiřadit recruitera",
       "assignRecruiterDesc": "Volitelně přiřaďte sub-HR recruitera, který bude spravovat tuto nabídku",
-      "recruiter": "Recruiter",
+      "recruiter": "Náborář",
       "recruiterPlaceholder": "Vyberte člena týmu",
       "unassigned": "Nepřiřazeno",
       "media": "Média inzerátu",
@@ -485,7 +485,7 @@
       "next": "Další"
     },
     "pipeline": {
-      "title": "Pipeline",
+      "title": "Náborový proces",
       "metaDescription": "Kanban board přehled kandidátů.",
       "subtitle": "Přesouvejte kandidáty mezi fázemi"
     },
@@ -580,7 +580,7 @@
       "rejectConfirmTitle": "Potvrdit odmítnutí",
       "rejectConfirmDescription": "Opravdu odmítnout {count} kandidátů? Tato akce změní jejich fázi na Odmítnutý.",
       "email": "E-mail",
-      "exportCsv": "Export CSV",
+      "exportCsv": "Exportovat CSV",
       "moveFailed": "Nepodařilo se přesunout přihlášky",
       "movedSuccess": "Přesunuto {count}",
       "rejectFailed": "Nepodařilo se odmítnout přihlášky",
@@ -733,7 +733,7 @@
       "stats": {
         "candidates": "234 aktivních kandidátů",
         "today": "Dnes přibylo +12",
-        "aiMatch": "92% AI match score",
+        "aiMatch": "92% shoda podle AI",
         "position": "Senior React Developer",
         "avgTime": "3.2 dní průměrný čas",
         "process": "Od přihlášky po interview"
@@ -749,7 +749,7 @@
         "description": "Přístup k tisícům kvalifikovaných profesionálů hledajících nové příležitosti."
       },
       "aiMatching": {
-        "title": "AI-Powered Matching",
+        "title": "Párování pomocí AI",
         "description": "Naše AI technologie automaticky vyhodnotí a přiřadí nejlepší kandidáty k vašim pozicím."
       },
       "fastRecruitment": {
@@ -787,7 +787,7 @@
       "starter": {
         "name": "Starter",
         "description": "Pro malé týmy",
-        "price": "Free",
+        "price": "Zdarma",
         "cta": "Začít zdarma"
       },
       "pro": {
@@ -845,7 +845,7 @@
       },
       "enterprise": {
         "name": "Enterprise",
-        "price": "Custom",
+        "price": "Na míru",
         "description": "Pro velké organizace",
         "features": {
           "unlimitedPositions": "Neomezené pozice",
@@ -855,8 +855,8 @@
           "customIntegrations": "Custom integrace",
           "apiAccess": "Advanced API přístup",
           "whiteLabel": "White-label řešení",
-          "sla": "SLA 99.9%",
-          "customReporting": "Custom reporting"
+          "sla": "SLA 99,9 %",
+          "customReporting": "Reporty na míru"
         },
         "cta": "Kontaktovat prodej"
       }
@@ -870,7 +870,7 @@
         "multilingual": "Multilingvální podpora (5 jazyků)",
         "mobileApp": "Mobilní aplikace",
         "cvStorage": "Bezpečné úložiště CV",
-        "gdpr": "GDPR compliance",
+        "gdpr": "Soulad s GDPR",
         "database": "Databáze kandidátů",
         "support247": "24/7 technická podpora"
       }
@@ -908,7 +908,7 @@
       "personalInfo": {
         "title": "Osobní informace",
         "fullName": "Celé jméno",
-        "email": "Email",
+        "email": "E-mail",
         "phone": "Telefon",
         "location": "Lokalita",
         "linkedin": "LinkedIn profil",
@@ -1092,7 +1092,7 @@
     "chooseCVPlaceholder": "Vybrat CV",
     "default": "výchozí",
     "uploadCV": "Nahrát CV",
-    "uploadCVDescription": "PDF, DOC, DOCX (max 10MB)",
+    "uploadCVDescription": "PDF, DOC, DOCX (max. 10 MB)",
     "expectedSalary": "Očekávaný plat (Kč/měsíc)",
     "salaryPlaceholder": "např. 80000",
     "salaryDescription": "Volitelné - váš očekávaný měsíční hrubý plat",
@@ -1190,7 +1190,7 @@
       "description": "AI ATS systém pro rychlejší nalezení a přijetí nejlepších kandidátů."
     },
     "dashboard": {
-      "title": "Dashboard",
+      "title": "Přehled",
       "description": "Spravujte své žádosti o práci a profil."
     },
     "employer": {
@@ -1371,65 +1371,65 @@
     "jobRemote": "Na dálku"
   },
   "legal": {
-    "lastUpdated": "Last updated: {date}",
+    "lastUpdated": "Naposledy aktualizováno: {date}",
     "privacy": {
-      "title": "Privacy Policy",
-      "intro": "JobSphere respects your privacy. This document describes what personal data we process, for what purpose, and how you can exercise your rights.",
+      "title": "Ochrana soukromí",
+      "intro": "JobSphere respektuje vaše soukromí. Tento dokument popisuje, jaké osobní údaje zpracováváme, za jakým účelem a jak můžete uplatnit svá práva.",
       "dataCollected": {
-        "heading": "What data we collect",
-        "body": "We collect data you provide during registration (name, email), data you submit via CV upload (contact details, experience, education), and data generated by service use (logs, IP address, cookies)."
+        "heading": "Jaké údaje shromažďujeme",
+        "body": "Shromažďujeme údaje, které nám sami poskytnete při registraci (jméno, e-mail), při odeslání životopisu (kontaktní údaje, praxe, vzdělání), a údaje vznikající používáním služby (logy, IP adresa, cookies)."
       },
       "dataUse": {
-        "heading": "How we use your data",
-        "body": "We use your data to facilitate job matching, communicate with you, improve our AI matching service, and meet legal obligations. We do not share personal data with third parties outside the hiring process you applied for, without your explicit consent."
+        "heading": "K čemu údaje používáme",
+        "body": "Údaje používáme ke zprostředkování pracovních nabídek, ke komunikaci s vámi, ke zlepšování služby (párování pomocí AI) a k plnění zákonných povinností. Bez vašeho výslovného souhlasu nepředáváme osobní údaje třetím stranám mimo výběrové řízení, do kterého jste se přihlásili."
       },
       "rights": {
-        "heading": "Your rights",
-        "body": "You have the right to access, rectify, erase, port your data, and object to processing. We respond within 30 days as required by law."
+        "heading": "Vaše práva",
+        "body": "Máte právo na přístup, opravu, výmaz a přenositelnost údajů a právo vznést námitku proti zpracování. Žádosti vyřizujeme v zákonné lhůtě 30 dnů."
       },
       "contact": {
-        "heading": "Contact",
-        "body": "For privacy-related questions or to exercise your rights, contact privacy@jobsphere.eu."
+        "heading": "Kontakt",
+        "body": "S dotazy ohledně soukromí nebo pro uplatnění svých práv nás kontaktujte na privacy@jobsphere.eu."
       }
     },
     "terms": {
-      "title": "Terms of Service",
-      "intro": "By using JobSphere you agree to these terms. If you do not agree, do not use the service.",
+      "title": "Podmínky používání",
+      "intro": "Používáním JobSphere souhlasíte s těmito podmínkami. Pokud s nimi nesouhlasíte, službu nepoužívejte.",
       "usage": {
-        "heading": "Service use",
-        "body": "You may use the service only in accordance with applicable laws of Slovakia and the EU. Any attempts at security breaches, unauthorized scraping, or misuse of other users' content are prohibited."
+        "heading": "Používání služby",
+        "body": "Službu smíte používat pouze v souladu s platnými právními předpisy Slovenska a EU. Zakázány jsou jakékoli pokusy o narušení bezpečnosti, neoprávněný sběr dat nebo zneužití obsahu jiných uživatelů."
       },
       "accounts": {
-        "heading": "Accounts and registration",
-        "body": "You are responsible for the security of your login credentials. Notify us immediately if you suspect unauthorized account access."
+        "heading": "Účty a registrace",
+        "body": "Za bezpečnost svých přihlašovacích údajů odpovídáte vy. Pokud máte podezření na neoprávněný přístup k účtu, neprodleně nás kontaktujte."
       },
       "content": {
-        "heading": "Content",
-        "body": "You are responsible for any content you upload (CVs, job postings, messages). JobSphere reserves the right to remove content that violates the law or these terms."
+        "heading": "Obsah",
+        "body": "Za obsah, který nahrajete (životopisy, inzeráty, zprávy), odpovídáte vy. JobSphere si vyhrazuje právo odstranit obsah, který porušuje zákon nebo tyto podmínky."
       },
       "liability": {
-        "heading": "Liability",
-        "body": "JobSphere does not guarantee the conclusion of an employment relationship nor the accuracy of data provided by other users. The service is provided 'as is'."
+        "heading": "Odpovědnost",
+        "body": "JobSphere neručí za uzavření pracovního poměru ani za pravdivost údajů uvedených jinými uživateli. Služba je poskytována „tak, jak je“."
       }
     },
     "gdpr": {
-      "title": "GDPR Compliance",
-      "intro": "JobSphere processes personal data in compliance with Regulation (EU) 2016/679 (GDPR) and Slovak Act No. 18/2018 Coll.",
+      "title": "Soulad s GDPR",
+      "intro": "JobSphere zpracovává osobní údaje v souladu s Nařízením (EU) 2016/679 (GDPR) a slovenským zákonem č. 18/2018 Z. z.",
       "controller": {
-        "heading": "Data controller",
-        "body": "The data controller is JobSphere, contact email gdpr@jobsphere.eu."
+        "heading": "Správce údajů",
+        "body": "Správcem údajů je JobSphere, kontaktní e-mail gdpr@jobsphere.eu."
       },
       "rights": {
-        "heading": "Your GDPR rights",
-        "access": "Right of access (Art. 15)",
-        "rectify": "Right to rectification (Art. 16)",
-        "erase": "Right to erasure ('right to be forgotten', Art. 17)",
-        "portability": "Right to data portability (Art. 20)",
-        "object": "Right to object to processing (Art. 21)"
+        "heading": "Vaše práva podle GDPR",
+        "access": "Právo na přístup k údajům (čl. 15)",
+        "rectify": "Právo na opravu (čl. 16)",
+        "erase": "Právo na výmaz („právo být zapomenut“, čl. 17)",
+        "portability": "Právo na přenositelnost údajů (čl. 20)",
+        "object": "Právo vznést námitku proti zpracování (čl. 21)"
       },
       "exercise": {
-        "heading": "How to exercise your rights",
-        "body": "Submit a request via email to gdpr@jobsphere.eu or through the DSAR form in your account (Settings → Privacy). We respond within 30 days."
+        "heading": "Jak uplatnit svá práva",
+        "body": "Žádost můžete podat e-mailem na gdpr@jobsphere.eu nebo přes formulář DSAR ve svém účtu (Nastavení → Soukromí). Vyřídíme ji do 30 dnů."
       }
     }
   },
@@ -1453,19 +1453,19 @@
     "title": "ATS Funkcie",
     "intro": "JobSphere je kompletný AI-powered Applicant Tracking System pre moderné HR tímy. Tu je prehľad hlavných funkcií.",
     "ai": {
-      "heading": "AI matching",
+      "heading": "Párování pomocí AI",
       "body": "Claude AI od Anthropic vyhodnocuje skill match medzi kandidátom a pozíciou vrátane skúseností, vzdelania a soft skills."
     },
     "parsing": {
-      "heading": "CV parsing",
+      "heading": "Zpracování životopisů",
       "body": "Automatická extrakcia meno, kontakt, skills, experience a vzdelanie z PDF a DOCX. Fallback OCR pre skenované dokumenty."
     },
     "pipeline": {
-      "heading": "Pipeline kanban",
+      "heading": "Kanban náborového procesu",
       "body": "Vizuálny board so 7 stagmi (Nové, Posudzovanie, Pohovor, Ponuka, Prijatý, Odmietnutý). Drag-drop presun kandidátov."
     },
     "analytics": {
-      "heading": "Recruitment analytics",
+      "heading": "Analytika náboru",
       "body": "Time-to-hire, conversion funnel, source effectiveness, top jobs. Real-time dashboard pre HR manažérov."
     },
     "email": {
@@ -1473,7 +1473,7 @@
       "body": "Automatizované drip kampane s podmienkami (stage change, opened, replied). Personalizácia per kandidát."
     },
     "assessments": {
-      "heading": "Skills assessments",
+      "heading": "Testy dovedností",
       "body": "Online testy zručností s automatickým hodnotením. Štandardizované batérie pre tech, sales, marketing."
     }
   },
@@ -1514,14 +1514,14 @@
   },
   "admin": {
     "nav": {
-      "panelTitle": "Admin Panel",
+      "panelTitle": "Administrace",
       "dashboard": "Nástěnka",
       "users": "Uživatelé",
       "organizations": "Organizace",
       "jobs": "Nabídky",
       "subscriptions": "Předplatná",
       "gdpr": "GDPR žádosti",
-      "audit": "Audit log",
+      "audit": "Auditní záznam",
       "settings": "Nastavení",
       "logout": "Odhlásit se"
     },
@@ -1531,7 +1531,7 @@
       "email": "E-mail",
       "slug": "Slug",
       "role": "Role",
-      "status": "Status",
+      "status": "Stav",
       "state": "Stav",
       "date": "Datum",
       "plan": "Plán",
@@ -1865,9 +1865,9 @@
   "settingsTabs": {
     "roles": {
       "ORG_ADMIN": "Správce",
-      "RECRUITER": "Recruiter",
+      "RECRUITER": "Náborář",
       "SUB_HR": "Sub-HR",
-      "HIRING_MANAGER": "Hiring Manager",
+      "HIRING_MANAGER": "Náborový manažer",
       "AGENCY": "Agentura"
     },
     "team": {
@@ -2064,7 +2064,7 @@
   "teamMembers": {
     "roles": {
       "ORG_ADMIN": "Administrátor organizace",
-      "RECRUITER": "Recruiter",
+      "RECRUITER": "Náborář",
       "SUB_HR": "Sub-HR",
       "HIRING_MANAGER": "Náborový manažer",
       "AGENCY": "Agentura"
@@ -2183,8 +2183,8 @@
     "backToDashboard": "Zpět na dashboard",
     "salaryFrom": "Od {amount} €",
     "salaryTo": "Do {amount} €",
-    "remote": "Remote",
-    "hybrid": "Hybrid",
+    "remote": "Na dálku",
+    "hybrid": "Hybridně",
     "appliedOn": "Přihlášeno {date}",
     "coverLetter": "Motivační dopis",
     "timelineTitle": "Časová osa přihlášky",
@@ -2244,14 +2244,14 @@
     "minSalary": "Minimální plat (€/měsíc)",
     "maxSalary": "Maximální plat (€/měsíc)",
     "workMode": "Preferovaný pracovní režim",
-    "remote": "Remote",
-    "hybrid": "Hybrid",
+    "remote": "Na dálku",
+    "hybrid": "Hybridně",
     "onsite": "Na místě",
     "skills": "Klíčové dovednosti (oddělené čárkou)",
     "savePrefs": "Uložit preference"
   },
   "adminAudit": {
-    "title": "Audit log",
+    "title": "Auditní záznam",
     "intro": "Posledních {count} záznamů za {days} dní. Seznam není stránkovaný — starší záznamy jsou v databázi, jen se sem nevejdou.",
     "all": "Vše",
     "recordCount": "{count} záznamů",
@@ -2289,7 +2289,7 @@
     "applicationsOverTime": "Přihlášky v čase",
     "conversionFunnel": "Konverzní trychtýř",
     "stageApplied": "Přihlášeno",
-    "stageScreening": "Screening",
+    "stageScreening": "Posuzování",
     "stageInterview": "Pohovor",
     "stageHired": "Přijato"
   },
@@ -2299,8 +2299,8 @@
     "loadFailed": "Načtení skóre shody se nezdařilo",
     "retry": "Zkusit znovu",
     "noPositions": "Žádné otevřené pozice k porovnání",
-    "remote": "Remote",
-    "hybrid": "Hybrid",
+    "remote": "Na dálku",
+    "hybrid": "Hybridně",
     "onsite": "Na místě",
     "matchPercent": "Shoda {percent} %",
     "bm25": "BM25 (klíčová slova)",
@@ -3287,7 +3287,7 @@
       }
     },
     "audit": {
-      "title": "Audit log",
+      "title": "Auditní záznam",
       "intro": "Historie změn a akcí na platformě.",
       "exportCsv": "Exportovat CSV",
       "exportNote": "Export obsahuje nejvýše {limit} řádků, bez user-agent.",
@@ -3870,7 +3870,7 @@
       "FULL_TIME": "Plný úvazek",
       "PART_TIME": "Zkrácený úvazek",
       "CONTRACT": "Na smlouvu / IČO",
-      "FREELANCE": "Freelance",
+      "FREELANCE": "Živnost / freelance",
       "INTERNSHIP": "Stáž"
     },
     "stats": {
@@ -4189,8 +4189,8 @@
       "importDrafts": "Importovat jako koncepty ({count})",
       "importPublish": "Importovat a zveřejnit ({count})",
       "openImport": "Importovat inzeráty",
-      "exportCsv": "Export CSV",
-      "exportXml": "Export XML"
+      "exportCsv": "Exportovat CSV",
+      "exportXml": "Exportovat XML"
     },
     "result": {
       "summary": "Hotovo: {created} nových, {updated} aktualizovaných inzerátů.",
@@ -4254,7 +4254,7 @@
       "ORG_ADMIN": "Hlavní náborář",
       "RECRUITER": "Náborář",
       "SUB_HR": "Náborář (sub-HR)",
-      "HIRING_MANAGER": "Hiring manager",
+      "HIRING_MANAGER": "Náborový manažer",
       "AGENCY": "Agentura"
     },
     "roleDescriptions": {
