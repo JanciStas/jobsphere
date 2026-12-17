@@ -8,6 +8,7 @@
  * environment. The transcribed text is then fed into the normal CV-parse step.
  */
 
+import { DEFAULT_OPENROUTER_CV_MODEL } from '@jobsphere/ai'
 import { logger } from './logger'
 
 const OCR_PROMPT =
@@ -60,7 +61,8 @@ export async function visionExtractText(
         ]
 
     const body: Record<string, unknown> = {
-      model: 'google/gemini-2.5-flash-lite',
+      // Multimodal default on purpose (not the env-overridable CV model, which may be text-only).
+      model: DEFAULT_OPENROUTER_CV_MODEL,
       messages: [{ role: 'user', content }],
       max_tokens: 4096,
       temperature: 0,

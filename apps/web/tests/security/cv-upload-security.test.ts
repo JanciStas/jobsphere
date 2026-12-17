@@ -387,16 +387,16 @@ describe('CV Upload Security Tests', () => {
 
       const buffer = await zip.generateAsync({ type: 'nodebuffer' })
 
-      // Should not throw - no macros detected. The method may be node_docx or metadata_fallback
-      // depending on how much text mammoth extracts from the minimal fixture; the security
-      // invariant is that a macro-free DOCX is ACCEPTED (not rejected).
+      // Should not throw - no macros detected. The method may be node_docx or 'none' (typed
+      // `unreadable` result) depending on how much text mammoth extracts from the minimal
+      // fixture; the security invariant is that a macro-free DOCX is ACCEPTED (not rejected).
       const result = await parseCV(buffer, {
         filename: 'clean-cv.docx',
         mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         fileSize: buffer.length,
       })
 
-      expect(['node_docx', 'metadata_fallback']).toContain(result.method)
+      expect(['node_docx', 'none']).toContain(result.method)
     })
   })
 

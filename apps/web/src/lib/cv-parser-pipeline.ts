@@ -1,22 +1,19 @@
 /**
  * CV Parser Pipeline with Multi-Stage Fallbacks
  * Stage 1: Node.js parsers (pdf-parse, mammoth)
- * Stage 2: OCR fallback (Python/Tesseract)
- * Stage 3: Metadata extraction (graceful degradation)
+ * Stage 2a: Vision OCR (multimodal LLM via OpenRouter) — works on Vercel
+ * Stage 2b: Python/Tesseract OCR — only where that service can run (skipped on Vercel)
+ * When no stage yields readable text the result is a typed failure
+ * (`ok: false, reason: 'unreadable'`) — never a fake "success" built from file metadata.
  */
 
 import { CVParseErrorCode, CVErrors, CVParseException } from '@jobsphere/ai'
 import { logger } from './logger'
 
-export interface ParseResult {
-  text: string
-  method: 'node_pdf' | 'node_docx' | 'ocr_vision' | 'ocr_tesseract' | 'metadata_fallback'
-  confidence: number
-  extractedLength: number
-  error?: {
-    code: CVParseErrorCode
-    message: string
-  }
+/** Below this many characters no stage produced usable text. */
+const MIN_PIPELINE_TEXT_LENGTH = 20
+
+interface ParseResultBase {
   metadata: {
     filename: string
     mimeType: string
@@ -25,6 +22,32 @@ export interface ParseResult {
   }
   traceId: string
 }
+
+export interface ParseSuccess extends ParseResultBase {
+  ok: true
+  text: string
+  method: 'node_pdf' | 'node_docx' | 'ocr_vision' | 'ocr_tesseract'
+  confidence: number
+  extractedLength: number
+  error?: never
+}
+
+export interface ParseFailure extends ParseResultBase {
+  ok: false
+  /** No stage produced readable text (scanned PDF without OCR, image-only, empty…). */
+  reason: 'unreadable'
+  text: ''
+  method: 'none'
+  confidence: 0
+  /** Length of the best (unusable) text any stage produced — diagnostics only. */
+  extractedLength: number
+  error: {
+    code: CVParseErrorCode
+    message: string
+  }
+}
+
+export type ParseResult = ParseSuccess | ParseFailure
 
 /**
  * PDF text extraction using pdf-parse
@@ -103,16 +126,15 @@ import { callPythonOCR as callOCR } from './ocr-client'
 import { visionExtractText } from './vision-ocr'
 
 /**
- * Extract metadata as fallback when text extraction fails
+ * The Python/Tesseract OCR stage needs Docker or a local Python install. Neither exists
+ * on Vercel serverless, where the call would only burn time until OCR_TIMEOUT. Run it
+ * only where it can work: never on Vercel (`VERCEL` env is set there), and not when
+ * ENABLE_OCR=false.
  */
-function extractMetadataFallback(metadata: {
-  filename: string
-  mimeType: string
-  fileSize: number
-}): string {
-  // Return filename without extension as last resort
-  const nameWithoutExt = metadata.filename.replace(/\.[^/.]+$/, '')
-  return `Filename: ${nameWithoutExt}\nFile type: ${metadata.mimeType}\nSize: ${metadata.fileSize} bytes`
+export function isTesseractOcrAvailable(): boolean {
+  if (process.env.ENABLE_OCR === 'false') return false
+  if (process.env.VERCEL) return false
+  return true
 }
 
 /**
@@ -125,15 +147,15 @@ export async function parseCV(
   const traceId = crypto.randomUUID()
   const startTime = Date.now()
 
+  // No filename in logs: CV files are usually named after the candidate (PII).
   logger.info('CV parse pipeline started', {
     traceId,
-    filename: metadata.filename,
     mimeType: metadata.mimeType,
     fileSize: metadata.fileSize || buffer.byteLength,
   })
 
   let text = ''
-  let method: ParseResult['method'] = 'node_pdf'
+  let method: ParseSuccess['method'] = 'node_pdf'
   let confidence = 0.95
   const fileSize = metadata.fileSize || buffer.byteLength
 
@@ -144,7 +166,6 @@ export async function parseCV(
       traceId,
       fileSize,
       maxSize: MAX_FILE_SIZE,
-      filename: metadata.filename,
     })
     throw new CVParseException(CVErrors.fileTooLarge(fileSize, MAX_FILE_SIZE))
   }
@@ -218,8 +239,11 @@ export async function parseCV(
     }
   }
 
-  // Stage 2b: Python Tesseract OCR (legacy fallback, e.g. if vision is unavailable)
-  if (text.length < 50) {
+  // Stage 2b: Python Tesseract OCR (legacy fallback, e.g. if vision is unavailable).
+  // Skipped where the service can't exist (Vercel) instead of waiting for a timeout.
+  if (text.length < 50 && !isTesseractOcrAvailable()) {
+    logger.info('Tesseract OCR skipped - not available in this environment', { traceId })
+  } else if (text.length < 50) {
     try {
       const ocrResult = await callOCR(buffer, metadata, traceId)
 
@@ -244,29 +268,26 @@ export async function parseCV(
     }
   }
 
-  // Stage 3: Graceful fallback - extract metadata
-  if (text.length < 20) {
-    logger.warn('Insufficient text after all parsers', {
+  // No text from any stage → typed failure (no fake metadata "CV"). Borderline short
+  // texts (< MIN_CV_TEXT_LENGTH) still pass here; /api/cv/parse rejects them with the
+  // same `unreadable` reason before any AI call (isReadableCvText).
+  if (text.trim().length < MIN_PIPELINE_TEXT_LENGTH) {
+    logger.warn('No readable text after all parsers', {
       traceId,
       finalLength: text.length,
       duration: Date.now() - startTime,
     })
 
-    // Return metadata fallback instead of throwing
-    const metadataText = extractMetadataFallback({
-      filename: metadata.filename,
-      mimeType: metadata.mimeType,
-      fileSize,
-    })
-
     return {
-      text: metadataText,
-      method: 'metadata_fallback',
+      ok: false,
+      reason: 'unreadable',
+      text: '',
+      method: 'none',
       confidence: 0,
-      extractedLength: metadataText.length,
+      extractedLength: text.length,
       error: {
         code: CVParseErrorCode.FILE_NO_TEXT,
-        message: 'No text extracted after all parsing attempts',
+        message: 'No readable text extracted after all parsing attempts',
       },
       metadata: {
         filename: metadata.filename,
@@ -287,6 +308,7 @@ export async function parseCV(
   })
 
   return {
+    ok: true,
     text,
     method,
     confidence,

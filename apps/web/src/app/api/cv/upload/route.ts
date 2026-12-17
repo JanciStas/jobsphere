@@ -14,6 +14,7 @@ import { securityCheck } from '@/lib/antivirus'
 import { uploadCV } from '@/lib/cv-storage'
 import { CVParseException } from '@jobsphere/ai'
 import { logger } from '@/lib/logger'
+import { CV_PARSE_FAILURE_HTTP } from '@/lib/cv-parse-failure'
 import { createHash } from 'crypto'
 
 export const POST = withCsrfProtection<NextRequest>(
@@ -104,6 +105,27 @@ export const POST = withCsrfProtection<NextRequest>(
             fileSize: file.size,
           })
 
+          // No readable text (scanned PDF without OCR, image-only file, empty doc):
+          // tell the client clearly instead of returning filename metadata as "CV text".
+          if (!parseResult.ok) {
+            logger.warn('CV has no readable text', {
+              requestId,
+              traceId: parseResult.traceId,
+              extractedLength: parseResult.extractedLength,
+            })
+            const { status, code } = CV_PARSE_FAILURE_HTTP.unreadable
+            return NextResponse.json(
+              {
+                error: 'Could not read any text from the CV',
+                code,
+                reason: parseResult.reason,
+                traceId: parseResult.traceId,
+                hint: 'Upload a text-based PDF (not a scan) or DOCX, or fill the form manually',
+              },
+              { status },
+            )
+          }
+
           logger.info('CV parsed successfully', {
             requestId,
             traceId: parseResult.traceId,
@@ -126,12 +148,6 @@ export const POST = withCsrfProtection<NextRequest>(
             parseMethod: parseResult.method,
             confidence: parseResult.confidence,
             traceId: parseResult.traceId,
-            warning: parseResult.error
-              ? {
-                  code: parseResult.error.code,
-                  message: parseResult.error.message,
-                }
-              : undefined,
           })
         } catch (error) {
           if (error instanceof CVParseException) {

@@ -4834,5 +4834,10 @@
     "positionRemoved": "Position removed",
     "appliedOn": "Applied {date}",
     "rejectedOn": "Rejected {date}"
+  },
+  "cvParseErrors": {
+    "unreadable": "We couldn't read your CV — try a text-based PDF (not a scanned image) or a DOCX file, or fill in your details manually.",
+    "no_ai_provider": "Automatic CV reading is currently unavailable. Please fill in your details manually or try again later.",
+    "ai_failed": "We couldn't process your CV. Try again in a moment, upload it as DOCX, or fill in your details manually."
   }
 }

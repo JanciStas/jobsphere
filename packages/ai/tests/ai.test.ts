@@ -139,10 +139,15 @@ describe('AI Layer', () => {
         ],
       })
 
-      const result = await extractCvFromText('Minimal CV', {
-        apiKey: 'test-api-key',
-        locale: 'en',
-      })
+      // Needs to be long enough to count as readable CV text (texts under
+      // MIN_CV_TEXT_LENGTH are rejected as `unreadable` before any AI call).
+      const result = await extractCvFromText(
+        'Minimal CV of a junior developer. Skills: Python. No other details given.',
+        {
+          apiKey: 'test-api-key',
+          locale: 'en',
+        },
+      )
 
       expect(result).toBeDefined()
       expect(result.experiences).toHaveLength(0)

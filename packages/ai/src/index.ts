@@ -4,7 +4,39 @@
  */
 
 // CV Parsing
-export { extractCvFromText, summarizeCv, anonymizeCv, generateJobDescription } from './cv-parser'
+export {
+  parseCvText,
+  extractCvFromText,
+  summarizeCv,
+  anonymizeCv,
+  generateJobDescription,
+  isReadableCvText,
+  truncateCvText,
+  MIN_CV_TEXT_LENGTH,
+  MAX_CV_TEXT_CHARS,
+  type CvExtractionResult,
+  type CvExtractionFailureReason,
+  type CvAiProvider,
+  type CvParserConfig,
+  type CvParserLogger,
+} from './cv-parser'
+export {
+  extractJsonObject,
+  coerceExtractedCv,
+  normalizeCvDate,
+  isEmptyExtraction,
+  CvJsonError,
+} from './cv-schema'
+
+// Model ids (central, env-overridable)
+export {
+  DEFAULT_OPENROUTER_CV_MODEL,
+  DEFAULT_ANTHROPIC_CV_MODEL,
+  DEFAULT_ANTHROPIC_FAST_MODEL,
+  resolveOpenRouterCvModel,
+  resolveAnthropicCvModel,
+  resolveAnthropicFastModel,
+} from './models'
 
 // CV Errors
 export { CVParseErrorCode, CVParseException, CVErrors, type CVParseError } from './cv-errors'

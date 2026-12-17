@@ -3,8 +3,8 @@
  * Tests for multi-stage CV parsing with fallbacks
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { parseCV } from '../cv-parser-pipeline'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { parseCV, isTesseractOcrAvailable } from '../cv-parser-pipeline'
 import type { ParseResult } from '../cv-parser-pipeline'
 
 // Mock dependencies.
@@ -119,7 +119,7 @@ describe('CV Parser Pipeline', () => {
       })
 
       // Defensive: accept any fallback method — OCR or metadata fallback if OCR unavailable
-      expect(['node', 'ocr_tesseract', 'metadata_fallback']).toContain(result.method)
+      expect(['node', 'ocr_tesseract', 'none']).toContain(result.method)
       expect(result.text).toBeDefined()
     })
   })
@@ -185,7 +185,10 @@ describe('CV Parser Pipeline', () => {
   })
 
   describe('Text Extraction - TXT', () => {
-    it('should extract text from TXT files', async () => {
+    it('reports TXT (unsupported type, no parser) as unreadable instead of faking text', async () => {
+      // Previously this "passed" only because the metadata fallback put the filename
+      // ("resume.txt") into the text. TXT has no parser stage (and /api/cv/upload only
+      // accepts PDF/DOC/DOCX), so the honest result is a typed failure.
       const mockText = 'Plain text resume\nDeveloper'
       const mockBuffer = new TextEncoder().encode(mockText).buffer
 
@@ -195,9 +198,8 @@ describe('CV Parser Pipeline', () => {
         fileSize: mockBuffer.byteLength,
       })
 
-      // TXT files are decoded directly
-      expect(result.text).toContain('resume')
-      expect(result.extractedLength).toBeGreaterThan(0)
+      expect(result.ok).toBe(false)
+      expect(result.text).toBe('')
     })
   })
 
@@ -225,7 +227,7 @@ describe('CV Parser Pipeline', () => {
       })
 
       // Should fall back to metadata extraction
-      expect(result.method).toBe('metadata_fallback')
+      expect(result.method).toBe('none')
     })
 
     it('should detect VBA macros in DOCX', async () => {
@@ -309,9 +311,10 @@ describe('CV Parser Pipeline', () => {
         mimeType: 'application/pdf',
       })
 
-      // Should fall back to metadata extraction
-      expect(result.method).toBe('metadata_fallback')
-      expect(result.text).toContain('timeout')
+      // Typed failure instead of a fake metadata "CV"
+      expect(result.method).toBe('none')
+      expect(result.ok).toBe(false)
+      expect(result.text).toBe('')
     })
 
     it('should support multiple languages (EN, DE, SK)', async () => {
@@ -356,7 +359,7 @@ describe('CV Parser Pipeline', () => {
       })
 
       // Should fall back to metadata
-      expect(result.method).toBe('metadata_fallback')
+      expect(result.method).toBe('none')
       expect(result.text).toBeDefined()
       expect(result.error).toBeDefined()
     })
@@ -413,8 +416,8 @@ describe('CV Parser Pipeline', () => {
     })
   })
 
-  describe('Metadata Extraction', () => {
-    it('should extract filename as fallback', async () => {
+  describe('Unreadable files (no metadata fallback)', () => {
+    it('should return a typed unreadable failure, never the filename as CV text', async () => {
       const mockBuffer = new ArrayBuffer(60)
 
       // All parsers fail
@@ -430,11 +433,17 @@ describe('CV Parser Pipeline', () => {
         fileSize: 60,
       })
 
-      expect(result.method).toBe('metadata_fallback')
-      expect(result.text).toContain('John_Doe_Resume_2024')
+      expect(result.method).toBe('none')
+      expect(result.ok).toBe(false)
+      if (!result.ok) {
+        expect(result.reason).toBe('unreadable')
+        expect(result.error.code).toBe('file_no_text_after_ocr')
+      }
+      expect(result.text).toBe('')
+      expect(result.text).not.toContain('John_Doe')
     })
 
-    it('should include file metadata in fallback', async () => {
+    it('should include file metadata in the failure result', async () => {
       const mockBuffer = new ArrayBuffer(100)
 
       const pdfParse = await import('pdf-parse')
@@ -700,9 +709,9 @@ describe('CV Parser Pipeline', () => {
         mimeType: 'application/pdf',
       })
 
-      expect(result.method).toBe('metadata_fallback')
-      expect(result.error).toBeDefined()
-      expect(result.text).toContain('encrypted')
+      expect(result.method).toBe('none')
+      expect(result.ok).toBe(false)
+      expect(result.text).toBe('')
     })
 
     it('should handle DOCX with corrupted XML structure', async () => {
@@ -768,7 +777,7 @@ describe('CV Parser Pipeline', () => {
       })
 
       expect(result).toBeDefined()
-      expect(result.method).toBe('metadata_fallback')
+      expect(result.method).toBe('none')
     })
   })
 
@@ -789,9 +798,9 @@ describe('CV Parser Pipeline', () => {
         mimeType: 'application/pdf',
       })
 
-      expect(result.method).toBe('metadata_fallback')
-      expect(result.text).toContain('large-scanned')
-      expect(result.error).toBeDefined()
+      expect(result.method).toBe('none')
+      expect(result.ok).toBe(false)
+      expect(result.text).toBe('')
     })
 
     it('should handle OCR service unavailable', async () => {
@@ -810,7 +819,7 @@ describe('CV Parser Pipeline', () => {
         mimeType: 'application/pdf',
       })
 
-      expect(result.method).toBe('metadata_fallback')
+      expect(result.method).toBe('none')
       expect(result.error?.message).toBeDefined()
     })
 
@@ -841,7 +850,7 @@ describe('CV Parser Pipeline', () => {
       })
 
       // Should fall back to metadata since OCR is disabled
-      expect(result.method).toBe('metadata_fallback')
+      expect(result.method).toBe('none')
     })
 
     it('should handle OCR rate limiting', async () => {
@@ -860,7 +869,7 @@ describe('CV Parser Pipeline', () => {
         mimeType: 'application/pdf',
       })
 
-      expect(result.method).toBe('metadata_fallback')
+      expect(result.method).toBe('none')
       expect(result.error).toBeDefined()
     })
 
@@ -886,7 +895,67 @@ describe('CV Parser Pipeline', () => {
       })
 
       // Should fall back to metadata after OCR error
-      expect(result.method).toBe('metadata_fallback')
+      expect(result.method).toBe('none')
+    })
+  })
+
+  describe('Tesseract stage availability (Vercel)', () => {
+    const originalVercel = process.env.VERCEL
+    const originalEnableOcr = process.env.ENABLE_OCR
+
+    afterEach(() => {
+      if (originalVercel === undefined) delete process.env.VERCEL
+      else process.env.VERCEL = originalVercel
+      if (originalEnableOcr === undefined) delete process.env.ENABLE_OCR
+      else process.env.ENABLE_OCR = originalEnableOcr
+    })
+
+    it('skips the Python/Tesseract call on Vercel instead of waiting for a timeout', async () => {
+      process.env.VERCEL = '1'
+      const pdfParse = await import('pdf-parse')
+      vi.mocked(pdfParse.default).mockResolvedValueOnce({ text: '' } as any)
+      const ocrClient = await import('../ocr-client')
+
+      const result = await parseCV(new ArrayBuffer(100), {
+        filename: 'scan.pdf',
+        mimeType: 'application/pdf',
+      })
+
+      expect(ocrClient.callPythonOCR).not.toHaveBeenCalled()
+      expect(result.ok).toBe(false)
+      if (!result.ok) expect(result.reason).toBe('unreadable')
+    })
+
+    it('skips Tesseract when ENABLE_OCR=false', async () => {
+      delete process.env.VERCEL
+      process.env.ENABLE_OCR = 'false'
+      expect(isTesseractOcrAvailable()).toBe(false)
+    })
+
+    it('keeps Tesseract available outside Vercel by default', async () => {
+      delete process.env.VERCEL
+      delete process.env.ENABLE_OCR
+      expect(isTesseractOcrAvailable()).toBe(true)
+    })
+
+    it('still uses vision OCR on Vercel', async () => {
+      process.env.VERCEL = '1'
+      const pdfParse = await import('pdf-parse')
+      vi.mocked(pdfParse.default).mockResolvedValueOnce({ text: '' } as any)
+      const vision = await import('../vision-ocr')
+      vi.mocked(vision.visionExtractText).mockResolvedValueOnce({
+        success: true,
+        text: 'Ján Novák\nPracovné skúsenosti\nSoftvérový inžinier, ESET, 03/2019 – súčasnosť',
+        confidence: 0.6,
+      })
+
+      const result = await parseCV(new ArrayBuffer(100), {
+        filename: 'scan.pdf',
+        mimeType: 'application/pdf',
+      })
+
+      expect(result.ok).toBe(true)
+      expect(result.method).toBe('ocr_vision')
     })
   })
 

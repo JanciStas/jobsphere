@@ -4834,5 +4834,10 @@
     "positionRemoved": "Stelle entfernt",
     "appliedOn": "Beworben am {date}",
     "rejectedOn": "Abgelehnt am {date}"
+  },
+  "cvParseErrors": {
+    "unreadable": "Ihr Lebenslauf konnte nicht gelesen werden — versuchen Sie ein PDF mit Text (kein gescanntes Bild) oder eine DOCX-Datei, oder füllen Sie Ihre Angaben manuell aus.",
+    "no_ai_provider": "Das automatische Einlesen von Lebensläufen ist derzeit nicht verfügbar. Bitte füllen Sie Ihre Angaben manuell aus oder versuchen Sie es später erneut.",
+    "ai_failed": "Ihr Lebenslauf konnte nicht verarbeitet werden. Versuchen Sie es gleich noch einmal, laden Sie ihn als DOCX hoch oder füllen Sie Ihre Angaben manuell aus."
   }
 }

@@ -4834,5 +4834,10 @@
     "positionRemoved": "Pozice byla odstraněna",
     "appliedOn": "Přihláška {date}",
     "rejectedOn": "Zamítnut {date}"
+  },
+  "cvParseErrors": {
+    "unreadable": "Životopis se nepodařilo přečíst — zkuste PDF s textem (ne naskenovaný obrázek) nebo DOCX, případně vyplňte údaje ručně.",
+    "no_ai_provider": "Automatické čtení životopisů je momentálně nedostupné. Vyplňte prosím údaje ručně nebo to zkuste později.",
+    "ai_failed": "Životopis se nepodařilo zpracovat. Zkuste to za chvíli znovu, nahrajte ho jako DOCX nebo vyplňte údaje ručně."
   }
 }

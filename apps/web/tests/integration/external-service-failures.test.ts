@@ -517,9 +517,6 @@ describe('External Service Failure Tests', () => {
     })
 
     it('should fallback to OpenRouter when Anthropic fails', async () => {
-      // Arrange
-      const consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
-
       const cvText = `
         John Doe
         Software Engineer
@@ -530,18 +527,14 @@ describe('External Service Failure Tests', () => {
         - 5 years at TechCorp
       `
 
-      // Act - Should try OpenRouter first, then fail to Anthropic
-      try {
-        await extractCvFromText(cvText, {
+      // Act - tries OpenRouter first, then Anthropic; both fail with invalid keys.
+      // (The parser no longer writes to console — it logs via an injected logger.)
+      await expect(
+        extractCvFromText(cvText, {
           openRouterApiKey: 'invalid-key',
           apiKey: 'invalid-anthropic-key',
-        })
-      } catch {
-        // Assert - Should log OpenRouter attempt
-        expect(consoleLogSpy).toHaveBeenCalledWith(
-          expect.stringContaining('Attempting CV extraction with OpenRouter'),
-        )
-      }
+        }),
+      ).rejects.toThrow(/All AI providers failed/)
     })
 
     it('should handle malformed JSON response from AI', async () => {
@@ -615,7 +608,9 @@ describe('External Service Failure Tests', () => {
       // Arrange
       vi.spyOn(console, 'error').mockImplementation(() => {})
 
-      const cvText = 'Test CV'
+      // Long enough to be readable CV text — shorter input is rejected as `unreadable`
+      // before any provider is called.
+      const cvText = 'Test CV of Jane Roe, backend developer. Skills: Java, Kotlin, PostgreSQL.'
 
       // Act & Assert
       await expect(
