@@ -7,6 +7,7 @@ import { cache } from 'react'
 import { prisma } from '@/lib/prisma'
 import { cmsRead } from '@/lib/cms/safe'
 import { PERSONAL_ORG_SLUG } from '@/lib/identity'
+import { parseStoredSections } from './sections'
 
 const PUBLIC_CAREER_SELECT = {
   id: true,
@@ -25,6 +26,8 @@ const PUBLIC_CAREER_SELECT = {
       coverImage: true,
       brandColor: true,
       videoUrl: true,
+      sections: true,
+      published: true,
       updatedAt: true,
     },
   },
@@ -45,11 +48,45 @@ export const getPublicCareerPage = cache(async (slug: string) => {
       }),
     null,
   )
-  if (!org?.careerPage) return null
-  return { ...org, careerPage: org.careerPage }
+  return withParsedSections(org)
 })
 
+type CareerOrgRow = {
+  careerPage: { sections: unknown } | null
+} | null
+
+/** Stored section JSON is untrusted: re-validate it, dropping anything invalid. */
+function withParsedSections<T extends CareerOrgRow>(org: T) {
+  if (!org?.careerPage) return null
+  const page = org.careerPage as NonNullable<NonNullable<T>['careerPage']>
+  return { ...org, careerPage: { ...page, sections: parseStoredSections(page.sections) } }
+}
+
 export type PublicCareerPage = NonNullable<Awaited<ReturnType<typeof getPublicCareerPage>>>
+
+/**
+ * Preview of an org's career page (published or not) for a signed-in MEMBER of that org.
+ * Membership is checked in the same query: a live (non-deleted) UserOrgRole of `userId`.
+ * Anyone else gets null, i.e. the normal 404.
+ */
+export async function getCareerPagePreview(slug: string, userId: string) {
+  if (!slug || !userId || slug === PERSONAL_ORG_SLUG || slug.length > 200) return null
+  const org = await cmsRead(
+    'career page preview',
+    () =>
+      prisma.organization.findFirst({
+        where: {
+          slug,
+          deletedAt: null,
+          careerPage: { isNot: null },
+          users: { some: { userId, deletedAt: null } },
+        },
+        select: PUBLIC_CAREER_SELECT,
+      }),
+    null,
+  )
+  return withParsedSections(org)
+}
 
 /** Open positions shown on the career page. */
 export async function getCareerJobs(orgId: string) {

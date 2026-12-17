@@ -3994,5 +3994,101 @@
     "icsSummaryCandidate": "Pohovor: {jobTitle} – {company}",
     "icsSummaryInternal": "Pohovor: {candidate} – {jobTitle}",
     "candidateFallback": "kandidát"
+  },
+  "careerSections": {
+    "title": "Sekcie stránky",
+    "description": "Predstavte firmu uchádzačom: galéria, čísla, referencie zamestnancov, tím alebo výzva na akciu. Sekcie sa zobrazia pod textom o firme.",
+    "empty": "Zatiaľ ste nepridali žiadnu sekciu.",
+    "add": "Pridať sekciu",
+    "limitReached": "Dosiahli ste maximum {max} sekcií.",
+    "sectionLabel": "Sekcia {n}: {type}",
+    "types": {
+      "text": "Text",
+      "gallery": "Galéria",
+      "stats": "Čísla",
+      "testimonials": "Referencie",
+      "team": "Tím",
+      "cta": "Výzva na akciu"
+    },
+    "typeHints": {
+      "text": "Odsek s nadpisom, formátovaný cez Markdown",
+      "gallery": "Až 12 fotiek z kancelárie či akcií",
+      "stats": "Napr. „200+ zamestnancov“, „15 rokov na trhu“",
+      "testimonials": "Citáty vašich zamestnancov",
+      "team": "Ľudia, s ktorými budú uchádzači pracovať",
+      "cta": "Výrazné tlačidlo s odkazom"
+    },
+    "actions": {
+      "moveUp": "Posunúť vyššie",
+      "moveDown": "Posunúť nižšie",
+      "remove": "Odstrániť sekciu",
+      "removeItem": "Odstrániť položku",
+      "addImage": "Pridať obrázok",
+      "addStat": "Pridať číslo",
+      "addTestimonial": "Pridať referenciu",
+      "addMember": "Pridať člena tímu"
+    },
+    "fields": {
+      "title": "Nadpis",
+      "titleOptional": "Nadpis sekcie (nepovinný)",
+      "body": "Text (Markdown)",
+      "images": "Obrázky",
+      "url": "Odkaz",
+      "alt": "Popis obrázka (alternatívny text)",
+      "items": "Položky",
+      "value": "Hodnota",
+      "label": "Popis",
+      "quote": "Citát",
+      "name": "Meno",
+      "role": "Pozícia",
+      "photo": "Fotka",
+      "members": "Členovia tímu",
+      "text": "Text",
+      "buttonLabel": "Text tlačidla"
+    },
+    "placeholders": {
+      "statValue": "200+",
+      "statLabel": "zamestnancov",
+      "url": "https://… alebo /sk/jobs"
+    },
+    "errors": {
+      "required": "{field}: povinné pole",
+      "tooLong": "{field}: text je príliš dlhý",
+      "tooFew": "{field}: pridajte aspoň jednu položku",
+      "tooMany": "{field}: príliš veľa položiek",
+      "invalidUrl": "{field}: neplatný alebo nebezpečný odkaz",
+      "invalid": "{field}: neplatná hodnota",
+      "summary": "Niektoré sekcie obsahujú chyby — opravte ich pred uložením."
+    },
+    "upload": {
+      "upload": "Nahrať fotku",
+      "uploading": "Nahrávam…",
+      "uploaded": "Obrázok bol nahraný",
+      "failed": "Nahrávanie zlyhalo",
+      "tooLarge": "Obrázok je príliš veľký (max. 4 MB)",
+      "invalidType": "Nepodporovaný formát. Použite JPG, PNG alebo WEBP.",
+      "quotaExceeded": "Vaša organizácia dosiahla denný limit nahraných obrázkov. Skúste to znova zajtra.",
+      "removePhoto": "Odstrániť fotku"
+    },
+    "preview": {
+      "show": "Náhľad",
+      "hide": "Skryť náhľad",
+      "title": "Živý náhľad sekcií",
+      "hint": "Náhľad zobrazuje aj neuložené zmeny.",
+      "empty": "Nie je čo zobraziť — pridajte sekciu.",
+      "failed": "Náhľad textu sa nepodarilo načítať.",
+      "invalidSkipped": "Sekcie s chybami sa v náhľade nezobrazujú."
+    },
+    "previewPage": {
+      "open": "Zobraziť náhľad",
+      "hint": "Otvorí uloženú verziu stránky, aj keď nie je zverejnená. Vidia ju len členovia vašej organizácie."
+    },
+    "previewBanner": {
+      "title": "Náhľad kariérnej stránky",
+      "published": "Takto stránku vidia návštevníci.",
+      "unpublished": "Stránka zatiaľ nie je zverejnená — vidia ju len členovia vašej organizácie."
+    },
+    "galleryImageAlt": "{company} – fotografia {n}",
+    "galleryImageAltGeneric": "Fotografia {n}"
   }
 }

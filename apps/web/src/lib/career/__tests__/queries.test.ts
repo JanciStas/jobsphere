@@ -21,7 +21,12 @@ vi.mock('@/lib/prisma', () => ({
 }))
 
 import { prisma } from '@/lib/prisma'
-import { getPublicCareerPage, getCareerJobs, getPublishedCareerSlug } from '../queries'
+import {
+  getPublicCareerPage,
+  getCareerJobs,
+  getCareerPagePreview,
+  getPublishedCareerSlug,
+} from '../queries'
 import { getCareerSitemapEntries } from '../sitemap'
 
 const missingTable = Object.assign(new Error('relation "CareerPage" does not exist'), {
@@ -66,6 +71,65 @@ describe('getPublicCareerPage', () => {
   it('never resolves the personal sentinel org', async () => {
     expect(await getPublicCareerPage('__personal_profiles__')).toBeNull()
     expect(prisma.organization.findFirst).not.toHaveBeenCalled()
+  })
+})
+
+describe('getPublicCareerPage sections', () => {
+  it('drops invalid stored sections instead of failing the public page', async () => {
+    ;(prisma.organization.findFirst as any).mockResolvedValue({
+      id: 'org-1',
+      name: 'Acme',
+      slug: 'acme',
+      careerPage: {
+        headline: 'Hi',
+        benefits: [],
+        sections: [
+          { id: 'ok', type: 'text', body: 'Hello' },
+          { id: 'bad', type: 'cta', title: 'X', buttonLabel: 'Go', url: 'javascript:alert(1)' },
+          42,
+        ],
+      },
+    })
+    const org = await getPublicCareerPage('acme-sections')
+    expect(org?.careerPage.sections.map((s) => s.id)).toEqual(['ok'])
+  })
+})
+
+describe('getCareerPagePreview', () => {
+  it('returns the page (even unpublished) only through a live membership of the caller', async () => {
+    ;(prisma.organization.findFirst as any).mockResolvedValue({
+      id: 'org-1',
+      name: 'Acme',
+      slug: 'acme',
+      careerPage: { headline: 'Draft', benefits: [], published: false, sections: 'corrupt' },
+    })
+    const org = await getCareerPagePreview('acme', 'user-1')
+    expect(org?.careerPage.headline).toBe('Draft')
+    expect(org?.careerPage.sections).toEqual([])
+    const args = (prisma.organization.findFirst as any).mock.calls[0][0]
+    expect(args.where).toEqual({
+      slug: 'acme',
+      deletedAt: null,
+      careerPage: { isNot: null },
+      users: { some: { userId: 'user-1', deletedAt: null } },
+    })
+    expect(Object.keys(args.select)).not.toContain('users')
+  })
+
+  it('null for a non-member (no match)', async () => {
+    ;(prisma.organization.findFirst as any).mockResolvedValue(null)
+    expect(await getCareerPagePreview('acme', 'stranger')).toBeNull()
+  })
+
+  it('never queries without a user or for the personal sentinel org', async () => {
+    expect(await getCareerPagePreview('acme', '')).toBeNull()
+    expect(await getCareerPagePreview('__personal_profiles__', 'user-1')).toBeNull()
+    expect(prisma.organization.findFirst).not.toHaveBeenCalled()
+  })
+
+  it('null (not a throw) when the table is missing', async () => {
+    ;(prisma.organization.findFirst as any).mockRejectedValue(missingTable)
+    expect(await getCareerPagePreview('acme', 'user-1')).toBeNull()
   })
 })
 

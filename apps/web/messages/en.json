@@ -3994,5 +3994,101 @@
     "icsSummaryCandidate": "Interview: {jobTitle} – {company}",
     "icsSummaryInternal": "Interview: {candidate} – {jobTitle}",
     "candidateFallback": "candidate"
+  },
+  "careerSections": {
+    "title": "Page sections",
+    "description": "Show candidates what your company is like: a gallery, key numbers, employee testimonials, your team or a call to action. Sections appear below the company description.",
+    "empty": "You have not added any sections yet.",
+    "add": "Add a section",
+    "limitReached": "You have reached the maximum of {max} sections.",
+    "sectionLabel": "Section {n}: {type}",
+    "types": {
+      "text": "Text",
+      "gallery": "Gallery",
+      "stats": "Numbers",
+      "testimonials": "Testimonials",
+      "team": "Team",
+      "cta": "Call to action"
+    },
+    "typeHints": {
+      "text": "A paragraph with a heading, formatted with Markdown",
+      "gallery": "Up to 12 photos of your office or events",
+      "stats": "E.g. \"200+ employees\", \"15 years on the market\"",
+      "testimonials": "Quotes from your employees",
+      "team": "The people candidates will work with",
+      "cta": "A prominent button with a link"
+    },
+    "actions": {
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove section",
+      "removeItem": "Remove item",
+      "addImage": "Add image",
+      "addStat": "Add number",
+      "addTestimonial": "Add testimonial",
+      "addMember": "Add team member"
+    },
+    "fields": {
+      "title": "Heading",
+      "titleOptional": "Section heading (optional)",
+      "body": "Text (Markdown)",
+      "images": "Images",
+      "url": "Link",
+      "alt": "Image description (alt text)",
+      "items": "Items",
+      "value": "Value",
+      "label": "Label",
+      "quote": "Quote",
+      "name": "Name",
+      "role": "Position",
+      "photo": "Photo",
+      "members": "Team members",
+      "text": "Text",
+      "buttonLabel": "Button label"
+    },
+    "placeholders": {
+      "statValue": "200+",
+      "statLabel": "employees",
+      "url": "https://… or /en/jobs"
+    },
+    "errors": {
+      "required": "{field}: required",
+      "tooLong": "{field}: text is too long",
+      "tooFew": "{field}: add at least one item",
+      "tooMany": "{field}: too many items",
+      "invalidUrl": "{field}: invalid or unsafe link",
+      "invalid": "{field}: invalid value",
+      "summary": "Some sections contain errors — fix them before saving."
+    },
+    "upload": {
+      "upload": "Upload photo",
+      "uploading": "Uploading…",
+      "uploaded": "Image uploaded",
+      "failed": "Upload failed",
+      "tooLarge": "The image is too large (max 4 MB)",
+      "invalidType": "Unsupported format. Use JPG, PNG or WEBP.",
+      "quotaExceeded": "Your organization has reached its daily image upload limit. Please try again tomorrow.",
+      "removePhoto": "Remove photo"
+    },
+    "preview": {
+      "show": "Preview",
+      "hide": "Hide preview",
+      "title": "Live section preview",
+      "hint": "The preview includes unsaved changes.",
+      "empty": "Nothing to show yet — add a section.",
+      "failed": "Could not load the text preview.",
+      "invalidSkipped": "Sections with errors are not shown in the preview."
+    },
+    "previewPage": {
+      "open": "Open preview",
+      "hint": "Opens the saved version of the page, even if it is not published. Only members of your organization can see it."
+    },
+    "previewBanner": {
+      "title": "Career page preview",
+      "published": "This is how visitors see your page.",
+      "unpublished": "This page is not published yet — only members of your organization can see it."
+    },
+    "galleryImageAlt": "{company} – photo {n}",
+    "galleryImageAltGeneric": "Photo {n}"
   }
 }

@@ -7,6 +7,7 @@
 
 import { z } from 'zod'
 import { CAREER_LIMITS, isHexColor, isHttpsUrl, toVideoEmbedUrl } from './media'
+import { careerSectionsInputSchema, parseStoredSections, type CareerSection } from './sections'
 
 /** Trimmed text; '' becomes null (clear), undefined stays undefined (keep). */
 const optionalText = (max: number) =>
@@ -49,6 +50,8 @@ export const careerPageInputSchema = z.object({
     (v) => toVideoEmbedUrl(v) !== null,
     'Video must be an https YouTube or Vimeo link',
   ),
+  /** Ordered content sections (lib/career/sections.ts). Omitted = keep, [] = clear. */
+  sections: careerSectionsInputSchema.optional(),
 })
 
 export type CareerPageInput = z.output<typeof careerPageInputSchema>
@@ -63,6 +66,7 @@ export interface CareerPageFields {
   coverImage: string | null
   brandColor: string | null
   videoUrl: string | null
+  sections: CareerSection[]
 }
 
 export const CAREER_PAGE_DEFAULTS: CareerPageFields = {
@@ -74,10 +78,14 @@ export const CAREER_PAGE_DEFAULTS: CareerPageFields = {
   coverImage: null,
   brandColor: null,
   videoUrl: null,
+  sections: [],
 }
 
-/** Pick only the editable fields (audit snapshots, API responses). */
-export function pickCareerFields(row: CareerPageFields): CareerPageFields {
+/** A CareerPage row as Prisma returns it: `sections` is untrusted JSON. */
+export type CareerPageRow = Omit<CareerPageFields, 'sections'> & { sections?: unknown }
+
+/** Pick only the editable fields (API responses). Stored sections are re-validated. */
+export function pickCareerFields(row: CareerPageRow): CareerPageFields {
   return {
     published: row.published,
     headline: row.headline,
@@ -87,5 +95,15 @@ export function pickCareerFields(row: CareerPageFields): CareerPageFields {
     coverImage: row.coverImage,
     brandColor: row.brandColor,
     videoUrl: row.videoUrl,
+    sections: parseStoredSections(row.sections),
   }
+}
+
+/**
+ * Audit snapshot: like pickCareerFields, but sections are summarized (id + type) so a
+ * page with long texts does not bloat every audit row.
+ */
+export function careerAuditSnapshot(row: CareerPageRow) {
+  const { sections, ...rest } = pickCareerFields(row)
+  return { ...rest, sections: sections.map((s) => ({ id: s.id, type: s.type })) }
 }

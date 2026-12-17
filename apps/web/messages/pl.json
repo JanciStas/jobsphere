@@ -3994,5 +3994,101 @@
     "icsSummaryCandidate": "Rozmowa: {jobTitle} – {company}",
     "icsSummaryInternal": "Rozmowa: {candidate} – {jobTitle}",
     "candidateFallback": "kandydat"
+  },
+  "careerSections": {
+    "title": "Sekcje strony",
+    "description": "Pokaż kandydatom swoją firmę: galeria, liczby, opinie pracowników, zespół lub wezwanie do działania. Sekcje pojawią się pod opisem firmy.",
+    "empty": "Nie dodano jeszcze żadnej sekcji.",
+    "add": "Dodaj sekcję",
+    "limitReached": "Osiągnięto maksimum {max} sekcji.",
+    "sectionLabel": "Sekcja {n}: {type}",
+    "types": {
+      "text": "Tekst",
+      "gallery": "Galeria",
+      "stats": "Liczby",
+      "testimonials": "Opinie",
+      "team": "Zespół",
+      "cta": "Wezwanie do działania"
+    },
+    "typeHints": {
+      "text": "Akapit z nagłówkiem, formatowany w Markdown",
+      "gallery": "Do 12 zdjęć z biura lub wydarzeń",
+      "stats": "Np. „200+ pracowników”, „15 lat na rynku”",
+      "testimonials": "Cytaty Twoich pracowników",
+      "team": "Ludzie, z którymi kandydaci będą pracować",
+      "cta": "Wyraźny przycisk z linkiem"
+    },
+    "actions": {
+      "moveUp": "Przesuń wyżej",
+      "moveDown": "Przesuń niżej",
+      "remove": "Usuń sekcję",
+      "removeItem": "Usuń element",
+      "addImage": "Dodaj obraz",
+      "addStat": "Dodaj liczbę",
+      "addTestimonial": "Dodaj opinię",
+      "addMember": "Dodaj członka zespołu"
+    },
+    "fields": {
+      "title": "Nagłówek",
+      "titleOptional": "Nagłówek sekcji (opcjonalny)",
+      "body": "Tekst (Markdown)",
+      "images": "Obrazy",
+      "url": "Link",
+      "alt": "Opis obrazu (tekst alternatywny)",
+      "items": "Elementy",
+      "value": "Wartość",
+      "label": "Opis",
+      "quote": "Cytat",
+      "name": "Imię i nazwisko",
+      "role": "Stanowisko",
+      "photo": "Zdjęcie",
+      "members": "Członkowie zespołu",
+      "text": "Tekst",
+      "buttonLabel": "Tekst przycisku"
+    },
+    "placeholders": {
+      "statValue": "200+",
+      "statLabel": "pracowników",
+      "url": "https://… lub /pl/jobs"
+    },
+    "errors": {
+      "required": "{field}: pole wymagane",
+      "tooLong": "{field}: tekst jest za długi",
+      "tooFew": "{field}: dodaj co najmniej jeden element",
+      "tooMany": "{field}: za dużo elementów",
+      "invalidUrl": "{field}: nieprawidłowy lub niebezpieczny link",
+      "invalid": "{field}: nieprawidłowa wartość",
+      "summary": "Niektóre sekcje zawierają błędy — popraw je przed zapisaniem."
+    },
+    "upload": {
+      "upload": "Prześlij zdjęcie",
+      "uploading": "Przesyłanie…",
+      "uploaded": "Obraz został przesłany",
+      "failed": "Przesyłanie nie powiodło się",
+      "tooLarge": "Obraz jest za duży (maks. 4 MB)",
+      "invalidType": "Nieobsługiwany format. Użyj JPG, PNG lub WEBP.",
+      "quotaExceeded": "Twoja organizacja osiągnęła dzienny limit przesyłanych obrazów. Spróbuj ponownie jutro.",
+      "removePhoto": "Usuń zdjęcie"
+    },
+    "preview": {
+      "show": "Podgląd",
+      "hide": "Ukryj podgląd",
+      "title": "Podgląd sekcji na żywo",
+      "hint": "Podgląd obejmuje także niezapisane zmiany.",
+      "empty": "Nie ma nic do pokazania — dodaj sekcję.",
+      "failed": "Nie udało się wczytać podglądu tekstu.",
+      "invalidSkipped": "Sekcje z błędami nie są widoczne w podglądzie."
+    },
+    "previewPage": {
+      "open": "Otwórz podgląd",
+      "hint": "Otwiera zapisaną wersję strony, nawet jeśli nie jest opublikowana. Widzą ją tylko członkowie Twojej organizacji."
+    },
+    "previewBanner": {
+      "title": "Podgląd strony kariery",
+      "published": "Tak widzą Twoją stronę odwiedzający.",
+      "unpublished": "Strona nie jest jeszcze opublikowana — widzą ją tylko członkowie Twojej organizacji."
+    },
+    "galleryImageAlt": "{company} – zdjęcie {n}",
+    "galleryImageAltGeneric": "Zdjęcie {n}"
   }
 }
