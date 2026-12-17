@@ -431,25 +431,25 @@ export default async function EmployerDashboardPage({ params }: { params: { loca
                 <Button className="w-full justify-start" variant="outline" asChild>
                   <Link href={`/${params.locale}/employer/tasks`}>
                     <CheckCircle className="mr-2 h-4 w-4" />
-                    Úlohy a pripomienky
+                    {t('quickLinks.tasks')}
                   </Link>
                 </Button>
                 <Button className="w-full justify-start" variant="outline" asChild>
                   <Link href={`/${params.locale}/employer/analytics`}>
                     <BarChart3 className="mr-2 h-4 w-4" />
-                    Štatistiky náboru
+                    {t('quickLinks.analytics')}
                   </Link>
                 </Button>
                 <Button className="w-full justify-start" variant="outline" asChild>
                   <Link href={`/${params.locale}/employer/sequences`}>
                     <Mail className="mr-2 h-4 w-4" />
-                    E-mailové sekvencie
+                    {t('quickLinks.sequences')}
                   </Link>
                 </Button>
                 <Button className="w-full justify-start" variant="outline" asChild>
                   <Link href={`/${params.locale}/employer/assessments`}>
                     <FileText className="mr-2 h-4 w-4" />
-                    Testy zručností
+                    {t('quickLinks.assessments')}
                   </Link>
                 </Button>
                 <Button className="w-full justify-start" variant="outline" asChild>

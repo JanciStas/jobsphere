@@ -136,7 +136,7 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
 
       <Card>
         <CardHeader>
-          <CardTitle>Akcie</CardTitle>
+          <CardTitle>{t('actions.title')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {currentStage === 'NEW' && (
@@ -147,7 +147,7 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
               disabled={isLoading}
             >
               {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              Začať screening
+              {t('actions.startScreening')}
             </Button>
           )}
           {currentStage === 'SCREENING' && (
@@ -158,7 +158,7 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
               disabled={isLoading}
             >
               {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              Naplánovať Interview
+              {t('actions.moveToInterview')}
             </Button>
           )}
           {currentStage === 'INTERVIEW' && (
@@ -169,7 +169,7 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
                 disabled={isLoading}
               >
                 {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                Prijať kandidáta
+                {t('actions.hire')}
               </Button>
               <Button
                 className="w-full"
@@ -178,7 +178,7 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
                 disabled={isLoading}
               >
                 {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                Zamietnuť
+                {t('actions.reject')}
               </Button>
             </>
           )}
@@ -193,7 +193,7 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
             disabled={isLoading}
           >
             <Video className="mr-2 h-4 w-4" />
-            Naplánovať videopohovor
+            {t('actions.scheduleVideo')}
           </Button>
           <Button
             className="w-full"
@@ -205,7 +205,7 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
             disabled={isLoading}
           >
             <MapPin className="mr-2 h-4 w-4" />
-            Naplánovať pohovor (fyzicky)
+            {t('actions.scheduleOnsite')}
           </Button>
           <Separator />
           <Button
@@ -214,7 +214,7 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
             onClick={() => setShowEmailDialog(true)}
             disabled={isLoading}
           >
-            Poslať email
+            {t('actions.sendEmail')}
           </Button>
           <Button
             className="w-full"
@@ -222,7 +222,7 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
             onClick={() => setShowNoteDialog(true)}
             disabled={isLoading}
           >
-            Pridať poznámku
+            {t('actions.addNote')}
           </Button>
         </CardContent>
       </Card>
@@ -232,24 +232,24 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
           <Card className="mx-4 w-full max-w-2xl">
             <CardHeader>
-              <CardTitle>Poslať email kandidátovi</CardTitle>
-              <CardDescription>Napíšte email, ktorý chcete odoslať</CardDescription>
+              <CardTitle>{t('actions.emailDialogTitle')}</CardTitle>
+              <CardDescription>{t('actions.emailDialogDescription')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email-subject">Predmet</Label>
+                <Label htmlFor="email-subject">{t('actions.subject')}</Label>
                 <Input
                   id="email-subject"
-                  placeholder="Predmet emailu"
+                  placeholder={t('actions.subjectPlaceholder')}
                   value={emailSubject}
                   onChange={(e) => setEmailSubject(e.target.value)}
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email-body">Správa</Label>
+                <Label htmlFor="email-body">{t('actions.message')}</Label>
                 <Textarea
                   id="email-body"
-                  placeholder="Text emailu..."
+                  placeholder={t('actions.messagePlaceholder')}
                   value={emailBody}
                   onChange={(e) => setEmailBody(e.target.value)}
                   rows={10}
@@ -266,11 +266,11 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
                   }}
                   disabled={isLoading}
                 >
-                  Zrušiť
+                  {t('actions.cancel')}
                 </Button>
                 <Button onClick={handleSendEmail} disabled={isLoading}>
                   {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                  Odoslať
+                  {t('actions.send')}
                 </Button>
               </div>
             </CardContent>
@@ -283,15 +283,15 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
           <Card className="mx-4 w-full max-w-lg">
             <CardHeader>
-              <CardTitle>Pridať poznámku</CardTitle>
-              <CardDescription>Interná poznámka k tomuto kandidátovi</CardDescription>
+              <CardTitle>{t('actions.noteDialogTitle')}</CardTitle>
+              <CardDescription>{t('actions.noteDialogDescription')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="note">Poznámka</Label>
+                <Label htmlFor="note">{t('actions.note')}</Label>
                 <Textarea
                   id="note"
-                  placeholder="Napíšte poznámku..."
+                  placeholder={t('actions.notePlaceholder')}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   rows={6}
@@ -306,11 +306,11 @@ export function ApplicantActions({ applicationId, currentStage }: ApplicantActio
                   }}
                   disabled={isLoading}
                 >
-                  Zrušiť
+                  {t('actions.cancel')}
                 </Button>
                 <Button onClick={handleAddNote} disabled={isLoading}>
                   {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                  Pridať
+                  {t('actions.add')}
                 </Button>
               </div>
             </CardContent>

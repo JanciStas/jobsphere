@@ -16,6 +16,7 @@ interface JobStatusFilterProps {
 
 export function JobStatusFilter({ currentStatus }: JobStatusFilterProps) {
   const t = useTranslations('admin')
+  const tc = useTranslations('common')
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -38,10 +39,10 @@ export function JobStatusFilter({ currentStatus }: JobStatusFilterProps) {
       </SelectTrigger>
       <SelectContent>
         <SelectItem value="ALL">{t('jobs.allStatuses')}</SelectItem>
-        <SelectItem value="PUBLISHED">PUBLISHED</SelectItem>
-        <SelectItem value="DRAFT">DRAFT</SelectItem>
-        <SelectItem value="CLOSED">CLOSED</SelectItem>
-        <SelectItem value="PAUSED">PAUSED</SelectItem>
+        <SelectItem value="PUBLISHED">{tc('jobStatus.PUBLISHED')}</SelectItem>
+        <SelectItem value="DRAFT">{tc('jobStatus.DRAFT')}</SelectItem>
+        <SelectItem value="CLOSED">{tc('jobStatus.CLOSED')}</SelectItem>
+        <SelectItem value="PAUSED">{tc('jobStatus.PAUSED')}</SelectItem>
       </SelectContent>
     </Select>
   )

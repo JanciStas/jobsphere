@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useTranslations } from 'next-intl'
+import { useFormatter, useTranslations } from 'next-intl'
+import { SHORT_DATE } from '@/lib/formats'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -43,6 +44,8 @@ export default function SearchCandidatesClient({
 }) {
   const t = useTranslations('employer.searchCandidates')
   const tp = useTranslations('employerPages')
+  const ts = useTranslations('candidateSearch')
+  const format = useFormatter()
   const [isSearching, setIsSearching] = useState(false)
   const [isLoadingJob, setIsLoadingJob] = useState(true)
   const [jobTitle, setJobTitle] = useState('')
@@ -82,11 +85,11 @@ export default function SearchCandidatesClient({
       })
       if (!response.ok) {
         const error = await response.json().catch(() => ({}))
-        throw new Error(error.error || 'Failed to send assessment')
+        throw new Error(error.error || ts('sendAssessmentFailed'))
       }
-      toast.success('Assessment sent')
+      toast.success(ts('assessmentSent'))
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to send assessment')
+      toast.error(error instanceof Error ? error.message : ts('sendAssessmentFailed'))
     } finally {
       setInvitingCandidateId(null)
     }
@@ -97,13 +100,13 @@ export default function SearchCandidatesClient({
     const loadJob = async () => {
       try {
         const response = await fetch(`/api/jobs/${params.id}`)
-        if (!response.ok) throw new Error('Job not found')
+        if (!response.ok) throw new Error(ts('jobNotFound'))
 
         const job = await response.json()
         setJobTitle(job.title)
       } catch (error) {
-        toast.error('Error', {
-          description: error instanceof Error ? error.message : 'Failed to load job',
+        toast.error(ts('error'), {
+          description: error instanceof Error ? error.message : ts('loadJobFailed'),
         })
       } finally {
         setIsLoadingJob(false)
@@ -111,7 +114,7 @@ export default function SearchCandidatesClient({
     }
 
     loadJob()
-  }, [params.id])
+  }, [params.id, ts])
 
   const handleSearch = async (overrideLimit?: number) => {
     try {
@@ -132,18 +135,18 @@ export default function SearchCandidatesClient({
 
       if (!response.ok) {
         const error = await response.json()
-        throw new Error(error.error || 'Search failed')
+        throw new Error(error.error || ts('searchFailed'))
       }
 
       const data = await response.json()
       setResults(data)
 
-      toast.success('Search complete!', {
-        description: `Found ${data.totalMatches} matching candidates`,
+      toast.success(ts('searchComplete'), {
+        description: ts('foundCandidates', { count: data.totalMatches }),
       })
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Failed to search candidates'
-      toast.error('Error', { description: message })
+      const message = error instanceof Error ? error.message : ts('searchFailed')
+      toast.error(ts('error'), { description: message })
     } finally {
       setIsSearching(false)
     }
@@ -178,7 +181,7 @@ export default function SearchCandidatesClient({
           {/* Search Filters Sidebar */}
           <Card className="lg:col-span-1">
             <CardHeader>
-              <CardTitle className="text-lg">Search Filters</CardTitle>
+              <CardTitle className="text-lg">{ts('filtersTitle')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
@@ -196,14 +199,14 @@ export default function SearchCandidatesClient({
                         handleSearch(n)
                       }}
                     >
-                      Top {n}
+                      {ts('topN', { count: n })}
                     </Button>
                   ))}
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">{t('quickPickHint')}</p>
               </div>
               <div>
-                <Label htmlFor="limit">Max Results</Label>
+                <Label htmlFor="limit">{ts('maxResults')}</Label>
                 <Input
                   id="limit"
                   type="number"
@@ -216,7 +219,7 @@ export default function SearchCandidatesClient({
 
               <div>
                 <Label htmlFor="minSimilarity">
-                  Minimum Match Score ({Math.round(minSimilarity * 100)}%)
+                  {ts('minScore', { percent: Math.round(minSimilarity * 100) })}
                 </Label>
                 <input
                   id="minSimilarity"
@@ -239,20 +242,22 @@ export default function SearchCandidatesClient({
                 {isSearching ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Searching...
+                    {ts('searching')}
                   </>
                 ) : (
                   <>
                     <Search className="mr-2 h-4 w-4" />
-                    Search
+                    {ts('search')}
                   </>
                 )}
               </Button>
 
               {results && (
                 <div className="mt-4 rounded-lg bg-muted p-3 text-sm">
-                  <p className="font-medium">Results:</p>
-                  <p className="text-muted-foreground">{results.totalMatches} candidates found</p>
+                  <p className="font-medium">{ts('resultsLabel')}</p>
+                  <p className="text-muted-foreground">
+                    {ts('foundCandidates', { count: results.totalMatches })}
+                  </p>
                 </div>
               )}
             </CardContent>
@@ -264,7 +269,7 @@ export default function SearchCandidatesClient({
               <Card>
                 <CardContent className="py-12 text-center text-muted-foreground">
                   <Search className="mx-auto mb-4 h-12 w-12 opacity-50" />
-                  <p>Configure your search filters and click Search to find matching candidates.</p>
+                  <p>{ts('emptyState')}</p>
                 </CardContent>
               </Card>
             )}
@@ -272,8 +277,8 @@ export default function SearchCandidatesClient({
             {results && results.matches.length === 0 && (
               <Card>
                 <CardContent className="py-12 text-center text-muted-foreground">
-                  <p>No candidates found matching your criteria.</p>
-                  <p className="mt-2 text-sm">Try lowering the minimum match score.</p>
+                  <p>{ts('noResults')}</p>
+                  <p className="mt-2 text-sm">{ts('noResultsHint')}</p>
                 </CardContent>
               </Card>
             )}
@@ -285,14 +290,14 @@ export default function SearchCandidatesClient({
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <CardTitle className="text-xl">
-                          {match.contact?.fullName || 'Anonymous Candidate'}
+                          {match.contact?.fullName || ts('anonymous')}
                         </CardTitle>
                         <p className="mt-1 text-sm text-muted-foreground">{match.resumeTitle}</p>
                       </div>
                       <div className="ml-4 flex flex-col items-end gap-2">
                         <Badge variant="default" className="text-lg font-semibold">
                           <Star className="mr-1 h-4 w-4" />
-                          {Math.round(match.similarity * 100)}% Match
+                          {ts('matchPercent', { percent: Math.round(match.similarity * 100) })}
                         </Badge>
                         <Badge variant="outline" className="text-xs">
                           {match.matchedSection?.type.replace('_', ' ')}
@@ -304,7 +309,7 @@ export default function SearchCandidatesClient({
                     {match.matchedSection && (
                       <div className="rounded-lg bg-muted p-3">
                         <p className="text-sm font-medium text-muted-foreground">
-                          Matched Section:
+                          {ts('matchedSection')}
                         </p>
                         <p className="mt-1 text-sm">{match.matchedSection.content}</p>
                       </div>
@@ -327,8 +332,12 @@ export default function SearchCandidatesClient({
                         <div className="flex items-center gap-1">
                           <Calendar className="h-4 w-4" />
                           <span>
-                            Available from{' '}
-                            {new Date(match.contact.availableFrom).toLocaleDateString()}
+                            {ts('availableFrom', {
+                              date: format.dateTime(
+                                new Date(match.contact.availableFrom),
+                                SHORT_DATE,
+                              ),
+                            })}
                           </span>
                         </div>
                       )}
@@ -340,7 +349,7 @@ export default function SearchCandidatesClient({
                     <div className="flex flex-wrap gap-2">
                       <Button variant="default" size="sm" asChild>
                         <Link href={`/${params.locale}/candidates/${match.candidateId}`}>
-                          View Profile
+                          {ts('viewProfile')}
                         </Link>
                       </Button>
                       {match.contact?.email && (
@@ -352,7 +361,7 @@ export default function SearchCandidatesClient({
                             href={`mailto:${match.contact.email}?subject=${encodeURIComponent(jobTitle)}`}
                           >
                             <Mail className="mr-1 h-4 w-4" />
-                            Contact
+                            {ts('contact')}
                           </a>
                         </Button>
                       )}
@@ -364,12 +373,14 @@ export default function SearchCandidatesClient({
                           onChange={(e) => {
                             if (e.target.value) sendAssessment(match.candidateId, e.target.value)
                           }}
-                          aria-label={`Send an assessment to ${match.contact?.fullName || 'this candidate'}`}
+                          aria-label={ts('sendAssessmentTo', {
+                            name: match.contact?.fullName || ts('thisCandidate'),
+                          })}
                         >
                           <option value="">
                             {invitingCandidateId === match.candidateId
-                              ? 'Sending…'
-                              : 'Send assessment…'}
+                              ? ts('sending')
+                              : ts('sendAssessment')}
                           </option>
                           {assessments.map((a) => (
                             <option key={a.id} value={a.id}>

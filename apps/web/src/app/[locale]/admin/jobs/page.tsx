@@ -48,6 +48,7 @@ export default async function AdminJobsPage({
   const format = await getFormatter()
   const t = await getTranslations('admin')
   const tm = await getTranslations('adminMarketplace')
+  const tc = await getTranslations('common')
   if (!session?.user?.isGlobalAdmin) {
     redirect(`/${params.locale}/login?error=forbidden`)
   }
@@ -161,7 +162,7 @@ export default async function AdminJobsPage({
                   </TableCell>
                   <TableCell>
                     <Badge className={STATUS_COLORS[job.status] ?? 'bg-slate-100 text-slate-700'}>
-                      {job.status}
+                      {tc(`jobStatus.${job.status}`)}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right text-sm">{job._count.applications}</TableCell>

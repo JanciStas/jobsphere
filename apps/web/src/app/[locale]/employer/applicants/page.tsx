@@ -309,7 +309,7 @@ export default async function ApplicantsPage({
         {/* Crawlable pagination */}
         {totalPages > 1 && (
           <nav
-            aria-label="Applicants pagination"
+            aria-label={tList('paginationLabel')}
             className="mt-8 flex items-center justify-center gap-2"
           >
             {page > 1 && (
@@ -317,7 +317,7 @@ export default async function ApplicantsPage({
                 href={pageHref(page - 1)}
                 rel="prev"
                 className="inline-flex items-center gap-1 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"
-                aria-label="Previous page"
+                aria-label={tList('previousPage')}
               >
                 <ChevronLeft className="h-4 w-4" />
                 {tList('prev')}
@@ -360,7 +360,7 @@ export default async function ApplicantsPage({
                 href={pageHref(page + 1)}
                 rel="next"
                 className="inline-flex items-center gap-1 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"
-                aria-label="Next page"
+                aria-label={tList('nextPage')}
               >
                 {tList('next')}
                 <ChevronRight className="h-4 w-4" />

@@ -103,7 +103,7 @@ export default function PostJobClient() {
       // Redirect to job detail page
       router.push(`/${locale}/jobs/${job.id}`)
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to publish job'
+      const errorMessage = err instanceof Error ? err.message : t('toast.errorDescription')
       setError(errorMessage)
       toast.error(t('toast.errorTitle'), {
         description: errorMessage,
@@ -389,7 +389,7 @@ export default function PostJobClient() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Publishing...
+                      {t('actions.publishing')}
                     </>
                   ) : (
                     <>

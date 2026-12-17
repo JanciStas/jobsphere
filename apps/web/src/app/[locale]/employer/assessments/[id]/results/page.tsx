@@ -27,6 +27,7 @@ export default async function AssessmentResultsPage({
   params: { id: string; locale: string }
 }) {
   const session = await auth()
+  const t = await getTranslations({ locale: params.locale, namespace: 'assessmentResults' })
 
   if (!session?.user?.id) {
     redirect(`/${params.locale}/login`)
@@ -49,7 +50,7 @@ export default async function AssessmentResultsPage({
       <div className="container mx-auto py-10">
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
-          <AlertDescription>Assessment not found</AlertDescription>
+          <AlertDescription>{t('page.notFound')}</AlertDescription>
         </Alert>
       </div>
     )
@@ -68,9 +69,7 @@ export default async function AssessmentResultsPage({
       <div className="container mx-auto py-10">
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
-          <AlertDescription>
-            You do not have permission to view results for this assessment.
-          </AlertDescription>
+          <AlertDescription>{t('page.noPermission')}</AlertDescription>
         </Alert>
       </div>
     )
@@ -102,25 +101,24 @@ export default async function AssessmentResultsPage({
         <Link href={`/${params.locale}/employer/assessments`}>
           <Button variant="ghost" size="sm" className="mb-4">
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Assessments
+            {t('page.back')}
           </Button>
         </Link>
         <h1 className="mb-2 text-3xl font-bold">{assessment.name}</h1>
         <p className="text-muted-foreground">
-          {assessment.description || 'View and analyze assessment results'}
+          {assessment.description || t('page.defaultDescription')}
         </p>
         <div className="mt-4 flex gap-4 text-sm text-muted-foreground">
-          <span>Duration: {assessment.durationMin} minutes</span>
+          <span>{t('page.duration', { minutes: assessment.durationMin })}</span>
           <span>•</span>
-          <span>Passing Score: {assessment.passingScore}%</span>
+          <span>{t('page.passingScore', { score: assessment.passingScore ?? 0 })}</span>
           <span>•</span>
-          <span>
-            {assessment.sections.length} section{assessment.sections.length !== 1 ? 's' : ''}
-          </span>
+          <span>{t('page.sections', { count: assessment.sections.length })}</span>
           <span>•</span>
           <span>
-            {assessment.sections.reduce((acc, s) => acc + s.questions.length, 0)} question
-            {assessment.sections.reduce((acc, s) => acc + s.questions.length, 0) !== 1 ? 's' : ''}
+            {t('page.questions', {
+              count: assessment.sections.reduce((acc, s) => acc + s.questions.length, 0),
+            })}
           </span>
         </div>
       </div>

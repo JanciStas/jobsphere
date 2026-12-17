@@ -97,8 +97,8 @@ export function ApplicantsViewControls({
           type="search"
           name="search"
           defaultValue={currentSearch ?? ''}
-          placeholder="Meno alebo e-mail"
-          aria-label="Hľadať kandidáta"
+          placeholder={t('searchPlaceholder')}
+          aria-label={t('searchLabel')}
           className="h-9 w-48 rounded-md border bg-background px-3 text-sm"
         />
 

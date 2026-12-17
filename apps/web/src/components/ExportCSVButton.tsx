@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Download } from 'lucide-react'
 import { toast } from 'sonner'
@@ -8,6 +9,7 @@ import { logger } from '@/lib/logger'
 
 export function ExportCSVButton() {
   const [isExporting, setIsExporting] = useState(false)
+  const t = useTranslations('employer.exportCsv')
 
   const handleExportCSV = async () => {
     try {
@@ -29,10 +31,10 @@ export function ExportCSVButton() {
       window.URL.revokeObjectURL(url)
       document.body.removeChild(a)
 
-      toast.success('Export successful!')
+      toast.success(t('success'))
     } catch (error) {
       logger.error('Export error', error)
-      toast.error('Export failed. Please try again.')
+      toast.error(t('failed'))
     } finally {
       setIsExporting(false)
     }
@@ -41,7 +43,7 @@ export function ExportCSVButton() {
   return (
     <Button variant="outline" onClick={handleExportCSV} disabled={isExporting}>
       <Download className="mr-2 h-4 w-4" />
-      {isExporting ? 'Exporting...' : 'Export CSV'}
+      {isExporting ? t('exporting') : t('button')}
     </Button>
   )
 }
