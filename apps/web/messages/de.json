@@ -3914,5 +3914,85 @@
       "postJob": "Stelle ausschreiben",
       "pricing": "Preise ansehen"
     }
+  },
+  "interviewEmails": {
+    "subject": {
+      "scheduled": "Einladung zum Vorstellungsgespräch: {jobTitle} – {company}",
+      "updated": "Vorstellungsgespräch geändert: {jobTitle} – {company}",
+      "canceled": "Vorstellungsgespräch abgesagt: {jobTitle} – {company}",
+      "reminderDay": "Erinnerung an Ihr Vorstellungsgespräch: {jobTitle} – {company}",
+      "reminderHour": "Ihr Vorstellungsgespräch beginnt in weniger als einer Stunde: {jobTitle}"
+    },
+    "introCandidate": {
+      "scheduled": "{company} lädt Sie zu einem Vorstellungsgespräch für die Position {jobTitle} ein.",
+      "updated": "die Details Ihres Vorstellungsgesprächs für {jobTitle} bei {company} haben sich geändert. Es gelten folgende Angaben:",
+      "canceled": "Ihr Vorstellungsgespräch für {jobTitle} bei {company} wurde abgesagt. Wir bitten um Entschuldigung.",
+      "reminderDay": "wir erinnern Sie an Ihr bevorstehendes Vorstellungsgespräch für {jobTitle} bei {company}.",
+      "reminderHour": "Ihr Vorstellungsgespräch für {jobTitle} bei {company} beginnt in weniger als einer Stunde."
+    },
+    "introInternal": {
+      "scheduled": "ein Vorstellungsgespräch mit {candidate} für {jobTitle} wurde geplant.",
+      "updated": "das Vorstellungsgespräch mit {candidate} für {jobTitle} wurde geändert.",
+      "canceled": "das Vorstellungsgespräch mit {candidate} für {jobTitle} wurde abgesagt.",
+      "reminderDay": "Erinnerung an das Vorstellungsgespräch mit {candidate} für {jobTitle}.",
+      "reminderHour": "das Vorstellungsgespräch mit {candidate} für {jobTitle} beginnt in weniger als einer Stunde."
+    },
+    "notificationTitle": {
+      "scheduled": "Gespräch geplant",
+      "updated": "Gespräch geändert",
+      "canceled": "Gespräch abgesagt",
+      "reminderDay": "Gesprächserinnerung",
+      "reminderHour": "Gespräch in weniger als einer Stunde"
+    },
+    "greeting": "Guten Tag,",
+    "greetingNamed": "Guten Tag {name},",
+    "labels": {
+      "when": "Termin",
+      "duration": "Dauer",
+      "durationValue": "{minutes} Min.",
+      "type": "Form",
+      "meetingLink": "Link zum Gespräch",
+      "address": "Adresse",
+      "candidate": "Kandidat/in",
+      "notes": "Interne Notizen",
+      "phone": "Telefon",
+      "timezone": "Ortszeit Bratislava"
+    },
+    "types": {
+      "VIDEO": "Videocall",
+      "ONSITE": "Vor Ort",
+      "PHONE": "Telefonisch"
+    },
+    "video": {
+      "join": "Am Gespräch teilnehmen",
+      "checklistTitle": "So bereiten Sie sich vor:",
+      "camera": "Testen Sie Kamera und Mikrofon im Voraus.",
+      "internet": "Sorgen Sie für eine stabile Internetverbindung.",
+      "quiet": "Suchen Sie sich einen ruhigen, ungestörten Ort.",
+      "headphones": "Verwenden Sie Kopfhörer für besseren Ton.",
+      "early": "Treten Sie 5 Minuten vor Beginn bei.",
+      "cv": "Halten Sie Ihren Lebenslauf bereit."
+    },
+    "onsite": {
+      "map": "Auf der Karte anzeigen (Google Maps)",
+      "bringTitle": "Bitte mitbringen:",
+      "bringId": "Ausweisdokument",
+      "bringCv": "Lebenslauf",
+      "reception": "Melden Sie sich am Empfang bei: {name}.",
+      "receptionGeneric": "Melden Sie sich am Empfang zum Vorstellungsgespräch an.",
+      "arrive": "Bitte kommen Sie 10 Minuten früher."
+    },
+    "phone": {
+      "callYou": "Wir rufen Sie zum vereinbarten Zeitpunkt unter {phone} an.",
+      "callYouNoNumber": "Wir rufen Sie zum vereinbarten Zeitpunkt unter der angegebenen Telefonnummer an.",
+      "quiet": "Bitte halten Sie sich an einem ruhigen Ort mit gutem Empfang auf."
+    },
+    "calendarNote": "Den Kalendereintrag finden Sie im Anhang (.ics-Datei).",
+    "signoff": "Mit freundlichen Grüßen",
+    "footer": "Diese E-Mail wurde automatisch von JobSphere versendet.",
+    "notificationBody": "{who} – {jobTitle}, {when}",
+    "icsSummaryCandidate": "Vorstellungsgespräch: {jobTitle} – {company}",
+    "icsSummaryInternal": "Vorstellungsgespräch: {candidate} – {jobTitle}",
+    "candidateFallback": "Kandidat/in"
   }
 }

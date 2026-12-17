@@ -3914,5 +3914,85 @@
       "postJob": "Post a job",
       "pricing": "See pricing"
     }
+  },
+  "interviewEmails": {
+    "subject": {
+      "scheduled": "Interview invitation: {jobTitle} – {company}",
+      "updated": "Interview updated: {jobTitle} – {company}",
+      "canceled": "Interview cancelled: {jobTitle} – {company}",
+      "reminderDay": "Interview reminder: {jobTitle} – {company}",
+      "reminderHour": "Your interview starts in less than an hour: {jobTitle}"
+    },
+    "introCandidate": {
+      "scheduled": "{company} invites you to an interview for the {jobTitle} position.",
+      "updated": "the details of your interview for {jobTitle} at {company} have changed. These are the current details:",
+      "canceled": "your interview for {jobTitle} at {company} has been cancelled. We apologise for the inconvenience.",
+      "reminderDay": "this is a reminder of your upcoming interview for {jobTitle} at {company}.",
+      "reminderHour": "your interview for {jobTitle} at {company} starts in less than an hour."
+    },
+    "introInternal": {
+      "scheduled": "an interview with {candidate} for {jobTitle} has been scheduled.",
+      "updated": "the interview with {candidate} for {jobTitle} has been updated.",
+      "canceled": "the interview with {candidate} for {jobTitle} has been cancelled.",
+      "reminderDay": "a reminder of the interview with {candidate} for {jobTitle}.",
+      "reminderHour": "the interview with {candidate} for {jobTitle} starts in less than an hour."
+    },
+    "notificationTitle": {
+      "scheduled": "Interview scheduled",
+      "updated": "Interview updated",
+      "canceled": "Interview cancelled",
+      "reminderDay": "Interview reminder",
+      "reminderHour": "Interview in less than an hour"
+    },
+    "greeting": "Hello,",
+    "greetingNamed": "Hello {name},",
+    "labels": {
+      "when": "When",
+      "duration": "Duration",
+      "durationValue": "{minutes} min",
+      "type": "Format",
+      "meetingLink": "Meeting link",
+      "address": "Address",
+      "candidate": "Candidate",
+      "notes": "Internal notes",
+      "phone": "Phone",
+      "timezone": "Bratislava time"
+    },
+    "types": {
+      "VIDEO": "Video call",
+      "ONSITE": "In person",
+      "PHONE": "Phone call"
+    },
+    "video": {
+      "join": "Join the call",
+      "checklistTitle": "How to prepare:",
+      "camera": "Test your camera and microphone in advance.",
+      "internet": "Make sure you have a stable internet connection.",
+      "quiet": "Find a quiet place without interruptions.",
+      "headphones": "Use headphones for better sound.",
+      "early": "Join 5 minutes before the start.",
+      "cv": "Keep your CV at hand."
+    },
+    "onsite": {
+      "map": "Show on map (Google Maps)",
+      "bringTitle": "What to bring:",
+      "bringId": "an ID document",
+      "bringCv": "your CV",
+      "reception": "At reception, ask for: {name}.",
+      "receptionGeneric": "At reception, say you are here for an interview.",
+      "arrive": "Please arrive 10 minutes early."
+    },
+    "phone": {
+      "callYou": "We will call you at the agreed time on {phone}.",
+      "callYouNoNumber": "We will call you at the agreed time on the phone number you provided.",
+      "quiet": "Please be in a quiet place with good reception."
+    },
+    "calendarNote": "The calendar event is attached (.ics file).",
+    "signoff": "Kind regards",
+    "footer": "This e-mail was sent automatically by JobSphere.",
+    "notificationBody": "{who} – {jobTitle}, {when}",
+    "icsSummaryCandidate": "Interview: {jobTitle} – {company}",
+    "icsSummaryInternal": "Interview: {candidate} – {jobTitle}",
+    "candidateFallback": "candidate"
   }
 }
