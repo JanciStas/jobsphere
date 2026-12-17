@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { cmsTexts } from '@/lib/cms/texts'
+import { EditableText } from '@/components/cms/editable-text'
 import { Users, Target, Zap, BarChart3, Clock, Shield, CheckCircle, ArrowRight } from 'lucide-react'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -71,15 +72,15 @@ export default async function ForEmployersPage({ params }: Props) {
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
               <h1 className="mb-6 text-5xl font-bold leading-tight text-foreground">
-                {tx('hero.title')}
+                <EditableText {...tx.edit('hero.title')} />
               </h1>
               <p className="mb-8 text-xl leading-relaxed text-muted-foreground">
-                {tx('hero.subtitle')}
+                <EditableText {...tx.edit('hero.subtitle')} />
               </p>
               <div className="flex flex-col gap-4 sm:flex-row">
                 <Button size="lg" className="px-8 text-lg" asChild>
                   <Link href={`/${locale}/signup`}>
-                    {tx('hero.cta.start')}
+                    <EditableText {...tx.edit('hero.cta.start')} />
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
@@ -129,8 +130,12 @@ export default async function ForEmployersPage({ params }: Props) {
       <section className="px-4 py-20">
         <div className="container mx-auto max-w-6xl">
           <div className="mb-16 text-center">
-            <h2 className="mb-4 text-4xl font-bold">{t('whyUs.title')}</h2>
-            <p className="mx-auto max-w-2xl text-xl text-muted-foreground">{t('whyUs.subtitle')}</p>
+            <h2 className="mb-4 text-4xl font-bold">
+              <EditableText {...tx.edit('whyUs.title')} />
+            </h2>
+            <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
+              <EditableText {...tx.edit('whyUs.subtitle')} />
+            </p>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -157,8 +162,12 @@ export default async function ForEmployersPage({ params }: Props) {
         <div className="container mx-auto max-w-6xl">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="mb-6 text-4xl font-bold">{t('benefits.title')}</h2>
-              <p className="mb-8 text-lg text-muted-foreground">{t('benefits.subtitle')}</p>
+              <h2 className="mb-6 text-4xl font-bold">
+                <EditableText {...tx.edit('benefits.title')} />
+              </h2>
+              <p className="mb-8 text-lg text-muted-foreground">
+                <EditableText {...tx.edit('benefits.subtitle')} />
+              </p>
               <div className="space-y-3">
                 {benefits.map((benefit, index) => (
                   <div key={index} className="flex items-center gap-3">
@@ -205,9 +214,11 @@ export default async function ForEmployersPage({ params }: Props) {
       {/* CTA Section */}
       <section className="px-4 py-20">
         <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="mb-6 text-4xl font-bold">{tx('cta.title')}</h2>
+          <h2 className="mb-6 text-4xl font-bold">
+            <EditableText {...tx.edit('cta.title')} />
+          </h2>
           <p className="mx-auto mb-8 max-w-2xl text-xl text-muted-foreground">
-            {tx('cta.subtitle')}
+            <EditableText {...tx.edit('cta.subtitle')} />
           </p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <Button size="lg" className="px-8 text-lg" asChild>

@@ -9,16 +9,15 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import { CMS_TEXT_GROUPS, type CmsTextGroup } from '@/lib/cms/text-keys'
 
 export interface TextRow {
   key: string
-  group: 'home' | 'pricing' | 'forEmployers'
+  group: CmsTextGroup
   label: string
   builtIn: string
   override: string | null
 }
-
-const GROUPS = ['home', 'pricing', 'forEmployers'] as const
 
 export function TextsEditor({
   lang,
@@ -84,7 +83,7 @@ export function TextsEditor({
 
   return (
     <div className="space-y-8">
-      {GROUPS.map((group) => (
+      {CMS_TEXT_GROUPS.map((group) => (
         <section key={group} aria-labelledby={`texts-${group}`} className="space-y-4">
           <h3 id={`texts-${group}`} className="text-lg font-semibold">
             {t(`groups.${group}`)}

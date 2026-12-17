@@ -9,6 +9,8 @@ import { Header } from '@/components/layout/header'
 import { AnnouncementBar } from '@/components/layout/announcement-bar'
 import { Footer } from '@/components/layout/footer'
 import { SkipNav } from '@/components/layout/skip-nav'
+import { EditModeToggle } from '@/components/cms/edit-mode-toggle'
+import { cmsTexts } from '@/lib/cms/texts'
 import { locales } from '@/config/i18n'
 import { Analytics } from '@vercel/analytics/react'
 import '@/styles/globals.css'
@@ -79,6 +81,9 @@ export default async function LocaleLayout({
   }
 
   const messages = await getMessages()
+  // Footer tagline with the CMS override ("Texty webu"); static-friendly, no auth() here.
+  const footerT = await getTranslations({ locale, namespace: 'footer' })
+  const footerTx = await cmsTexts(locale, footerT, 'footer', { cached: true })
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -104,8 +109,9 @@ export default async function LocaleLayout({
                 <main id="main-content" className="flex-1" role="main" tabIndex={-1}>
                   {children}
                 </main>
-                <Footer />
+                <Footer tagline={footerTx.edit('tagline')} />
               </div>
+              <EditModeToggle />
               <Toaster />
             </NextIntlClientProvider>
           </ThemeProvider>
