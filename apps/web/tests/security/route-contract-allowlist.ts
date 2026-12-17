@@ -153,6 +153,14 @@ export const ALLOWLIST: Exemption[] = [
     exempt: ['auth'],
     reason: 'View counter on public job pages; anonymous visitors must be counted.',
   },
+  {
+    route: '/api/feeds/jobs.xml',
+    method: 'GET',
+    exempt: ['auth'],
+    reason:
+      'Public XML feed for job aggregators: published jobs of live orgs, public fields only. ' +
+      'Rate limited (public preset) and CDN-cached.',
+  },
 ]
 
 /** Index for O(1) lookup: `${method} ${route}` -> exempted rules. */

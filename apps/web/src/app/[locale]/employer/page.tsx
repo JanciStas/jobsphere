@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { SHORT_DATE } from '@/lib/formats'
 import { homeWithoutOrganization } from '@/lib/portal'
+import { JobImportActions } from '@/components/employer/job-import-actions'
 import {
   Plus,
   Briefcase,
@@ -249,6 +250,7 @@ export default async function EmployerDashboardPage({ params }: { params: { loca
                     <CardTitle>{t('positions')}</CardTitle>
                     <CardDescription>{t('published')}</CardDescription>
                   </div>
+                  <JobImportActions locale={params.locale} />
                 </div>
               </CardHeader>
               <CardContent>
