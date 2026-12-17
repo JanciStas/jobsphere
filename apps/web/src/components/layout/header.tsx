@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { LanguageSwitcher } from './language-switcher'
 import { NotificationBell } from './notification-bell'
+import { MessagesNavLink } from '@/components/messaging/messages-nav-link'
 import { NavDrawer } from './nav-drawer'
 
 type AccountRole = 'admin' | 'agency' | 'employer' | 'freelancer' | 'candidate'
@@ -164,6 +165,7 @@ export function Header() {
           {/* Only for signed-in users: the endpoint is per-user and there is
               nothing to show an anonymous visitor. */}
           {session?.user && <NotificationBell locale={locale} />}
+          {session?.user && <MessagesNavLink locale={locale} role={account.role} />}
           {status === 'loading' ? (
             <Button variant="ghost" size="sm" disabled>
               {t('nav.loading')}

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { SHORT_DATE } from '@/lib/formats'
+import { OpenChatButton } from '@/components/messaging/open-chat-button'
 import {
   ArrowLeft,
   MapPin,
@@ -278,6 +279,7 @@ export default function ApplicationDetailClient({
                 <CardTitle>{t('actions')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
+                <OpenChatButton applicationId={applicationId} portal="candidate" />
                 <Button className="w-full" variant="outline">
                   {t('downloadAll')}
                 </Button>

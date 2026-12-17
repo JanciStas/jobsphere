@@ -4328,5 +4328,100 @@
       "PO": "Prešov Region",
       "KE": "Košice Region"
     }
+  },
+  "chat": {
+    "nav": "Messages",
+    "title": "Messages",
+    "description": "Conversations with candidates and companies about each application.",
+    "conversations": "Conversations",
+    "emptyList": "You have no conversations yet.",
+    "emptyListHintCandidate": "Start a conversation with a company from your application detail using “Send a message”.",
+    "emptyListHintOrg": "Start a conversation with a candidate from the applicant detail using “Send a message”.",
+    "selectConversation": "Select a conversation from the list.",
+    "emptyThread": "No messages yet. Write the first one.",
+    "back": "Back to conversations",
+    "loadOlder": "Load older messages",
+    "loading": "Loading…",
+    "composerLabel": "Message",
+    "composerPlaceholder": "Write a message…",
+    "composerHint": "Enter sends, Shift+Enter adds a new line",
+    "send": "Send",
+    "sending": "Sending…",
+    "sendFailed": "The message could not be sent.",
+    "retry": "Retry",
+    "tooLong": "A message can have at most {max} characters.",
+    "rateLimited": "You are sending messages too fast. Try again in a moment.",
+    "loadFailed": "Messages could not be loaded.",
+    "notMigrated": "Messages are not available yet.",
+    "you": "You",
+    "candidate": "Candidate",
+    "unreadAria": "{count, plural, one {# unread message} other {# unread messages}}",
+    "noMessagesYet": "No messages yet",
+    "openChat": "Send a message",
+    "noCandidateAccount": "This candidate has no JobSphere account, so you cannot chat with them. Contact them by e-mail or phone.",
+    "openChatFailed": "The conversation could not be opened.",
+    "proposeInterview": "Propose an interview",
+    "proposalFailed": "The interview proposal could not be added to the conversation.",
+    "interview": {
+      "title": "Interview proposal",
+      "type": {
+        "VIDEO": "Video call",
+        "ONSITE": "On site",
+        "PHONE": "Phone"
+      },
+      "duration": "{minutes} min",
+      "join": "Join",
+      "canceled": "The interview was cancelled.",
+      "done": "The interview took place.",
+      "confirm": "Confirm",
+      "reschedule": "Ask for another time",
+      "notePlaceholder": "Note (optional) – e.g. when it suits you",
+      "noteLabel": "Note",
+      "submit": "Send",
+      "cancel": "Cancel",
+      "confirmed": "Time confirmed",
+      "rescheduleRequested": "Another time requested",
+      "responseFailed": "The response could not be sent.",
+      "awaiting": "Waiting for the candidate's answer."
+    },
+    "system": {
+      "interviewConfirmed": "The candidate confirmed the interview time.",
+      "interviewReschedule": "The candidate asked for another interview time.",
+      "generic": "System message",
+      "note": "Note: {note}"
+    },
+    "preview": {
+      "interviewProposal": "Interview proposal",
+      "interviewConfirmed": "Interview time confirmed",
+      "interviewReschedule": "Another interview time requested",
+      "system": "System message"
+    },
+    "digest": {
+      "settings": "Message e-mail settings",
+      "label": "E-mail me a summary",
+      "never": "never",
+      "every": "every {minutes} min",
+      "hint": "We e-mail you right away about the first message in a conversation, and about further unread ones in a summary.",
+      "saved": "Setting saved.",
+      "failed": "The setting could not be saved."
+    },
+    "notification": {
+      "interviewConfirmed": "The candidate confirmed the interview",
+      "interviewReschedule": "The candidate asks for another interview time"
+    },
+    "email": {
+      "someone": "A JobSphere user",
+      "newMessageSubject": "You have a new message from {name}",
+      "newMessageHeading": "You have a new message from {name}",
+      "newMessageIntro": "{name} sent you a message about the position “{job}”.",
+      "openConversation": "Open conversation",
+      "openMessages": "Open messages",
+      "footer": "This is an automated JobSphere e-mail. You can change how often we e-mail you about messages on the Messages page.",
+      "digestSubject": "{count, plural, one {You have # unread message} other {You have # unread messages}} on JobSphere",
+      "digestHeading": "{count, plural, one {You have # unread message} other {You have # unread messages}}",
+      "digestIntro": "Your unread messages ({conversations, plural, one {# conversation} other {# conversations}}):",
+      "unreadCount": "{count, plural, one {# new message} other {# new messages}}",
+      "digestFooter": "We send this summary at most as often as the interval you chose. Change or turn it off on the Messages page."
+    }
   }
 }

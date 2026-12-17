@@ -4328,5 +4328,100 @@
       "PO": "Prešovský kraj",
       "KE": "Košický kraj"
     }
+  },
+  "chat": {
+    "nav": "Správy",
+    "title": "Správy",
+    "description": "Konverzácie s kandidátmi a firmami k jednotlivým žiadostiam.",
+    "conversations": "Konverzácie",
+    "emptyList": "Zatiaľ nemáte žiadne konverzácie.",
+    "emptyListHintCandidate": "Konverzáciu s firmou začnete z detailu svojej žiadosti tlačidlom „Napísať správu“.",
+    "emptyListHintOrg": "Konverzáciu s kandidátom začnete z detailu uchádzača tlačidlom „Napísať správu“.",
+    "selectConversation": "Vyberte konverzáciu zo zoznamu.",
+    "emptyThread": "Zatiaľ tu nie sú žiadne správy. Napíšte prvú.",
+    "back": "Späť na konverzácie",
+    "loadOlder": "Načítať staršie správy",
+    "loading": "Načítava sa…",
+    "composerLabel": "Správa",
+    "composerPlaceholder": "Napíšte správu…",
+    "composerHint": "Enter odošle, Shift+Enter vloží nový riadok",
+    "send": "Odoslať",
+    "sending": "Odosiela sa…",
+    "sendFailed": "Správu sa nepodarilo odoslať.",
+    "retry": "Skúsiť znova",
+    "tooLong": "Správa môže mať najviac {max} znakov.",
+    "rateLimited": "Posielate správy príliš rýchlo. Skúste to o chvíľu.",
+    "loadFailed": "Správy sa nepodarilo načítať.",
+    "notMigrated": "Správy zatiaľ nie sú dostupné.",
+    "you": "Vy",
+    "candidate": "Kandidát",
+    "unreadAria": "{count, plural, one {# neprečítaná správa} few {# neprečítané správy} other {# neprečítaných správ}}",
+    "noMessagesYet": "Zatiaľ bez správ",
+    "openChat": "Napísať správu",
+    "noCandidateAccount": "Kandidát nemá používateľský účet na JobSphere, preto mu nemôžete písať v chate. Kontaktujte ho e-mailom alebo telefonicky.",
+    "openChatFailed": "Konverzáciu sa nepodarilo otvoriť.",
+    "proposeInterview": "Navrhnúť pohovor",
+    "proposalFailed": "Návrh pohovoru sa nepodarilo vložiť do konverzácie.",
+    "interview": {
+      "title": "Návrh pohovoru",
+      "type": {
+        "VIDEO": "Video hovor",
+        "ONSITE": "Osobne",
+        "PHONE": "Telefonicky"
+      },
+      "duration": "{minutes} min",
+      "join": "Pripojiť sa",
+      "canceled": "Pohovor bol zrušený.",
+      "done": "Pohovor prebehol.",
+      "confirm": "Potvrdiť",
+      "reschedule": "Požiadať o iný termín",
+      "notePlaceholder": "Poznámka (nepovinné) – napr. kedy sa vám to hodí",
+      "noteLabel": "Poznámka",
+      "submit": "Odoslať",
+      "cancel": "Zrušiť",
+      "confirmed": "Termín potvrdený",
+      "rescheduleRequested": "Požiadané o iný termín",
+      "responseFailed": "Odpoveď sa nepodarilo odoslať.",
+      "awaiting": "Čaká sa na odpoveď kandidáta."
+    },
+    "system": {
+      "interviewConfirmed": "Kandidát potvrdil termín pohovoru.",
+      "interviewReschedule": "Kandidát požiadal o iný termín pohovoru.",
+      "generic": "Systémová správa",
+      "note": "Poznámka: {note}"
+    },
+    "preview": {
+      "interviewProposal": "Návrh pohovoru",
+      "interviewConfirmed": "Termín pohovoru potvrdený",
+      "interviewReschedule": "Žiadosť o iný termín pohovoru",
+      "system": "Systémová správa"
+    },
+    "digest": {
+      "settings": "Nastavenia e-mailov o správach",
+      "label": "Posielať zhrnutie e-mailom",
+      "never": "nikdy",
+      "every": "každých {minutes} min",
+      "hint": "O prvej správe v konverzácii vám dáme vedieť e-mailom hneď, o ďalších neprečítaných v zhrnutí.",
+      "saved": "Nastavenie uložené.",
+      "failed": "Nastavenie sa nepodarilo uložiť."
+    },
+    "notification": {
+      "interviewConfirmed": "Kandidát potvrdil pohovor",
+      "interviewReschedule": "Kandidát žiada iný termín pohovoru"
+    },
+    "email": {
+      "someone": "Používateľ JobSphere",
+      "newMessageSubject": "Máte novú správu od {name}",
+      "newMessageHeading": "Máte novú správu od {name}",
+      "newMessageIntro": "{name} vám poslal(a) správu k pozícii „{job}“.",
+      "openConversation": "Otvoriť konverzáciu",
+      "openMessages": "Otvoriť správy",
+      "footer": "Toto je automatický e-mail JobSphere. Ako často vám posielame e-maily o správach, nastavíte na stránke Správy.",
+      "digestSubject": "{count, plural, one {Máte # neprečítanú správu} few {Máte # neprečítané správy} other {Máte # neprečítaných správ}} na JobSphere",
+      "digestHeading": "{count, plural, one {Máte # neprečítanú správu} few {Máte # neprečítané správy} other {Máte # neprečítaných správ}}",
+      "digestIntro": "Prehľad neprečítaných správ ({conversations, plural, one {# konverzácia} few {# konverzácie} other {# konverzácií}}):",
+      "unreadCount": "{count, plural, one {# nová správa} few {# nové správy} other {# nových správ}}",
+      "digestFooter": "Zhrnutie posielame najčastejšie v intervale, ktorý ste si zvolili. Zmeníte ho alebo vypnete na stránke Správy."
+    }
   }
 }

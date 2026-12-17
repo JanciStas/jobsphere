@@ -12,6 +12,10 @@ export interface DashboardNavItem {
   icon: LucideIcon
   /** Match only the exact path (use for the dashboard home). */
   exact?: boolean
+  /** Optional counter (e.g. unread messages); hidden when 0 / undefined. */
+  badge?: number
+  /** Accessible text for the badge, e.g. "3 unread messages". */
+  badgeLabel?: string
 }
 
 interface DashboardShellProps {
@@ -62,6 +66,14 @@ export function DashboardShell({ locale, roleLabel, nav, children }: DashboardSh
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                     <span className="whitespace-nowrap">{item.label}</span>
+                    {item.badge ? (
+                      <span
+                        className="ml-auto rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground"
+                        aria-label={item.badgeLabel}
+                      >
+                        {item.badge > 99 ? '99+' : item.badge}
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               )

@@ -27,6 +27,7 @@ import {
 import { ApplicantActions } from '@/components/applicant-actions'
 import { InterviewActions } from '@/components/interviews/interview-actions'
 import { toInterviewActionsData } from '@/lib/interviews/serialize'
+import { OpenChatButton } from '@/components/messaging/open-chat-button'
 import { ApplicantSummaryCard } from '@/components/employer/applicant-summary-card'
 import { APPLICATION_STAGES, STAGE_COLORS } from '@/lib/constants/application-stages'
 import { LONG_DATE, SHORT_DATE } from '@/lib/formats'
@@ -688,6 +689,8 @@ export default async function EmployerApplicationDetailPage({
                 </CardContent>
               </Card>
             )}
+
+            <OpenChatButton applicationId={application.id} portal="employer" />
 
             {/* Actions */}
             <ApplicantActions
