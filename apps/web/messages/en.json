@@ -3834,5 +3834,117 @@
       "employers": "For employers"
     },
     "footerLink": "FAQ"
+  },
+  "jobImport": {
+    "metaTitle": "Import jobs",
+    "title": "Import jobs",
+    "subtitle": "Move your job ads from another portal or system in minutes – from a CSV or XML file you export yourself.",
+    "back": "Back to overview",
+    "upload": {
+      "title": "1. Upload a file",
+      "description": "CSV or XML up to 2 MB, at most {max} jobs at once.",
+      "fileLabel": "Jobs file",
+      "preview": "Load preview",
+      "template": "Download CSV template"
+    },
+    "help": {
+      "title": "How to export jobs from another portal",
+      "intro": "Most job boards and ATS tools can export job ads to CSV/Excel or XML.",
+      "step1": "In your previous portal, find the job export (often \"Export\", \"Download\" or a partner XML feed).",
+      "step2": "Save Excel files as \"CSV UTF-8\". Comma and semicolon separators both work.",
+      "step3": "Check the columns – ideally following our template. Common names like \"Title\", \"Description\", \"City\", \"Salary from\" are recognised too.",
+      "step4": "Upload the file, review the preview and choose which jobs to import. Re-importing the same file updates jobs instead of duplicating them.",
+      "columns": "Template columns: external_id, title, description, location, region, salary_from, salary_to, currency, employment_type, work_mode, seniority. title and description are required.",
+      "legal": "Only import your own job ads that you hold the rights to. JobSphere does not pull data from other portals."
+    },
+    "preview": {
+      "title": "2. Review the preview",
+      "counts": "{total} rows: {ok} new, {duplicate} already exist, {error} with errors",
+      "selectAll": "Select all valid",
+      "selectRow": "Select row {row}",
+      "colTitle": "Position",
+      "colLocation": "Location",
+      "colType": "Type",
+      "colSalary": "Salary",
+      "colStatus": "Status"
+    },
+    "status": {
+      "ok": "New",
+      "duplicate": "Exists – will be updated",
+      "error": "Error"
+    },
+    "capacity": {
+      "unlimited": "Your plan has no job limit.",
+      "limited": "You have {published} of {limit} published jobs allowed by your plan.",
+      "fits": "{draft} fit as drafts, {publish} can be published.",
+      "overLimit": "You selected {selected} jobs but only {fits} fit. The rest will be skipped."
+    },
+    "mode": {
+      "draft": "Import as drafts (recommended – review before publishing)",
+      "publish": "Import and publish immediately"
+    },
+    "actions": {
+      "importDrafts": "Import as drafts ({count})",
+      "importPublish": "Import and publish ({count})",
+      "openImport": "Import jobs",
+      "exportCsv": "Export CSV",
+      "exportXml": "Export XML"
+    },
+    "result": {
+      "summary": "Done: {created} new, {updated} updated jobs.",
+      "skippedRow": "Row {row} skipped: {reason}",
+      "goToJobs": "Go to jobs"
+    },
+    "skipReasons": {
+      "error": "contains errors",
+      "overLimit": "plan limit reached",
+      "conflict": "a job with this ID was deleted earlier",
+      "notFound": "row not found"
+    },
+    "rowErrors": {
+      "titleMissing": "Job title is missing.",
+      "titleLength": "Title must be 3 to 200 characters.",
+      "descriptionMissing": "Description is missing.",
+      "descriptionTooShort": "Description must be at least 50 characters.",
+      "descriptionTooLong": "Description may have at most 10,000 characters.",
+      "locationTooLong": "Location or region is too long.",
+      "invalidSalary": "Salary is not a number.",
+      "salaryRange": "Salary from is higher than salary to.",
+      "invalidCurrency": "Unknown currency.",
+      "externalIdTooLong": "ID is too long.",
+      "duplicateInFile": "The same job appears more than once in the file."
+    },
+    "warnings": {
+      "unknownEmploymentType": "Unknown employment type – full-time will be used.",
+      "unknownWorkMode": "Unknown work mode – on-site will be used.",
+      "unknownSeniority": "Unknown seniority – mid will be used."
+    },
+    "fileErrors": {
+      "tooLarge": "The file is larger than 2 MB.",
+      "tooManyRows": "The file has more than {max} jobs. Please split it.",
+      "empty": "The file is empty.",
+      "unsupportedFormat": "Only CSV and XML are supported.",
+      "malformedCsv": "The CSV file is malformed (e.g. unclosed quotes).",
+      "malformedXml": "The XML file is not valid.",
+      "doctypeNotAllowed": "For security reasons, XML with DOCTYPE/ENTITY declarations is not accepted.",
+      "unknownEntity": "The XML contains an unknown entity.",
+      "unknownRoot": "Unknown XML structure. Expected jobs/job, offers/offer or positions/position.",
+      "noTitleColumn": "The file has no job title column (title).",
+      "forbidden": "Only organization admins and recruiters can import jobs.",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "generic": "The file could not be processed."
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Full-time",
+      "PART_TIME": "Part-time",
+      "CONTRACT": "Contract",
+      "FREELANCE": "Freelance",
+      "INTERNSHIP": "Internship"
+    },
+    "workModes": {
+      "ONSITE": "On-site",
+      "HYBRID": "Hybrid",
+      "REMOTE": "Remote"
+    }
   }
 }

@@ -3834,5 +3834,117 @@
       "employers": "Dla pracodawców"
     },
     "footerLink": "FAQ"
+  },
+  "jobImport": {
+    "metaTitle": "Import ogłoszeń",
+    "title": "Import ogłoszeń",
+    "subtitle": "Przenieś swoje ogłoszenia z innego portalu lub systemu w kilka minut – z pliku CSV lub XML, który sam eksportujesz.",
+    "back": "Powrót do przeglądu",
+    "upload": {
+      "title": "1. Prześlij plik",
+      "description": "CSV lub XML do 2 MB, maksymalnie {max} ogłoszeń naraz.",
+      "fileLabel": "Plik z ogłoszeniami",
+      "preview": "Wczytaj podgląd",
+      "template": "Pobierz szablon CSV"
+    },
+    "help": {
+      "title": "Jak wyeksportować ogłoszenia z innego portalu",
+      "intro": "Większość portali i systemów ATS potrafi eksportować ogłoszenia do CSV/Excela lub XML.",
+      "step1": "W panelu dotychczasowego portalu znajdź eksport ogłoszeń (często „Eksport”, „Pobierz” lub feed XML dla partnerów).",
+      "step2": "Plik Excela zapisz jako „CSV UTF-8”. Separator przecinek i średnik są w porządku.",
+      "step3": "Sprawdź kolumny – najlepiej według naszego szablonu. Rozpoznajemy też typowe nazwy jak „Tytuł”, „Opis”, „Miasto”.",
+      "step4": "Prześlij plik, sprawdź podgląd i wybierz ogłoszenia do importu. Ponowny import tego samego pliku aktualizuje ogłoszenia zamiast je duplikować.",
+      "columns": "Kolumny szablonu: external_id, title, description, location, region, salary_from, salary_to, currency, employment_type, work_mode, seniority. Wymagane są title i description.",
+      "legal": "Importuj tylko własne ogłoszenia, do których masz prawa. JobSphere nie pobiera danych z obcych portali."
+    },
+    "preview": {
+      "title": "2. Sprawdź podgląd",
+      "counts": "{total} wierszy: {ok} nowych, {duplicate} już istnieje, {error} z błędami",
+      "selectAll": "Zaznacz wszystkie poprawne",
+      "selectRow": "Zaznacz wiersz {row}",
+      "colTitle": "Stanowisko",
+      "colLocation": "Lokalizacja",
+      "colType": "Wymiar",
+      "colSalary": "Wynagrodzenie",
+      "colStatus": "Status"
+    },
+    "status": {
+      "ok": "Nowe",
+      "duplicate": "Istnieje – zostanie zaktualizowane",
+      "error": "Błąd"
+    },
+    "capacity": {
+      "unlimited": "Twój plan nie ma limitu ogłoszeń.",
+      "limited": "Masz opublikowanych {published} z {limit} ogłoszeń dozwolonych w Twoim planie.",
+      "fits": "Jako szkice zmieści się {draft}, do publikacji {publish}.",
+      "overLimit": "Wybrano {selected} ogłoszeń, ale zmieści się tylko {fits}. Reszta zostanie pominięta."
+    },
+    "mode": {
+      "draft": "Importuj jako szkice (zalecane – sprawdzisz je przed publikacją)",
+      "publish": "Importuj i od razu opublikuj"
+    },
+    "actions": {
+      "importDrafts": "Importuj jako szkice ({count})",
+      "importPublish": "Importuj i opublikuj ({count})",
+      "openImport": "Importuj ogłoszenia",
+      "exportCsv": "Eksport CSV",
+      "exportXml": "Eksport XML"
+    },
+    "result": {
+      "summary": "Gotowe: {created} nowych, {updated} zaktualizowanych ogłoszeń.",
+      "skippedRow": "Wiersz {row} pominięty: {reason}",
+      "goToJobs": "Przejdź do ogłoszeń"
+    },
+    "skipReasons": {
+      "error": "zawiera błędy",
+      "overLimit": "przekroczony limit planu",
+      "conflict": "ogłoszenie z tym ID zostało wcześniej usunięte",
+      "notFound": "nie znaleziono wiersza"
+    },
+    "rowErrors": {
+      "titleMissing": "Brak nazwy stanowiska.",
+      "titleLength": "Tytuł musi mieć od 3 do 200 znaków.",
+      "descriptionMissing": "Brak opisu.",
+      "descriptionTooShort": "Opis musi mieć co najmniej 50 znaków.",
+      "descriptionTooLong": "Opis może mieć najwyżej 10 000 znaków.",
+      "locationTooLong": "Lokalizacja lub region jest za długi.",
+      "invalidSalary": "Wynagrodzenie nie jest liczbą.",
+      "salaryRange": "Wynagrodzenie od jest wyższe niż do.",
+      "invalidCurrency": "Nieznana waluta.",
+      "externalIdTooLong": "ID jest za długie.",
+      "duplicateInFile": "To samo ogłoszenie występuje w pliku kilka razy."
+    },
+    "warnings": {
+      "unknownEmploymentType": "Nieznany rodzaj zatrudnienia – zostanie użyty pełny etat.",
+      "unknownWorkMode": "Nieznany tryb pracy – zostanie użyta praca stacjonarna.",
+      "unknownSeniority": "Nieznany poziom – zostanie użyty mid."
+    },
+    "fileErrors": {
+      "tooLarge": "Plik jest większy niż 2 MB.",
+      "tooManyRows": "Plik zawiera więcej niż {max} ogłoszeń. Podziel go na mniejsze części.",
+      "empty": "Plik jest pusty.",
+      "unsupportedFormat": "Obsługujemy tylko CSV i XML.",
+      "malformedCsv": "Plik CSV jest uszkodzony (np. niezamknięty cudzysłów).",
+      "malformedXml": "Plik XML jest nieprawidłowy.",
+      "doctypeNotAllowed": "Ze względów bezpieczeństwa nie przyjmujemy XML z deklaracjami DOCTYPE/ENTITY.",
+      "unknownEntity": "XML zawiera nieznaną encję.",
+      "unknownRoot": "Nieznana struktura XML. Oczekujemy jobs/job, offers/offer lub positions/position.",
+      "noTitleColumn": "W pliku brakuje kolumny z nazwą stanowiska (title).",
+      "forbidden": "Importować mogą tylko administratorzy i rekruterzy organizacji.",
+      "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
+      "generic": "Nie udało się przetworzyć pliku."
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Pełny etat",
+      "PART_TIME": "Część etatu",
+      "CONTRACT": "Umowa cywilnoprawna",
+      "FREELANCE": "B2B / freelance",
+      "INTERNSHIP": "Staż"
+    },
+    "workModes": {
+      "ONSITE": "Stacjonarnie",
+      "HYBRID": "Hybrydowo",
+      "REMOTE": "Zdalnie"
+    }
   }
 }

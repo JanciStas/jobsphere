@@ -3834,5 +3834,117 @@
       "employers": "Für Arbeitgeber"
     },
     "footerLink": "FAQ"
+  },
+  "jobImport": {
+    "metaTitle": "Stellenanzeigen importieren",
+    "title": "Stellenanzeigen importieren",
+    "subtitle": "Übertragen Sie Ihre Anzeigen in wenigen Minuten aus einem anderen Portal oder System – per CSV- oder XML-Datei, die Sie selbst exportieren.",
+    "back": "Zurück zur Übersicht",
+    "upload": {
+      "title": "1. Datei hochladen",
+      "description": "CSV oder XML bis 2 MB, höchstens {max} Anzeigen auf einmal.",
+      "fileLabel": "Datei mit Anzeigen",
+      "preview": "Vorschau laden",
+      "template": "CSV-Vorlage herunterladen"
+    },
+    "help": {
+      "title": "So exportieren Sie Anzeigen aus einem anderen Portal",
+      "intro": "Die meisten Jobportale und ATS-Systeme können Anzeigen als CSV/Excel oder XML exportieren.",
+      "step1": "Suchen Sie im bisherigen Portal den Anzeigen-Export (oft „Export“, „Herunterladen“ oder ein XML-Feed für Partner).",
+      "step2": "Speichern Sie Excel-Dateien als „CSV UTF-8“. Komma und Semikolon als Trennzeichen funktionieren beide.",
+      "step3": "Prüfen Sie die Spalten – idealerweise nach unserer Vorlage. Übliche Namen wie „Titel“, „Beschreibung“, „Stadt“ werden ebenfalls erkannt.",
+      "step4": "Laden Sie die Datei hoch, prüfen Sie die Vorschau und wählen Sie die Anzeigen aus. Ein erneuter Import derselben Datei aktualisiert statt zu duplizieren.",
+      "columns": "Spalten der Vorlage: external_id, title, description, location, region, salary_from, salary_to, currency, employment_type, work_mode, seniority. Pflicht sind title und description.",
+      "legal": "Importieren Sie nur eigene Anzeigen, an denen Sie die Rechte haben. JobSphere lädt keine Daten von fremden Portalen."
+    },
+    "preview": {
+      "title": "2. Vorschau prüfen",
+      "counts": "{total} Zeilen: {ok} neu, {duplicate} bereits vorhanden, {error} fehlerhaft",
+      "selectAll": "Alle gültigen auswählen",
+      "selectRow": "Zeile {row} auswählen",
+      "colTitle": "Position",
+      "colLocation": "Ort",
+      "colType": "Anstellung",
+      "colSalary": "Gehalt",
+      "colStatus": "Status"
+    },
+    "status": {
+      "ok": "Neu",
+      "duplicate": "Vorhanden – wird aktualisiert",
+      "error": "Fehler"
+    },
+    "capacity": {
+      "unlimited": "Ihr Tarif hat kein Anzeigenlimit.",
+      "limited": "Sie haben {published} von {limit} in Ihrem Tarif erlaubten Anzeigen veröffentlicht.",
+      "fits": "Als Entwurf passen {draft}, zur Veröffentlichung {publish}.",
+      "overLimit": "Sie haben {selected} Anzeigen gewählt, es passen aber nur {fits}. Der Rest wird übersprungen."
+    },
+    "mode": {
+      "draft": "Als Entwürfe importieren (empfohlen – vor der Veröffentlichung prüfen)",
+      "publish": "Importieren und sofort veröffentlichen"
+    },
+    "actions": {
+      "importDrafts": "Als Entwürfe importieren ({count})",
+      "importPublish": "Importieren und veröffentlichen ({count})",
+      "openImport": "Anzeigen importieren",
+      "exportCsv": "CSV-Export",
+      "exportXml": "XML-Export"
+    },
+    "result": {
+      "summary": "Fertig: {created} neue, {updated} aktualisierte Anzeigen.",
+      "skippedRow": "Zeile {row} übersprungen: {reason}",
+      "goToJobs": "Zu den Anzeigen"
+    },
+    "skipReasons": {
+      "error": "enthält Fehler",
+      "overLimit": "Tariflimit erreicht",
+      "conflict": "eine Anzeige mit dieser ID wurde früher gelöscht",
+      "notFound": "Zeile nicht gefunden"
+    },
+    "rowErrors": {
+      "titleMissing": "Der Stellentitel fehlt.",
+      "titleLength": "Der Titel muss 3 bis 200 Zeichen haben.",
+      "descriptionMissing": "Die Beschreibung fehlt.",
+      "descriptionTooShort": "Die Beschreibung muss mindestens 50 Zeichen haben.",
+      "descriptionTooLong": "Die Beschreibung darf höchstens 10.000 Zeichen haben.",
+      "locationTooLong": "Ort oder Region ist zu lang.",
+      "invalidSalary": "Das Gehalt ist keine Zahl.",
+      "salaryRange": "Gehalt von ist höher als Gehalt bis.",
+      "invalidCurrency": "Unbekannte Währung.",
+      "externalIdTooLong": "Die ID ist zu lang.",
+      "duplicateInFile": "Dieselbe Anzeige kommt in der Datei mehrfach vor."
+    },
+    "warnings": {
+      "unknownEmploymentType": "Unbekannte Anstellungsart – Vollzeit wird verwendet.",
+      "unknownWorkMode": "Unbekanntes Arbeitsmodell – vor Ort wird verwendet.",
+      "unknownSeniority": "Unbekanntes Level – Mid wird verwendet."
+    },
+    "fileErrors": {
+      "tooLarge": "Die Datei ist größer als 2 MB.",
+      "tooManyRows": "Die Datei enthält mehr als {max} Anzeigen. Bitte aufteilen.",
+      "empty": "Die Datei ist leer.",
+      "unsupportedFormat": "Nur CSV und XML werden unterstützt.",
+      "malformedCsv": "Die CSV-Datei ist beschädigt (z. B. nicht geschlossene Anführungszeichen).",
+      "malformedXml": "Die XML-Datei ist ungültig.",
+      "doctypeNotAllowed": "XML mit DOCTYPE/ENTITY-Deklarationen wird aus Sicherheitsgründen nicht akzeptiert.",
+      "unknownEntity": "Das XML enthält eine unbekannte Entität.",
+      "unknownRoot": "Unbekannte XML-Struktur. Erwartet wird jobs/job, offers/offer oder positions/position.",
+      "noTitleColumn": "Der Datei fehlt die Spalte für den Stellentitel (title).",
+      "forbidden": "Nur Administratoren und Recruiter der Organisation dürfen importieren.",
+      "rateLimited": "Zu viele Versuche. Bitte in ein paar Minuten erneut versuchen.",
+      "generic": "Die Datei konnte nicht verarbeitet werden."
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Vollzeit",
+      "PART_TIME": "Teilzeit",
+      "CONTRACT": "Befristet / Vertrag",
+      "FREELANCE": "Freiberuflich",
+      "INTERNSHIP": "Praktikum"
+    },
+    "workModes": {
+      "ONSITE": "Vor Ort",
+      "HYBRID": "Hybrid",
+      "REMOTE": "Remote"
+    }
   }
 }

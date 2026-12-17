@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        // The public job feed for aggregators lives under /api/ but is meant to be fetched.
+        allow: ['/', '/api/feeds/'],
         disallow: ['/api/', '/dashboard/', '/employer/', '/admin/'],
       },
     ],

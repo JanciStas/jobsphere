@@ -3834,5 +3834,117 @@
       "employers": "Pre zamestnávateľov"
     },
     "footerLink": "Časté otázky"
+  },
+  "jobImport": {
+    "metaTitle": "Import inzerátov",
+    "title": "Import inzerátov",
+    "subtitle": "Prenesiete svoje inzeráty z iného portálu alebo systému za pár minút – zo súboru CSV alebo XML, ktorý si sami exportujete.",
+    "back": "Späť na prehľad",
+    "upload": {
+      "title": "1. Nahrajte súbor",
+      "description": "CSV alebo XML do 2 MB, najviac {max} inzerátov naraz.",
+      "fileLabel": "Súbor s inzerátmi",
+      "preview": "Načítať náhľad",
+      "template": "Stiahnuť CSV šablónu"
+    },
+    "help": {
+      "title": "Ako exportovať inzeráty z iného portálu",
+      "intro": "Väčšina portálov a ATS systémov vie inzeráty exportovať do CSV/Excelu alebo XML.",
+      "step1": "V administrácii pôvodného portálu nájdite export inzerátov (často „Export“, „Stiahnuť“ alebo XML feed pre partnerov).",
+      "step2": "Excel uložte ako „CSV UTF-8“. Oddeľovač čiarka aj bodkočiarka sú v poriadku.",
+      "step3": "Skontrolujte stĺpce – ideálne podľa našej šablóny. Rozpoznáme aj bežné názvy ako „Názov“, „Popis“, „Mesto“, „Plat od“.",
+      "step4": "Nahrajte súbor, skontrolujte náhľad a vyberte inzeráty na import. Opakovaný import rovnakého súboru inzeráty aktualizuje, neduplikuje.",
+      "columns": "Stĺpce šablóny: external_id, title, description, location, region, salary_from, salary_to, currency, employment_type, work_mode, seniority. Povinné sú title a description.",
+      "legal": "Importujte len vlastné inzeráty, ku ktorým máte práva. JobSphere nesťahuje dáta z cudzích portálov."
+    },
+    "preview": {
+      "title": "2. Skontrolujte náhľad",
+      "counts": "{total} riadkov: {ok} nových, {duplicate} už existuje, {error} s chybou",
+      "selectAll": "Vybrať všetky platné",
+      "selectRow": "Vybrať riadok {row}",
+      "colTitle": "Pozícia",
+      "colLocation": "Lokalita",
+      "colType": "Úväzok",
+      "colSalary": "Plat",
+      "colStatus": "Stav"
+    },
+    "status": {
+      "ok": "Nový",
+      "duplicate": "Existuje – aktualizuje sa",
+      "error": "Chyba"
+    },
+    "capacity": {
+      "unlimited": "Váš plán nemá limit počtu inzerátov.",
+      "limited": "Máte zverejnených {published} z {limit} inzerátov, ktoré váš plán povoľuje.",
+      "fits": "Ako koncepty sa zmestí {draft}, na zverejnenie {publish}.",
+      "overLimit": "Vybrali ste {selected} inzerátov, ale zmestí sa len {fits}. Zvyšok sa preskočí."
+    },
+    "mode": {
+      "draft": "Importovať ako koncepty (odporúčané – pred zverejnením ich skontrolujete)",
+      "publish": "Importovať a hneď zverejniť"
+    },
+    "actions": {
+      "importDrafts": "Importovať ako koncepty ({count})",
+      "importPublish": "Importovať a zverejniť ({count})",
+      "openImport": "Importovať inzeráty",
+      "exportCsv": "Export CSV",
+      "exportXml": "Export XML"
+    },
+    "result": {
+      "summary": "Hotovo: {created} nových, {updated} aktualizovaných inzerátov.",
+      "skippedRow": "Riadok {row} preskočený: {reason}",
+      "goToJobs": "Prejsť na inzeráty"
+    },
+    "skipReasons": {
+      "error": "obsahuje chyby",
+      "overLimit": "prekročený limit plánu",
+      "conflict": "inzerát s týmto ID bol predtým zmazaný",
+      "notFound": "riadok sa nenašiel"
+    },
+    "rowErrors": {
+      "titleMissing": "Chýba názov pozície.",
+      "titleLength": "Názov musí mať 3 až 200 znakov.",
+      "descriptionMissing": "Chýba popis.",
+      "descriptionTooShort": "Popis musí mať aspoň 50 znakov.",
+      "descriptionTooLong": "Popis môže mať najviac 10 000 znakov.",
+      "locationTooLong": "Lokalita alebo kraj je príliš dlhý.",
+      "invalidSalary": "Plat nie je číslo.",
+      "salaryRange": "Plat od je vyšší ako plat do.",
+      "invalidCurrency": "Neznáma mena.",
+      "externalIdTooLong": "ID je príliš dlhé.",
+      "duplicateInFile": "Rovnaký inzerát je v súbore viackrát."
+    },
+    "warnings": {
+      "unknownEmploymentType": "Neznámy typ úväzku – použije sa plný úväzok.",
+      "unknownWorkMode": "Neznámy režim práce – použije sa „na pracovisku“.",
+      "unknownSeniority": "Neznáma úroveň – použije sa medior."
+    },
+    "fileErrors": {
+      "tooLarge": "Súbor je väčší ako 2 MB.",
+      "tooManyRows": "Súbor má viac ako {max} inzerátov. Rozdeľte ho na menšie časti.",
+      "empty": "Súbor je prázdny.",
+      "unsupportedFormat": "Podporujeme len CSV a XML.",
+      "malformedCsv": "CSV súbor je poškodený (napr. neukončené úvodzovky).",
+      "malformedXml": "XML súbor nie je platný.",
+      "doctypeNotAllowed": "XML s deklaráciou DOCTYPE/ENTITY z bezpečnostných dôvodov neprijímame.",
+      "unknownEntity": "XML obsahuje neznámu entitu.",
+      "unknownRoot": "Nepoznáme štruktúru XML. Očakávame jobs/job, offers/offer alebo positions/position.",
+      "noTitleColumn": "V súbore chýba stĺpec s názvom pozície (title / názov).",
+      "forbidden": "Import môžu robiť len administrátori a recruiteri organizácie.",
+      "rateLimited": "Príliš veľa pokusov. Skúste to o pár minút.",
+      "generic": "Súbor sa nepodarilo spracovať."
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Plný úväzok",
+      "PART_TIME": "Skrátený úväzok",
+      "CONTRACT": "Dohoda / zmluva",
+      "FREELANCE": "Živnosť",
+      "INTERNSHIP": "Stáž"
+    },
+    "workModes": {
+      "ONSITE": "Na pracovisku",
+      "HYBRID": "Hybridne",
+      "REMOTE": "Na diaľku"
+    }
   }
 }
