@@ -3834,5 +3834,85 @@
       "employers": "Pre zamestnávateľov"
     },
     "footerLink": "Časté otázky"
+  },
+  "interviewEmails": {
+    "subject": {
+      "scheduled": "Pozvánka na pohovor: {jobTitle} – {company}",
+      "updated": "Zmena pohovoru: {jobTitle} – {company}",
+      "canceled": "Pohovor zrušený: {jobTitle} – {company}",
+      "reminderDay": "Pripomienka pohovoru: {jobTitle} – {company}",
+      "reminderHour": "Pohovor začína o necelú hodinu: {jobTitle}"
+    },
+    "introCandidate": {
+      "scheduled": "spoločnosť {company} vás pozýva na pohovor na pozíciu {jobTitle}.",
+      "updated": "podrobnosti vášho pohovoru na pozíciu {jobTitle} v spoločnosti {company} sa zmenili. Platia tieto údaje:",
+      "canceled": "pohovor na pozíciu {jobTitle} v spoločnosti {company} bol zrušený. Ospravedlňujeme sa za komplikácie.",
+      "reminderDay": "pripomíname vám blížiaci sa pohovor na pozíciu {jobTitle} v spoločnosti {company}.",
+      "reminderHour": "váš pohovor na pozíciu {jobTitle} v spoločnosti {company} začína o necelú hodinu."
+    },
+    "introInternal": {
+      "scheduled": "bol naplánovaný pohovor s kandidátom {candidate} na pozíciu {jobTitle}.",
+      "updated": "pohovor s kandidátom {candidate} na pozíciu {jobTitle} bol zmenený.",
+      "canceled": "pohovor s kandidátom {candidate} na pozíciu {jobTitle} bol zrušený.",
+      "reminderDay": "pripomíname pohovor s kandidátom {candidate} na pozíciu {jobTitle}.",
+      "reminderHour": "pohovor s kandidátom {candidate} na pozíciu {jobTitle} začína o necelú hodinu."
+    },
+    "notificationTitle": {
+      "scheduled": "Pohovor naplánovaný",
+      "updated": "Pohovor zmenený",
+      "canceled": "Pohovor zrušený",
+      "reminderDay": "Pripomienka pohovoru",
+      "reminderHour": "Pohovor o necelú hodinu"
+    },
+    "greeting": "Dobrý deň,",
+    "greetingNamed": "Dobrý deň, {name},",
+    "labels": {
+      "when": "Termín",
+      "duration": "Dĺžka",
+      "durationValue": "{minutes} min",
+      "type": "Forma",
+      "meetingLink": "Odkaz na pripojenie",
+      "address": "Adresa",
+      "candidate": "Kandidát",
+      "notes": "Interné poznámky",
+      "phone": "Telefón",
+      "timezone": "čas v Bratislave"
+    },
+    "types": {
+      "VIDEO": "Online videohovor",
+      "ONSITE": "Osobne",
+      "PHONE": "Telefonicky"
+    },
+    "video": {
+      "join": "Pripojiť sa k hovoru",
+      "checklistTitle": "Ako sa pripraviť:",
+      "camera": "Otestujte si vopred kameru a mikrofón.",
+      "internet": "Zabezpečte si stabilné internetové pripojenie.",
+      "quiet": "Nájdite si tiché miesto bez rušenia.",
+      "headphones": "Použite slúchadlá, zlepšia kvalitu zvuku.",
+      "early": "Pripojte sa 5 minút pred začiatkom.",
+      "cv": "Majte po ruke svoj životopis (CV)."
+    },
+    "onsite": {
+      "map": "Zobraziť na mape (Google Maps)",
+      "bringTitle": "Čo si priniesť:",
+      "bringId": "doklad totožnosti",
+      "bringCv": "životopis (CV)",
+      "reception": "Na recepcii sa ohláste u: {name}.",
+      "receptionGeneric": "Na recepcii uveďte, že prichádzate na pohovor.",
+      "arrive": "Príďte, prosím, 10 minút vopred."
+    },
+    "phone": {
+      "callYou": "V dohodnutom čase vám zavoláme na číslo {phone}.",
+      "callYouNoNumber": "V dohodnutom čase vám zavoláme na telefónne číslo, ktoré ste uviedli.",
+      "quiet": "Buďte, prosím, na tichom mieste so stabilným signálom."
+    },
+    "calendarNote": "Udalosť do kalendára nájdete v prílohe (súbor .ics).",
+    "signoff": "S pozdravom",
+    "footer": "Tento e-mail bol odoslaný automaticky zo systému JobSphere.",
+    "notificationBody": "{who} – {jobTitle}, {when}",
+    "icsSummaryCandidate": "Pohovor: {jobTitle} – {company}",
+    "icsSummaryInternal": "Pohovor: {candidate} – {jobTitle}",
+    "candidateFallback": "kandidát"
   }
 }

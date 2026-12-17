@@ -3834,5 +3834,85 @@
       "employers": "Dla pracodawców"
     },
     "footerLink": "FAQ"
+  },
+  "interviewEmails": {
+    "subject": {
+      "scheduled": "Zaproszenie na rozmowę: {jobTitle} – {company}",
+      "updated": "Zmiana rozmowy: {jobTitle} – {company}",
+      "canceled": "Rozmowa odwołana: {jobTitle} – {company}",
+      "reminderDay": "Przypomnienie o rozmowie: {jobTitle} – {company}",
+      "reminderHour": "Rozmowa zaczyna się za mniej niż godzinę: {jobTitle}"
+    },
+    "introCandidate": {
+      "scheduled": "firma {company} zaprasza Cię na rozmowę kwalifikacyjną na stanowisko {jobTitle}.",
+      "updated": "szczegóły Twojej rozmowy na stanowisko {jobTitle} w firmie {company} uległy zmianie. Aktualne informacje:",
+      "canceled": "rozmowa na stanowisko {jobTitle} w firmie {company} została odwołana. Przepraszamy za utrudnienia.",
+      "reminderDay": "przypominamy o zbliżającej się rozmowie na stanowisko {jobTitle} w firmie {company}.",
+      "reminderHour": "Twoja rozmowa na stanowisko {jobTitle} w firmie {company} zaczyna się za mniej niż godzinę."
+    },
+    "introInternal": {
+      "scheduled": "zaplanowano rozmowę z kandydatem {candidate} na stanowisko {jobTitle}.",
+      "updated": "rozmowa z kandydatem {candidate} na stanowisko {jobTitle} została zmieniona.",
+      "canceled": "rozmowa z kandydatem {candidate} na stanowisko {jobTitle} została odwołana.",
+      "reminderDay": "przypomnienie o rozmowie z kandydatem {candidate} na stanowisko {jobTitle}.",
+      "reminderHour": "rozmowa z kandydatem {candidate} na stanowisko {jobTitle} zaczyna się za mniej niż godzinę."
+    },
+    "notificationTitle": {
+      "scheduled": "Rozmowa zaplanowana",
+      "updated": "Rozmowa zmieniona",
+      "canceled": "Rozmowa odwołana",
+      "reminderDay": "Przypomnienie o rozmowie",
+      "reminderHour": "Rozmowa za mniej niż godzinę"
+    },
+    "greeting": "Dzień dobry,",
+    "greetingNamed": "Dzień dobry, {name},",
+    "labels": {
+      "when": "Termin",
+      "duration": "Czas trwania",
+      "durationValue": "{minutes} min",
+      "type": "Forma",
+      "meetingLink": "Link do spotkania",
+      "address": "Adres",
+      "candidate": "Kandydat",
+      "notes": "Notatki wewnętrzne",
+      "phone": "Telefon",
+      "timezone": "czas w Bratysławie"
+    },
+    "types": {
+      "VIDEO": "Rozmowa wideo",
+      "ONSITE": "Na miejscu",
+      "PHONE": "Telefonicznie"
+    },
+    "video": {
+      "join": "Dołącz do rozmowy",
+      "checklistTitle": "Jak się przygotować:",
+      "camera": "Wcześniej przetestuj kamerę i mikrofon.",
+      "internet": "Zadbaj o stabilne połączenie internetowe.",
+      "quiet": "Znajdź ciche miejsce, w którym nikt nie będzie przeszkadzał.",
+      "headphones": "Użyj słuchawek, aby poprawić jakość dźwięku.",
+      "early": "Dołącz 5 minut przed rozpoczęciem.",
+      "cv": "Miej pod ręką swoje CV."
+    },
+    "onsite": {
+      "map": "Pokaż na mapie (Google Maps)",
+      "bringTitle": "Co zabrać:",
+      "bringId": "dokument tożsamości",
+      "bringCv": "CV",
+      "reception": "W recepcji zgłoś się do: {name}.",
+      "receptionGeneric": "W recepcji poinformuj, że przychodzisz na rozmowę.",
+      "arrive": "Prosimy przyjść 10 minut wcześniej."
+    },
+    "phone": {
+      "callYou": "W ustalonym terminie zadzwonimy pod numer {phone}.",
+      "callYouNoNumber": "W ustalonym terminie zadzwonimy pod podany przez Ciebie numer telefonu.",
+      "quiet": "Prosimy przebywać w cichym miejscu z dobrym zasięgiem."
+    },
+    "calendarNote": "Wydarzenie do kalendarza znajdziesz w załączniku (plik .ics).",
+    "signoff": "Z pozdrowieniami",
+    "footer": "Ta wiadomość została wysłana automatycznie przez JobSphere.",
+    "notificationBody": "{who} – {jobTitle}, {when}",
+    "icsSummaryCandidate": "Rozmowa: {jobTitle} – {company}",
+    "icsSummaryInternal": "Rozmowa: {candidate} – {jobTitle}",
+    "candidateFallback": "kandydat"
   }
 }

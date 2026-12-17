@@ -3,6 +3,13 @@ import { prisma } from './prisma'
 import { unsubscribeFooterHtml } from './unsubscribe'
 import { Resend as ResendClient } from 'resend'
 
+/** A file attached to an outgoing e-mail (e.g. an .ics calendar invite). */
+export interface EmailAttachment {
+  filename: string
+  content: string
+  contentType: string
+}
+
 interface EmailData {
   to: string
   subject: string
@@ -13,6 +20,7 @@ interface EmailData {
   retryAttempts?: number
   throwOnError?: boolean
   useQueue?: boolean
+  attachments?: EmailAttachment[]
   metadata?: {
     orgId?: string
     accountId?: string
@@ -195,6 +203,15 @@ async function sendResendEmail(data: EmailData): Promise<EmailResult> {
     to: data.to,
     subject: data.subject,
     html: data.html,
+    ...(data.attachments?.length
+      ? {
+          attachments: data.attachments.map((a) => ({
+            filename: a.filename,
+            content: Buffer.from(a.content, 'utf-8'),
+            contentType: a.contentType,
+          })),
+        }
+      : {}),
   })
 
   if (result.error) {
@@ -213,6 +230,16 @@ async function sendSendGridEmail(data: EmailData): Promise<EmailResult> {
     to: data.to,
     subject: data.subject,
     html: data.html,
+    ...(data.attachments?.length
+      ? {
+          attachments: data.attachments.map((a) => ({
+            filename: a.filename,
+            content: Buffer.from(a.content, 'utf-8').toString('base64'),
+            type: a.contentType,
+            disposition: 'attachment',
+          })),
+        }
+      : {}),
   } as any)
 
   return { success: true }
