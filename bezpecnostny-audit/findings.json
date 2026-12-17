@@ -559,8 +559,8 @@
     "severity": "Low",
     "category": "A - AuthZ (owner decision)",
     "file": "apps/web/src/app/api/organizations/current/{branches,billing,members}/route.ts, applications/[id], candidates/search",
-    "status": "open",
-    "summary": "UserOrgRole.assignedJobs/assignedCandidates sa nikde nečítajú — AGENCY vidí všetko ako bežný člen; branches CRUD, billing GET a zoznam členov nemajú rolovú kontrolu (len členstvo). Vyžaduje rozhodnutie vlastníka o rolovej politike (nie potvrdený cross-tenant únik). | 2026-12-17 (feat/filip-feedback): čiastočne vyriešené — regionálny rozsah náborárov (UserOrgRole.regions) sa vynucuje na inzerátoch, uchádzačoch, pohovoroch, pipeline, kalendári, chate a importe/exporte; správa tímu len ORG_ADMIN. Otvorené: assignedJobs pre AGENCY, branches/billing bez rolovej kontroly, POST /api/tasks a assessments invite bez regiónu."
+    "status": "fixed",
+    "summary": "UserOrgRole.assignedJobs/assignedCandidates sa nikde nečítajú — AGENCY vidí všetko ako bežný člen; branches CRUD, billing GET a zoznam členov nemajú rolovú kontrolu (len členstvo). Vyžaduje rozhodnutie vlastníka o rolovej politike (nie potvrdený cross-tenant únik). | 2026-12-17 (feat/filip-feedback): čiastočne vyriešené — regionálny rozsah náborárov (UserOrgRole.regions) sa vynucuje na inzerátoch, uchádzačoch, pohovoroch, pipeline, kalendári, chate a importe/exporte; správa tímu len ORG_ADMIN. Otvorené: assignedJobs pre AGENCY, branches/billing bez rolovej kontroly, POST /api/tasks a assessments invite bez regiónu. | 2026-12-17: dorobené — regionálny rozsah aj v /api/tasks a assessments invite, pobočky (zápis) a billing len ORG_ADMIN, AGENCY obmedzená na assignedJobs (ak je neprázdne) vrátane chatu a analytiky. Uzavreté."
   },
   {
     "id": "2026-11-A2",
@@ -607,8 +607,8 @@
     "severity": "Low",
     "category": "R - Resource abuse",
     "file": "apps/web/src/app/api/employer/career-page/upload/route.ts",
-    "status": "open",
-    "summary": "Každý ORG_ADMIN (self-signup) môže nahrávať verejné obrázky do Vercel Blob bez kvóty na organizáciu; nahradené obrázky sa nemažú. Rate limit je v produkcii len in-memory (M2). Oprava: kvóta objektov pod career/<orgId>/ a mazanie starého cover obrázka. | 2026-12-17: kvóta 60 uploadov/org/24 h (z AuditLog CMS_UPLOAD) doplnená; ostáva mazanie nahradených obrázkov a presnosť pri súbežných uploadoch."
+    "status": "fixed",
+    "summary": "Každý ORG_ADMIN (self-signup) môže nahrávať verejné obrázky do Vercel Blob bez kvóty na organizáciu; nahradené obrázky sa nemažú. Rate limit je v produkcii len in-memory (M2). Oprava: kvóta objektov pod career/<orgId>/ a mazanie starého cover obrázka. | 2026-12-17: kvóta 60 uploadov/org/24 h (z AuditLog CMS_UPLOAD) doplnená; ostáva mazanie nahradených obrázkov a presnosť pri súbežných uploadoch. | 2026-12-17: nahradené obrázky pod career/<orgId>/ sa mažú z Blob; kvóta rezervuje audit záznam pred uploadom (žiadne prekročenie pri súbehu). Uzavreté."
   },
   {
     "id": "2026-11-C2",
