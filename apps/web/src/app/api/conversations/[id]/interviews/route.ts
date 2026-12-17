@@ -12,7 +12,7 @@ import { withCsrfProtection } from '@/lib/csrf'
 import { withRateLimit } from '@/lib/rate-limit'
 import { getConversationAccess } from '@/lib/messaging/access'
 import { interviewProposalSchema } from '@/lib/messaging/constants'
-import { postInterviewProposal } from '@/lib/messaging/service'
+import { loadInterviews, postInterviewProposal } from '@/lib/messaging/service'
 import {
   chatErrorResponse,
   notFound,
@@ -46,7 +46,10 @@ export const POST = withCsrfProtection(
           interviewId: parsed.data.interviewId,
         })
         if (!message) return notFound()
-        return NextResponse.json({ message }, { status: 201 })
+        const interviews = await loadInterviews(id, found.conversation.applicationId, [
+          parsed.data.interviewId,
+        ])
+        return NextResponse.json({ message, interviews }, { status: 201 })
       } catch (error) {
         return chatErrorResponse('interview proposal', error)
       }

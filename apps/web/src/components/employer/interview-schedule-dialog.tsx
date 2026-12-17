@@ -45,6 +45,8 @@ interface InterviewScheduleDialogProps {
   onOpenChange: (open: boolean) => void
   defaultType?: InterviewType
   onScheduled?: () => void
+  /** Receives the created interview (e.g. the chat posts it as a proposal). */
+  onCreated?: (interview: { id: string }) => void
 }
 
 export function InterviewScheduleDialog({
@@ -53,6 +55,7 @@ export function InterviewScheduleDialog({
   onOpenChange,
   defaultType = 'VIDEO',
   onScheduled,
+  onCreated,
 }: InterviewScheduleDialogProps) {
   const router = useRouter()
   const t = useTranslations('employer.interviewDialog')
@@ -132,6 +135,12 @@ export function InterviewScheduleDialog({
 
       if (!res.ok) {
         throw new Error('Failed to schedule interview')
+      }
+      if (onCreated) {
+        const created = (await res.json().catch(() => null)) as {
+          interview?: { id?: string }
+        } | null
+        if (created?.interview?.id) onCreated({ id: created.interview.id })
       }
 
       toast.success(t('scheduled'))
