@@ -33,7 +33,7 @@ export function TopJobsTable({ jobs }: TopJobsTableProps) {
           <TableHeader>
             <TableRow>
               <TableHead>{t('jobTitle')}</TableHead>
-              <TableHead className="text-right">Zobrazenia</TableHead>
+              <TableHead className="text-right">{t('views')}</TableHead>
               <TableHead className="text-right">{t('applications')}</TableHead>
             </TableRow>
           </TableHeader>

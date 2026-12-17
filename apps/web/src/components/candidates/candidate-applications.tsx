@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { STAGE_COLORS, type ApplicationStage } from '@/lib/constants/application-stages'
@@ -28,14 +29,18 @@ export function CandidateApplications({
   applications: CandidateApplication[]
   locale: string
 }) {
+  const t = useTranslations('candidateApplications')
+  const tStages = useTranslations('employer.stages')
   if (applications.length === 0) {
     return null
   }
+  const stageLabel = (stage: string) =>
+    STAGE_COLORS[stage as ApplicationStage] ? tStages(stage) : stage
 
   return (
     <Card className="mt-6">
       <CardHeader>
-        <CardTitle className="text-base">Applications ({applications.length})</CardTitle>
+        <CardTitle className="text-base">{t('title', { count: applications.length })}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
         {applications.map((application) => {
@@ -50,25 +55,27 @@ export function CandidateApplications({
                   href={`/${locale}/employer/applicants/${application.id}`}
                   className="font-medium hover:underline"
                 >
-                  {application.job?.title ?? 'Position removed'}
+                  {application.job?.title ?? t('positionRemoved')}
                 </Link>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Applied {application.createdAt.toISOString().slice(0, 10)}
+                  {t('appliedOn', { date: application.createdAt.toISOString().slice(0, 10) })}
                 </p>
                 {/* The reason is the point of showing history at all: "we said no
                     before, and here is why" is what a recruiter needs before
                     deciding again. */}
                 {application.rejectionReason && (
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Rejected {application.rejectedAt?.toISOString().slice(0, 10)} —{' '}
-                    {application.rejectionReason}
+                    {t('rejectedOn', {
+                      date: application.rejectedAt?.toISOString().slice(0, 10) ?? '',
+                    })}{' '}
+                    — {application.rejectionReason}
                   </p>
                 )}
               </div>
               {colorClass ? (
-                <Badge className={colorClass}>{application.stage}</Badge>
+                <Badge className={colorClass}>{stageLabel(application.stage)}</Badge>
               ) : (
-                <Badge>{application.stage}</Badge>
+                <Badge>{stageLabel(application.stage)}</Badge>
               )}
             </div>
           )

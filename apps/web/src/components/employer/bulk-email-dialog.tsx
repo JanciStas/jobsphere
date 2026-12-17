@@ -108,7 +108,7 @@ export function BulkEmailDialog({
         <form onSubmit={handleSubmit} className="space-y-4">
           {templates.length > 0 && (
             <div className="space-y-2">
-              <Label htmlFor="bulk-template">Šablóna</Label>
+              <Label htmlFor="bulk-template">{t('templateLabel')}</Label>
               <select
                 id="bulk-template"
                 className="h-9 w-full rounded-md border bg-background px-2 text-sm"
@@ -124,7 +124,7 @@ export function BulkEmailDialog({
                   setBody(picked.body)
                 }}
               >
-                <option value="">Bez šablóny</option>
+                <option value="">{t('noTemplate')}</option>
                 {templates.map((template) => (
                   <option key={template.id} value={template.id}>
                     {template.name}

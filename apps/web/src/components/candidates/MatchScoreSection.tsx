@@ -51,7 +51,7 @@ export function MatchScoreSection({ candidateId, locale }: MatchScoreSectionProp
       const response = await fetch(`/api/candidates/${candidateId}/match-scores`)
 
       if (!response.ok) {
-        throw new Error('Failed to fetch match scores')
+        throw new Error(t('loadFailed'))
       }
 
       const data = await response.json()

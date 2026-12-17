@@ -143,7 +143,9 @@
     "cvParsed": "CV analyzed",
     "fieldsAutoFilled": "Fields were auto-filled from your CV.",
     "parseError": "CV parsing error",
-    "parseErrorDescription": "Failed to parse CV. Please fill fields manually."
+    "parseErrorDescription": "Failed to parse CV. Please fill fields manually.",
+    "cvNotAttached": "Application sent, but the CV could not be attached",
+    "cvNotAttachedDescription": "You can find your CV in the dashboard (\"My CVs\") and attach it again."
   },
   "auth": {
     "login": {
@@ -182,7 +184,9 @@
       "successTitle": "Email sent!",
       "successMessage": "Check your inbox and click the password reset link.",
       "resendEmail": "Resend email",
-      "checkSpam": "If you don't see the email, check your spam folder."
+      "checkSpam": "If you don't see the email, check your spam folder.",
+      "sentToast": "Reset email sent",
+      "sendFailed": "Failed to send the reset email"
     },
     "resetPassword": {
       "title": "Reset password",
@@ -193,7 +197,10 @@
       "successMessage": "Your password has been changed successfully. You can now sign in.",
       "invalidLink": "Invalid or expired link",
       "invalidLinkMessage": "This password reset link is invalid or has expired. Please request a new one.",
-      "requestNewLink": "Request a new link"
+      "requestNewLink": "Request a new link",
+      "resetFailed": "Failed to reset the password",
+      "successToast": "Password reset",
+      "passwordComplexity": "Password must contain an uppercase letter, a lowercase letter, a number and a special character"
     },
     "passwordRequirements": {
       "title": "Password must contain:",
@@ -315,7 +322,16 @@
     "shareJob": "Check out this job",
     "jobOffer": "Job offer",
     "shareJobLabel": "Share job",
-    "copyLink": "Copy link"
+    "copyLink": "Copy link",
+    "pagination": {
+      "label": "Job listings pagination",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "prev": "Prev",
+      "next": "Next"
+    },
+    "loadError": "Failed to load jobs",
+    "recommendedError": "Failed to load recommendations"
   },
   "dashboard": {
     "welcome": "Welcome back, {name}!",
@@ -372,7 +388,31 @@
     "emailSendFailed": "Failed to send email",
     "noteRequired": "Note cannot be empty",
     "noteAdded": "Note added successfully",
-    "noteAddFailed": "Failed to add note"
+    "noteAddFailed": "Failed to add note",
+    "actions": {
+      "title": "Actions",
+      "startScreening": "Start screening",
+      "moveToInterview": "Move to interview",
+      "hire": "Hire candidate",
+      "reject": "Reject",
+      "scheduleVideo": "Schedule video interview",
+      "scheduleOnsite": "Schedule in-person interview",
+      "sendEmail": "Send email",
+      "addNote": "Add note",
+      "emailDialogTitle": "Send email to candidate",
+      "emailDialogDescription": "Write the email you want to send",
+      "subject": "Subject",
+      "subjectPlaceholder": "Email subject",
+      "message": "Message",
+      "messagePlaceholder": "Email text…",
+      "cancel": "Cancel",
+      "send": "Send",
+      "noteDialogTitle": "Add note",
+      "noteDialogDescription": "Internal note about this candidate",
+      "note": "Note",
+      "notePlaceholder": "Write a note…",
+      "add": "Add"
+    }
   },
   "employer": {
     "dashboard": "ATS Dashboard",
@@ -411,7 +451,24 @@
       "title": "Edit Job",
       "subtitle": "Update the details of your job posting",
       "save": "Save Changes",
-      "saving": "Saving..."
+      "saving": "Saving...",
+      "notFound": "Job not found",
+      "loadFailed": "Failed to load the job",
+      "updateFailed": "Failed to update the job",
+      "updated": "Job updated",
+      "statusFailed": "Failed to change the status",
+      "confirmClose": "Are you sure you want to close this job posting? This action cannot be undone.",
+      "closeFailed": "Failed to close the job",
+      "closed": "Job closed",
+      "loading": "Loading job details…",
+      "statusActions": {
+        "resume": "Resume",
+        "publish": "Publish",
+        "pause": "Pause",
+        "backToDraft": "Back to draft"
+      },
+      "closing": "Closing…",
+      "closeJob": "Close job"
     },
     "newJob": {
       "title": "Post New Job",
@@ -490,7 +547,10 @@
       "selectAssessment": "Assessment",
       "selectAssessmentPlaceholder": "Select an assessment",
       "noAssessments": "No assessments found. Create one in the Assessments section first.",
-      "draft": "draft"
+      "draft": "draft",
+      "adPreviewAlt": "Job ad preview",
+      "uploadFailed": "Upload failed",
+      "createFailed": "Failed to create the job"
     },
     "edit": "Edit",
     "detail": "Detail",
@@ -553,7 +613,10 @@
       "statInProgress": "In progress",
       "statInterview": "Interview",
       "prev": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "paginationLabel": "Applicants pagination",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
     },
     "pipeline": {
       "title": "Pipeline",
@@ -675,7 +738,9 @@
       "requiredFields": "Subject and message body are required",
       "sendFailed": "Failed to send the emails",
       "partialSuccess": "Sent {sent}, failed {failed}",
-      "sendSuccess": "Sent {count} emails"
+      "sendSuccess": "Sent {count} emails",
+      "templateLabel": "Template",
+      "noTemplate": "No template"
     },
     "interviewDialog": {
       "title": "Schedule interview",
@@ -736,7 +801,9 @@
       "filter": "Filter",
       "sortDateDesc": "Newest",
       "sortDateAsc": "Oldest",
-      "sortScoreDesc": "Highest score"
+      "sortScoreDesc": "Highest score",
+      "searchPlaceholder": "Name or email",
+      "searchLabel": "Search candidates"
     },
     "summaryCard": {
       "matchBadge": "{score}% match",
@@ -770,7 +837,25 @@
       "inviteCount": "{count, plural, =0 {not sent yet} one {# invite} other {# invites}}",
       "duration": "{minutes} min"
     },
-    "careerPageTab": "Career page"
+    "careerPageTab": "Career page",
+    "settingsTabs": {
+      "profile": "Company profile",
+      "team": "Team members",
+      "billing": "Billing",
+      "notifications": "Notifications"
+    },
+    "quickLinks": {
+      "tasks": "Tasks and reminders",
+      "analytics": "Recruitment analytics",
+      "sequences": "Email sequences",
+      "assessments": "Skills assessments"
+    },
+    "exportCsv": {
+      "success": "Export complete",
+      "failed": "Export failed. Please try again.",
+      "exporting": "Exporting…",
+      "button": "Export CSV"
+    }
   },
   "common": {
     "cancel": "Cancel",
@@ -791,6 +876,12 @@
       "retry": "Try again",
       "reload": "Reload page",
       "inline": "Failed to load this section"
+    },
+    "jobStatus": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published",
+      "PAUSED": "Paused",
+      "CLOSED": "Closed"
     }
   },
   "forEmployers": {
@@ -970,7 +1061,8 @@
       "subtitle": "Join hundreds of companies that trust us",
       "startFree": "Start for free",
       "login": "Sign in"
-    }
+    },
+    "checkoutFailed": "Failed to start checkout"
   },
   "createCV": {
     "title": "Create Your Professional CV",
@@ -992,7 +1084,8 @@
         "position": "Position",
         "period": "Period",
         "description": "Description",
-        "current": "I currently work here"
+        "current": "I currently work here",
+        "present": "Present"
       },
       "education": {
         "title": "Education",
@@ -1006,20 +1099,32 @@
         "title": "Skills",
         "add": "Add Skill",
         "skill": "Skill",
-        "level": "Level"
+        "level": "Level",
+        "levelPlaceholder": "Beginner, Advanced, Expert",
+        "defaultLevel": "Advanced"
       },
       "languages": {
         "title": "Languages",
         "add": "Add Language",
         "language": "Language",
-        "proficiency": "Proficiency"
+        "proficiency": "Proficiency",
+        "proficiencyPlaceholder": "Native, Fluent, Intermediate, Basic"
+      },
+      "interests": {
+        "title": "Interests and hobbies",
+        "add": "Add",
+        "empty": "E.g. hiking, reading, football… (kept separate from professional skills)",
+        "placeholder": "Interest / hobby"
       }
     },
     "actions": {
       "generate": "Generate CV with AI",
       "preview": "Preview",
       "download": "Download PDF",
-      "save": "Save Draft"
+      "save": "Save Draft",
+      "saved": "✓ Saved",
+      "downloading": "Downloading…",
+      "close": "Close"
     },
     "aiHelper": {
       "title": "AI Assistant",
@@ -1060,6 +1165,37 @@
         "try_docx": "Try DOCX format instead of PDF, or fill in the form manually",
         "manual_fill": "Please fill in the form manually"
       }
+    },
+    "photo": {
+      "invalidType": "Unsupported format. Use JPG, PNG or WEBP.",
+      "tooLarge": "The photo is too large (max 5 MB).",
+      "uploadFailed": "Photo upload failed. Please try again.",
+      "alt": "Profile photo",
+      "uploading": "Uploading…",
+      "change": "Change photo",
+      "upload": "Upload photo",
+      "remove": "Remove",
+      "hint": "JPG, PNG or WEBP · max 5 MB"
+    },
+    "profile": {
+      "loginRequired": "Sign in to save the CV to your profile.",
+      "saveFailed": "Saving to your profile failed.",
+      "saved": "✓ Saved to your profile",
+      "saveFailedRetry": "Saving to your profile failed. Please try again.",
+      "saving": "Saving…",
+      "save": "Save to profile",
+      "login": "Sign in",
+      "viewMyCvs": "View my CVs"
+    },
+    "tips": {
+      "title": "Tips",
+      "actionVerbs": "Use action verbs to describe your experience",
+      "quantify": "Quantify achievements with numbers",
+      "concise": "Keep it concise – max 2 pages",
+      "tailor": "Tailor your CV to each position"
+    },
+    "preview": {
+      "namePlaceholder": "Your name"
     }
   },
   "postJob": {
@@ -1110,7 +1246,8 @@
     "actions": {
       "preview": "Preview",
       "publish": "Publish Job",
-      "saveDraft": "Save as Draft"
+      "saveDraft": "Save as Draft",
+      "publishing": "Publishing…"
     },
     "aiHelper": {
       "title": "AI Assistant",
@@ -1122,7 +1259,8 @@
       "successDescription": "Your job has been published successfully.",
       "errorTitle": "Error",
       "draftSavedTitle": "Draft Saved",
-      "draftSavedDescription": "Your job draft has been saved locally."
+      "draftSavedDescription": "Your job draft has been saved locally.",
+      "errorDescription": "Failed to publish the job"
     }
   },
   "errorPage": {
@@ -1162,7 +1300,16 @@
     "topJobs": "Top Jobs by Applications",
     "jobTitle": "Job Title",
     "applications": "Applications",
-    "noApplications": "No applications yet"
+    "noApplications": "No applications yet",
+    "applicationsByStage": "Applications by stage",
+    "views": "Views",
+    "stats": {
+      "total": "Total applications",
+      "new": "New",
+      "screening": "Screening",
+      "interview": "Interview",
+      "hired": "Hired"
+    }
   },
   "pageMetadata": {
     "home": {
@@ -1860,7 +2007,17 @@
     "yourAnswer": "Your Answer:",
     "option": "Option {n}",
     "feedback": "Feedback:",
-    "details": "Details"
+    "details": "Details",
+    "page": {
+      "notFound": "Assessment not found",
+      "noPermission": "You do not have permission to view results for this assessment.",
+      "back": "Back to assessments",
+      "defaultDescription": "View and analyze assessment results",
+      "duration": "Duration: {minutes} minutes",
+      "passingScore": "Passing score: {score}%",
+      "sections": "{count, plural, one {# section} other {# sections}}",
+      "questions": "{count, plural, one {# question} other {# questions}}"
+    }
   },
   "settingsTabs": {
     "roles": {
@@ -2215,7 +2372,8 @@
     "step1": "We extract text from your CV using advanced OCR",
     "step2": "Claude AI parses your experience, education, and skills",
     "step3": "You can review and edit the extracted information",
-    "step4": "Your CV is matched against relevant job openings"
+    "step4": "Your CV is matched against relevant job openings",
+    "parseFailed": "Failed to process the CV"
   },
   "profilePage": {
     "backToDashboard": "Back to dashboard",
@@ -4423,5 +4581,258 @@
       "unreadCount": "{count, plural, one {# new message} other {# new messages}}",
       "digestFooter": "We send this summary at most as often as the interval you chose. Change or turn it off on the Messages page."
     }
+  },
+  "academy": {
+    "badge": "JobSphere Academy",
+    "heroTitle": "Find your dream job",
+    "heroSubtitle": "Free learning materials that help you improve your chances on the job market. From writing your CV to negotiating your salary.",
+    "statModules": "{count, plural, one {# module} other {# modules}}",
+    "statTime": "~2 hours in total",
+    "statFree": "Completely free",
+    "modulesHeading": "Learning modules",
+    "readingTime": "{minutes} min read",
+    "startModule": "Start module",
+    "ctaTitle": "Ready to start?",
+    "ctaBody": "Create an account and track your progress. Save notes and come back to the materials whenever you need.",
+    "ctaSignup": "Create account",
+    "ctaBrowse": "Browse jobs",
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "module": {
+      "back": "Back to the Academy",
+      "tips": "Tips",
+      "warnings": "Watch out",
+      "previous": "Previous module",
+      "next": "Next module",
+      "findJob": "Find a job",
+      "contentLanguageNotice": "The full text of this module is currently available in Slovak only."
+    },
+    "modules": {
+      "cvBasics": {
+        "title": "How to write the perfect CV",
+        "description": "Learn to create a professional CV that impresses recruiters and gets through ATS systems.",
+        "topics": {
+          "structure": "CV structure",
+          "keywords": "Keywords",
+          "formatting": "Formatting",
+          "mistakes": "Common mistakes"
+        }
+      },
+      "coverLetter": {
+        "title": "A cover letter that sells",
+        "description": "Learn to write cover letters that set you apart from other candidates.",
+        "topics": {
+          "personalization": "Personalization",
+          "storytelling": "Storytelling",
+          "structure": "Structure",
+          "callToAction": "Call to action"
+        }
+      },
+      "jobSearch": {
+        "title": "Effective job search",
+        "description": "Strategies and techniques for a systematic search for your dream job.",
+        "topics": {
+          "jobPortals": "Job portals",
+          "networking": "Networking",
+          "directOutreach": "Direct outreach",
+          "companyTracking": "Following companies"
+        }
+      },
+      "linkedin": {
+        "title": "LinkedIn like a pro",
+        "description": "Optimize your LinkedIn profile and build your professional network.",
+        "topics": {
+          "headline": "Headline and summary",
+          "recommendations": "Recommendations",
+          "content": "Content marketing",
+          "networking": "Networking tips"
+        }
+      },
+      "interviewPrep": {
+        "title": "Interview preparation",
+        "description": "A complete guide to preparing for a job interview — from research to what to wear.",
+        "topics": {
+          "research": "Company research",
+          "questions": "Common questions",
+          "star": "STAR method",
+          "bodyLanguage": "Body language"
+        }
+      },
+      "salaryNegotiation": {
+        "title": "Salary negotiation",
+        "description": "Learn to negotiate your salary and benefits with confidence.",
+        "topics": {
+          "research": "Salary research",
+          "timing": "Timing",
+          "arguments": "Making your case",
+          "benefits": "Alternative benefits"
+        }
+      },
+      "personalBrand": {
+        "title": "Building your personal brand",
+        "description": "Create a strong professional brand that sets you apart on the job market.",
+        "topics": {
+          "online": "Online presence",
+          "portfolio": "Portfolio",
+          "thoughtLeadership": "Thought leadership",
+          "consistency": "Consistency"
+        }
+      },
+      "careerChange": {
+        "title": "Career change step by step",
+        "description": "A practical guide for anyone who wants to change their field or profession.",
+        "topics": {
+          "selfAssessment": "Self-assessment",
+          "transferable": "Transferable skills",
+          "reskilling": "Retraining",
+          "networking": "Networking in a new field"
+        }
+      }
+    }
+  },
+  "savedJobs": {
+    "backToDashboard": "Back to dashboard",
+    "title": "Saved jobs",
+    "count": "{count, plural, one {# saved job} other {# saved jobs}}",
+    "emptyTitle": "No saved jobs",
+    "emptyBody": "When you find an interesting job, click the heart to save it here for later.",
+    "browseJobs": "Browse jobs",
+    "salaryUpTo": "Up to {amount}",
+    "savedOn": "Saved {date}",
+    "inactive": "Inactive",
+    "apply": "Apply",
+    "viewDetail": "View details",
+    "temporary": "Temporary"
+  },
+  "myCvs": {
+    "loginPrompt": "Sign in to see your CVs.",
+    "login": "Sign in",
+    "title": "My CVs",
+    "subtitle": "CVs saved in your profile",
+    "upload": "Upload CV",
+    "create": "Create CV",
+    "loadError": "Your CVs could not be loaded.",
+    "retry": "Try again",
+    "empty": "You have no saved CVs yet. <link>Create your first one</link> or upload an existing one.",
+    "uploaded": "Uploaded",
+    "created": "Created",
+    "updatedOn": "Updated {date}",
+    "view": "View",
+    "delete": "Delete CV",
+    "close": "Close",
+    "downloading": "Downloading…",
+    "downloadPdf": "Download PDF",
+    "downloadError": "Download failed, please try again."
+  },
+  "candidateSearch": {
+    "sendAssessmentFailed": "Failed to send the assessment",
+    "assessmentSent": "Assessment sent",
+    "jobNotFound": "Job not found",
+    "error": "Error",
+    "loadJobFailed": "Failed to load the job",
+    "searchFailed": "Candidate search failed",
+    "searchComplete": "Search complete",
+    "foundCandidates": "{count, plural, one {# candidate found} other {# candidates found}}",
+    "filtersTitle": "Search filters",
+    "topN": "Top {count}",
+    "maxResults": "Max results",
+    "minScore": "Minimum match score ({percent}%)",
+    "searching": "Searching…",
+    "search": "Search",
+    "resultsLabel": "Results:",
+    "emptyState": "Set your search filters and click Search to find matching candidates.",
+    "noResults": "No candidates match your criteria.",
+    "noResultsHint": "Try lowering the minimum match score.",
+    "anonymous": "Anonymous candidate",
+    "matchPercent": "{percent}% match",
+    "matchedSection": "Matched section:",
+    "availableFrom": "Available from {date}",
+    "viewProfile": "View profile",
+    "contact": "Contact",
+    "sendAssessmentTo": "Send an assessment to {name}",
+    "thisCandidate": "this candidate",
+    "sending": "Sending…",
+    "sendAssessment": "Send assessment…"
+  },
+  "authError": {
+    "Configuration": {
+      "title": "Configuration error",
+      "description": "There is a problem with the authentication configuration. Please contact the administrator."
+    },
+    "AccessDenied": {
+      "title": "Access denied",
+      "description": "You do not have permission to access this page."
+    },
+    "Verification": {
+      "title": "Verification error",
+      "description": "The verification link has expired or has already been used."
+    },
+    "OAuthSignin": {
+      "title": "Sign-in error",
+      "description": "Could not start sign-in with the external provider."
+    },
+    "OAuthCallback": {
+      "title": "Sign-in error",
+      "description": "An error occurred while processing the response from the provider (Google, Microsoft)."
+    },
+    "OAuthCreateAccount": {
+      "title": "Account creation error",
+      "description": "Could not create an account with the external provider."
+    },
+    "EmailCreateAccount": {
+      "title": "Account creation error",
+      "description": "Could not create an account with this email address."
+    },
+    "Callback": {
+      "title": "Sign-in error",
+      "description": "An error occurred while processing your sign-in."
+    },
+    "OAuthAccountNotLinked": {
+      "title": "Account not linked",
+      "description": "This email address is already registered with a different sign-in method. Use your original sign-in method."
+    },
+    "EmailSignin": {
+      "title": "Email sending error",
+      "description": "Could not send the sign-in email."
+    },
+    "CredentialsSignin": {
+      "title": "Incorrect sign-in details",
+      "description": "The email or password is incorrect. Please try again."
+    },
+    "SessionRequired": {
+      "title": "Sign-in required",
+      "description": "You need to sign in to access this page."
+    },
+    "Default": {
+      "title": "Authentication error",
+      "description": "An unexpected error occurred. Please try again."
+    },
+    "whatDoesItMean": "What does this mean?",
+    "notLinkedHelp": "Your email is already registered with a password. Sign in with your email and password, or use \"Forgot password\".",
+    "tryAgain": "Try again",
+    "backHome": "Back to the home page"
+  },
+  "a11y": {
+    "changeLanguage": "Change language, current: {language}",
+    "languageOptions": "Language options",
+    "switchTo": "Switch to {language}",
+    "skipToContent": "Skip to main content"
+  },
+  "companies": {
+    "title": "Company profiles",
+    "subtitle": "Discover companies looking for new colleagues on JobSphere.",
+    "empty": "There are no companies yet.",
+    "openPositionsCount": "{count, plural, one {# open position} other {# open positions}}",
+    "openPositions": "Open positions",
+    "noJobs": "This company has no published positions at the moment."
+  },
+  "candidateApplications": {
+    "title": "Applications ({count})",
+    "positionRemoved": "Position removed",
+    "appliedOn": "Applied {date}",
+    "rejectedOn": "Rejected {date}"
   }
 }

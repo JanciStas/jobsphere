@@ -22,6 +22,7 @@ const COLORS = {
 
 export function ApplicationsByStageChart({ data }: ApplicationsByStageChartProps) {
   const tStages = useTranslations('employer.stages')
+  const t = useTranslations('analytics')
   const chartData = data.map((item) => ({
     name: (APPLICATION_STAGES as readonly string[]).includes(item.stage)
       ? tStages(item.stage)
@@ -33,7 +34,7 @@ export function ApplicationsByStageChart({ data }: ApplicationsByStageChartProps
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Applications by Stage</CardTitle>
+        <CardTitle>{t('applicationsByStage')}</CardTitle>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>

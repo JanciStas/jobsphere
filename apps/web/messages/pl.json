@@ -126,7 +126,16 @@
     "shareJob": "Sprawdź tę ofertę pracy",
     "jobOffer": "Oferta pracy",
     "shareJobLabel": "Udostępnij ofertę",
-    "copyLink": "Kopiuj link"
+    "copyLink": "Kopiuj link",
+    "pagination": {
+      "label": "Paginacja ofert",
+      "previousPage": "Poprzednia strona",
+      "nextPage": "Następna strona",
+      "prev": "Wstecz",
+      "next": "Dalej"
+    },
+    "loadError": "Nie udało się wczytać ofert",
+    "recommendedError": "Nie udało się wczytać rekomendacji"
   },
   "auth": {
     "login": {
@@ -165,7 +174,9 @@
       "successTitle": "E-mail wysłany!",
       "successMessage": "Sprawdź skrzynkę odbiorczą i kliknij link do resetowania hasła.",
       "resendEmail": "Wyślij ponownie",
-      "checkSpam": "Jeśli nie widzisz e-maila, sprawdź folder ze spamem."
+      "checkSpam": "Jeśli nie widzisz e-maila, sprawdź folder ze spamem.",
+      "sentToast": "Wysłano e-mail do resetowania hasła",
+      "sendFailed": "Nie udało się wysłać e-maila do resetowania hasła"
     },
     "resetPassword": {
       "title": "Resetowanie hasła",
@@ -176,7 +187,10 @@
       "successMessage": "Twoje hasło zostało pomyślnie zmienione. Możesz się teraz zalogować.",
       "invalidLink": "Nieprawidłowy lub wygasły link",
       "invalidLinkMessage": "Ten link do resetowania hasła jest nieprawidłowy lub wygasł. Poproś o nowy.",
-      "requestNewLink": "Poproś o nowy link"
+      "requestNewLink": "Poproś o nowy link",
+      "resetFailed": "Nie udało się zresetować hasła",
+      "successToast": "Hasło zostało zresetowane",
+      "passwordComplexity": "Hasło musi zawierać wielką literę, małą literę, cyfrę i znak specjalny"
     },
     "passwordRequirements": {
       "title": "Hasło musi zawierać:",
@@ -301,7 +315,31 @@
     "emailSendFailed": "Nie udało się wysłać e-maila",
     "noteRequired": "Notatka nie może być pusta",
     "noteAdded": "Notatka została pomyślnie dodana",
-    "noteAddFailed": "Nie udało się dodać notatki"
+    "noteAddFailed": "Nie udało się dodać notatki",
+    "actions": {
+      "title": "Akcje",
+      "startScreening": "Rozpocznij selekcję",
+      "moveToInterview": "Przenieś do rozmowy",
+      "hire": "Zatrudnij kandydata",
+      "reject": "Odrzuć",
+      "scheduleVideo": "Zaplanuj rozmowę wideo",
+      "scheduleOnsite": "Zaplanuj rozmowę na miejscu",
+      "sendEmail": "Wyślij e-mail",
+      "addNote": "Dodaj notatkę",
+      "emailDialogTitle": "Wyślij e-mail do kandydata",
+      "emailDialogDescription": "Napisz wiadomość, którą chcesz wysłać",
+      "subject": "Temat",
+      "subjectPlaceholder": "Temat wiadomości",
+      "message": "Wiadomość",
+      "messagePlaceholder": "Treść wiadomości…",
+      "cancel": "Anuluj",
+      "send": "Wyślij",
+      "noteDialogTitle": "Dodaj notatkę",
+      "noteDialogDescription": "Wewnętrzna notatka o tym kandydacie",
+      "note": "Notatka",
+      "notePlaceholder": "Napisz notatkę…",
+      "add": "Dodaj"
+    }
   },
   "employer": {
     "dashboard": "Panel ATS",
@@ -353,8 +391,8 @@
       "junior": "Junior",
       "mid": "Średni poziom",
       "senior": "Senior",
-      "lead": "Lead",
-      "executive": "Executive",
+      "lead": "Lider zespołu",
+      "executive": "Kadra kierownicza",
       "department": "Dział",
       "departmentPlaceholder": "np. IT, Marketing",
       "locationWorkMode": "Lokalizacja i tryb pracy",
@@ -413,13 +451,33 @@
       "selectAssessment": "Test",
       "selectAssessmentPlaceholder": "Wybierz test",
       "noAssessments": "Nie znaleziono testów. Najpierw utwórz test w sekcji Testy.",
-      "draft": "wersja robocza"
+      "draft": "wersja robocza",
+      "adPreviewAlt": "Podgląd grafiki ogłoszenia",
+      "uploadFailed": "Przesyłanie nie powiodło się",
+      "createFailed": "Nie udało się utworzyć oferty"
     },
     "editJob": {
       "title": "Edytuj ofertę pracy",
       "subtitle": "Zaktualizuj szczegóły swojej oferty pracy",
       "save": "Zapisz zmiany",
-      "saving": "Zapisywanie..."
+      "saving": "Zapisywanie...",
+      "notFound": "Nie znaleziono oferty",
+      "loadFailed": "Nie udało się wczytać oferty",
+      "updateFailed": "Nie udało się zaktualizować oferty",
+      "updated": "Oferta została zaktualizowana",
+      "statusFailed": "Nie udało się zmienić statusu",
+      "confirmClose": "Czy na pewno chcesz zamknąć tę ofertę? Tej operacji nie można cofnąć.",
+      "closeFailed": "Nie udało się zamknąć oferty",
+      "closed": "Oferta została zamknięta",
+      "loading": "Wczytywanie szczegółów oferty…",
+      "statusActions": {
+        "resume": "Wznów",
+        "publish": "Opublikuj",
+        "pause": "Wstrzymaj",
+        "backToDraft": "Przywróć do wersji roboczej"
+      },
+      "closing": "Zamykanie…",
+      "closeJob": "Zamknij ofertę"
     },
     "edit": "Edytuj",
     "detail": "Szczegóły",
@@ -482,10 +540,13 @@
       "statInProgress": "W trakcie",
       "statInterview": "Rozmowa",
       "prev": "Poprzednia",
-      "next": "Następna"
+      "next": "Następna",
+      "paginationLabel": "Paginacja kandydatów",
+      "previousPage": "Poprzednia strona",
+      "nextPage": "Następna strona"
     },
     "pipeline": {
-      "title": "Pipeline",
+      "title": "Proces rekrutacji",
       "metaDescription": "Przegląd kandydatów na tablicy kanban.",
       "subtitle": "Przenoś kandydatów między etapami"
     },
@@ -604,7 +665,9 @@
       "requiredFields": "Temat i treść wiadomości są wymagane",
       "sendFailed": "Nie udało się wysłać e-maili",
       "partialSuccess": "Wysłano {sent}, nie powiodło się {failed}",
-      "sendSuccess": "Wysłano {count} e-maili"
+      "sendSuccess": "Wysłano {count} e-maili",
+      "templateLabel": "Szablon",
+      "noTemplate": "Bez szablonu"
     },
     "interviewDialog": {
       "title": "Zaplanuj rozmowę",
@@ -665,7 +728,9 @@
       "filter": "Filtruj",
       "sortDateDesc": "Najnowsze",
       "sortDateAsc": "Najstarsze",
-      "sortScoreDesc": "Najwyższy wynik"
+      "sortScoreDesc": "Najwyższy wynik",
+      "searchPlaceholder": "Imię lub e-mail",
+      "searchLabel": "Szukaj kandydata"
     },
     "summaryCard": {
       "matchBadge": "{score}% dopasowania",
@@ -699,7 +764,25 @@
       "inviteCount": "{count, plural, =0 {jeszcze nie wysłano} one {# zaproszenie} few {# zaproszenia} many {# zaproszeń} other {# zaproszeń}}",
       "duration": "{minutes} min"
     },
-    "careerPageTab": "Strona kariery"
+    "careerPageTab": "Strona kariery",
+    "settingsTabs": {
+      "profile": "Profil firmy",
+      "team": "Członkowie zespołu",
+      "billing": "Rozliczenia",
+      "notifications": "Powiadomienia"
+    },
+    "quickLinks": {
+      "tasks": "Zadania i przypomnienia",
+      "analytics": "Statystyki rekrutacji",
+      "sequences": "Sekwencje e-mail",
+      "assessments": "Testy umiejętności"
+    },
+    "exportCsv": {
+      "success": "Eksport zakończony",
+      "failed": "Eksport nie powiódł się. Spróbuj ponownie.",
+      "exporting": "Eksportowanie…",
+      "button": "Eksportuj CSV"
+    }
   },
   "common": {
     "cancel": "Anuluj",
@@ -720,6 +803,12 @@
       "retry": "Spróbuj ponownie",
       "reload": "Odśwież stronę",
       "inline": "Nie udało się załadować tej sekcji"
+    },
+    "jobStatus": {
+      "DRAFT": "Wersja robocza",
+      "PUBLISHED": "Opublikowana",
+      "PAUSED": "Wstrzymana",
+      "CLOSED": "Zamknięta"
     }
   },
   "forEmployers": {
@@ -733,7 +822,7 @@
       "stats": {
         "candidates": "234 aktywnych kandydatów",
         "today": "Dzisiaj dodano +12",
-        "aiMatch": "92% AI match score",
+        "aiMatch": "92% dopasowania wg AI",
         "position": "Senior React Developer",
         "avgTime": "3,2 dni średni czas",
         "process": "Od aplikacji do rozmowy"
@@ -749,7 +838,7 @@
         "description": "Dostęp do tysięcy wykwalifikowanych profesjonalistów poszukujących nowych możliwości."
       },
       "aiMatching": {
-        "title": "AI-Powered Matching",
+        "title": "Dopasowanie oparte na AI",
         "description": "Nasza technologia AI automatycznie ocenia i przypisuje najlepszych kandydatów do Twoich pozycji."
       },
       "fastRecruitment": {
@@ -787,7 +876,7 @@
       "starter": {
         "name": "Starter",
         "description": "Dla małych zespołów",
-        "price": "Free",
+        "price": "Bezpłatnie",
         "cta": "Rozpocznij za darmo"
       },
       "pro": {
@@ -845,7 +934,7 @@
       },
       "enterprise": {
         "name": "Enterprise",
-        "price": "Custom",
+        "price": "Indywidualnie",
         "description": "Dla dużych organizacji",
         "features": {
           "unlimitedPositions": "Nieograniczone pozycje",
@@ -855,7 +944,7 @@
           "customIntegrations": "Niestandardowe integracje",
           "apiAccess": "Zaawansowany dostęp API",
           "whiteLabel": "Rozwiązanie white-label",
-          "sla": "SLA 99.9%",
+          "sla": "SLA 99,9%",
           "customReporting": "Niestandardowe raporty"
         },
         "cta": "Skontaktuj się z działem sprzedaży"
@@ -899,7 +988,8 @@
       "subtitle": "Dołącz do setek firm, które nam ufają",
       "startFree": "Zacznij za darmo",
       "login": "Zaloguj się"
-    }
+    },
+    "checkoutFailed": "Nie udało się rozpocząć płatności"
   },
   "createCV": {
     "title": "Stwórz swoje profesjonalne CV",
@@ -908,7 +998,7 @@
       "personalInfo": {
         "title": "Informacje osobiste",
         "fullName": "Imię i nazwisko",
-        "email": "Email",
+        "email": "E-mail",
         "phone": "Telefon",
         "location": "Lokalizacja",
         "linkedin": "Profil LinkedIn",
@@ -921,7 +1011,8 @@
         "position": "Stanowisko",
         "period": "Okres",
         "description": "Opis",
-        "current": "Obecnie tu pracuję"
+        "current": "Obecnie tu pracuję",
+        "present": "Obecnie"
       },
       "education": {
         "title": "Wykształcenie",
@@ -935,20 +1026,32 @@
         "title": "Umiejętności",
         "add": "Dodaj umiejętność",
         "skill": "Umiejętność",
-        "level": "Poziom"
+        "level": "Poziom",
+        "levelPlaceholder": "Początkujący, Zaawansowany, Ekspert",
+        "defaultLevel": "Zaawansowany"
       },
       "languages": {
         "title": "Języki",
         "add": "Dodaj język",
         "language": "Język",
-        "proficiency": "Biegłość"
+        "proficiency": "Biegłość",
+        "proficiencyPlaceholder": "Ojczysty, biegły, średniozaawansowany, podstawowy"
+      },
+      "interests": {
+        "title": "Zainteresowania i hobby",
+        "add": "Dodaj",
+        "empty": "Np. turystyka, czytanie, piłka nożna… (oddzielnie od umiejętności zawodowych)",
+        "placeholder": "Zainteresowanie / hobby"
       }
     },
     "actions": {
       "generate": "Wygeneruj CV za pomocą AI",
       "preview": "Podgląd",
       "download": "Pobierz PDF",
-      "save": "Zapisz szkic"
+      "save": "Zapisz szkic",
+      "saved": "✓ Zapisano",
+      "downloading": "Pobieranie…",
+      "close": "Zamknij"
     },
     "aiHelper": {
       "title": "Asystent AI",
@@ -989,6 +1092,37 @@
         "try_docx": "Spróbuj formatu DOCX zamiast PDF lub wypełnij formularz ręcznie",
         "manual_fill": "Proszę wypełnić formularz ręcznie"
       }
+    },
+    "photo": {
+      "invalidType": "Nieobsługiwany format. Użyj JPG, PNG lub WEBP.",
+      "tooLarge": "Zdjęcie jest za duże (maks. 5 MB).",
+      "uploadFailed": "Przesyłanie zdjęcia nie powiodło się. Spróbuj ponownie.",
+      "alt": "Zdjęcie profilowe",
+      "uploading": "Przesyłanie…",
+      "change": "Zmień zdjęcie",
+      "upload": "Prześlij zdjęcie",
+      "remove": "Usuń",
+      "hint": "JPG, PNG lub WEBP · maks. 5 MB"
+    },
+    "profile": {
+      "loginRequired": "Zaloguj się, aby zapisać CV w profilu.",
+      "saveFailed": "Nie udało się zapisać w profilu.",
+      "saved": "✓ Zapisano w Twoim profilu",
+      "saveFailedRetry": "Nie udało się zapisać w profilu. Spróbuj ponownie.",
+      "saving": "Zapisywanie…",
+      "save": "Zapisz w profilu",
+      "login": "Zaloguj się",
+      "viewMyCvs": "Zobacz moje CV"
+    },
+    "tips": {
+      "title": "Wskazówki",
+      "actionVerbs": "Opisując doświadczenie, używaj czasowników akcji",
+      "quantify": "Wyrażaj osiągnięcia liczbami",
+      "concise": "Pisz zwięźle – maks. 2 strony",
+      "tailor": "Dopasuj CV do każdego stanowiska"
+    },
+    "preview": {
+      "namePlaceholder": "Twoje imię i nazwisko"
     }
   },
   "postJob": {
@@ -1039,7 +1173,8 @@
     "actions": {
       "preview": "Podgląd",
       "publish": "Opublikuj ofertę",
-      "saveDraft": "Zapisz jako szkic"
+      "saveDraft": "Zapisz jako szkic",
+      "publishing": "Publikowanie…"
     },
     "aiHelper": {
       "title": "Asystent AI",
@@ -1051,7 +1186,8 @@
       "successDescription": "Twoja oferta pracy została pomyślnie opublikowana.",
       "errorTitle": "Błąd",
       "draftSavedTitle": "Szkic zapisany",
-      "draftSavedDescription": "Twój szkic oferty pracy został zapisany lokalnie."
+      "draftSavedDescription": "Twój szkic oferty pracy został zapisany lokalnie.",
+      "errorDescription": "Nie udało się opublikować oferty"
     }
   },
   "jobDetail": {
@@ -1092,7 +1228,7 @@
     "chooseCVPlaceholder": "Wybierz CV",
     "default": "domyślne",
     "uploadCV": "Prześlij CV",
-    "uploadCVDescription": "PDF, DOC, DOCX (max 10MB)",
+    "uploadCVDescription": "PDF, DOC, DOCX (maks. 10 MB)",
     "expectedSalary": "Oczekiwane wynagrodzenie (zł/miesiąc)",
     "salaryPlaceholder": "np. 12000",
     "salaryDescription": "Opcjonalne - twoje oczekiwane miesięczne wynagrodzenie brutto",
@@ -1123,7 +1259,9 @@
     "fieldsAutoFilled": "Pola zostały wypełnione automatycznie",
     "parseError": "Błąd analizy",
     "parseErrorDescription": "Nie udało się przeanalizować CV. Proszę wypełnić formularz ręcznie.",
-    "parsingCV": "Analizuję CV..."
+    "parsingCV": "Analizuję CV...",
+    "cvNotAttached": "Aplikacja została wysłana, ale nie udało się dołączyć CV",
+    "cvNotAttachedDescription": "Swoje CV znajdziesz w panelu („Moje CV”) i możesz dołączyć je ponownie."
   },
   "errorPage": {
     "title": "Ups! Coś poszło nie tak",
@@ -1152,17 +1290,26 @@
     "noSections": "Nie przetworzono żadnych sekcji CV"
   },
   "contact": {
-    "title": "Contact",
-    "intro": "For questions, support, or business inquiries, reach out via the addresses below.",
-    "general": "General inquiries",
-    "privacy": "Privacy",
-    "gdprDpo": "GDPR / DPO"
+    "title": "Kontakt",
+    "intro": "W sprawie pytań, wsparcia lub współpracy biznesowej skontaktuj się z nami pod poniższymi adresami.",
+    "general": "Zapytania ogólne",
+    "privacy": "Prywatność",
+    "gdprDpo": "RODO / IOD"
   },
   "analytics": {
     "topJobs": "Najpopularniejsze oferty według aplikacji",
     "jobTitle": "Nazwa stanowiska",
     "applications": "Aplikacje",
-    "noApplications": "Brak aplikacji"
+    "noApplications": "Brak aplikacji",
+    "applicationsByStage": "Aplikacje według etapu",
+    "views": "Wyświetlenia",
+    "stats": {
+      "total": "Wszystkie aplikacje",
+      "new": "Nowe",
+      "screening": "Selekcja",
+      "interview": "Rozmowa",
+      "hired": "Zatrudnieni"
+    }
   },
   "pageMetadata": {
     "home": {
@@ -1371,122 +1518,122 @@
     "jobRemote": "Zdalnie"
   },
   "legal": {
-    "lastUpdated": "Last updated: {date}",
+    "lastUpdated": "Ostatnia aktualizacja: {date}",
     "privacy": {
-      "title": "Privacy Policy",
-      "intro": "JobSphere respects your privacy. This document describes what personal data we process, for what purpose, and how you can exercise your rights.",
+      "title": "Polityka prywatności",
+      "intro": "JobSphere szanuje Twoją prywatność. Ten dokument opisuje, jakie dane osobowe przetwarzamy, w jakim celu i jak możesz korzystać ze swoich praw.",
       "dataCollected": {
-        "heading": "What data we collect",
-        "body": "We collect data you provide during registration (name, email), data you submit via CV upload (contact details, experience, education), and data generated by service use (logs, IP address, cookies)."
+        "heading": "Jakie dane zbieramy",
+        "body": "Zbieramy dane podane podczas rejestracji (imię i nazwisko, e-mail), dane przekazane w przesłanym CV (dane kontaktowe, doświadczenie, wykształcenie) oraz dane powstające podczas korzystania z serwisu (logi, adres IP, pliki cookie)."
       },
       "dataUse": {
-        "heading": "How we use your data",
-        "body": "We use your data to facilitate job matching, communicate with you, improve our AI matching service, and meet legal obligations. We do not share personal data with third parties outside the hiring process you applied for, without your explicit consent."
+        "heading": "Jak wykorzystujemy Twoje dane",
+        "body": "Wykorzystujemy Twoje dane do dopasowywania ofert pracy, komunikacji z Tobą, ulepszania dopasowania opartego na AI oraz wypełniania obowiązków prawnych. Bez Twojej wyraźnej zgody nie udostępniamy danych osobowych podmiotom trzecim spoza procesu rekrutacji, do którego aplikujesz."
       },
       "rights": {
-        "heading": "Your rights",
-        "body": "You have the right to access, rectify, erase, port your data, and object to processing. We respond within 30 days as required by law."
+        "heading": "Twoje prawa",
+        "body": "Masz prawo do dostępu do danych, ich sprostowania, usunięcia i przenoszenia oraz prawo do sprzeciwu wobec przetwarzania. Odpowiadamy w ustawowym terminie 30 dni."
       },
       "contact": {
-        "heading": "Contact",
-        "body": "For privacy-related questions or to exercise your rights, contact privacy@jobsphere.eu."
+        "heading": "Kontakt",
+        "body": "W sprawach dotyczących prywatności lub w celu skorzystania ze swoich praw napisz na privacy@jobsphere.eu."
       }
     },
     "terms": {
-      "title": "Terms of Service",
-      "intro": "By using JobSphere you agree to these terms. If you do not agree, do not use the service.",
+      "title": "Regulamin",
+      "intro": "Korzystając z JobSphere, akceptujesz niniejszy regulamin. Jeśli się z nim nie zgadzasz, nie korzystaj z serwisu.",
       "usage": {
-        "heading": "Service use",
-        "body": "You may use the service only in accordance with applicable laws of Slovakia and the EU. Any attempts at security breaches, unauthorized scraping, or misuse of other users' content are prohibited."
+        "heading": "Korzystanie z serwisu",
+        "body": "Z serwisu możesz korzystać wyłącznie zgodnie z obowiązującym prawem Słowacji i UE. Zabronione są wszelkie próby naruszenia bezpieczeństwa, nieuprawnione pobieranie danych (scraping) oraz nadużywanie treści innych użytkowników."
       },
       "accounts": {
-        "heading": "Accounts and registration",
-        "body": "You are responsible for the security of your login credentials. Notify us immediately if you suspect unauthorized account access."
+        "heading": "Konta i rejestracja",
+        "body": "Odpowiadasz za bezpieczeństwo swoich danych logowania. Niezwłocznie powiadom nas, jeśli podejrzewasz nieuprawniony dostęp do konta."
       },
       "content": {
-        "heading": "Content",
-        "body": "You are responsible for any content you upload (CVs, job postings, messages). JobSphere reserves the right to remove content that violates the law or these terms."
+        "heading": "Treści",
+        "body": "Odpowiadasz za wszystkie przesyłane treści (CV, ogłoszenia, wiadomości). JobSphere zastrzega sobie prawo do usuwania treści naruszających prawo lub niniejszy regulamin."
       },
       "liability": {
-        "heading": "Liability",
-        "body": "JobSphere does not guarantee the conclusion of an employment relationship nor the accuracy of data provided by other users. The service is provided 'as is'."
+        "heading": "Odpowiedzialność",
+        "body": "JobSphere nie gwarantuje nawiązania stosunku pracy ani prawdziwości danych podanych przez innych użytkowników. Serwis jest udostępniany w stanie „takim, jaki jest”."
       }
     },
     "gdpr": {
-      "title": "GDPR Compliance",
-      "intro": "JobSphere processes personal data in compliance with Regulation (EU) 2016/679 (GDPR) and Slovak Act No. 18/2018 Coll.",
+      "title": "Zgodność z RODO",
+      "intro": "JobSphere przetwarza dane osobowe zgodnie z Rozporządzeniem (UE) 2016/679 (RODO) oraz słowacką ustawą nr 18/2018 Dz.U.",
       "controller": {
-        "heading": "Data controller",
-        "body": "The data controller is JobSphere, contact email gdpr@jobsphere.eu."
+        "heading": "Administrator danych",
+        "body": "Administratorem danych jest JobSphere, e-mail kontaktowy gdpr@jobsphere.eu."
       },
       "rights": {
-        "heading": "Your GDPR rights",
-        "access": "Right of access (Art. 15)",
-        "rectify": "Right to rectification (Art. 16)",
-        "erase": "Right to erasure ('right to be forgotten', Art. 17)",
-        "portability": "Right to data portability (Art. 20)",
-        "object": "Right to object to processing (Art. 21)"
+        "heading": "Twoje prawa wynikające z RODO",
+        "access": "Prawo dostępu do danych (art. 15)",
+        "rectify": "Prawo do sprostowania danych (art. 16)",
+        "erase": "Prawo do usunięcia danych („prawo do bycia zapomnianym”, art. 17)",
+        "portability": "Prawo do przenoszenia danych (art. 20)",
+        "object": "Prawo do sprzeciwu wobec przetwarzania (art. 21)"
       },
       "exercise": {
-        "heading": "How to exercise your rights",
-        "body": "Submit a request via email to gdpr@jobsphere.eu or through the DSAR form in your account (Settings → Privacy). We respond within 30 days."
+        "heading": "Jak skorzystać ze swoich praw",
+        "body": "Złóż wniosek e-mailem na gdpr@jobsphere.eu lub przez formularz DSAR na swoim koncie (Ustawienia → Prywatność). Odpowiemy w ciągu 30 dni."
       }
     }
   },
   "careerAdvice": {
-    "title": "Career Advice",
-    "intro": "Practical tips for job seekers — from CV preparation to your first day at a new job.",
+    "title": "Porady kariery",
+    "intro": "Praktyczne porady dla osób szukających pracy — od przygotowania CV po pierwszy dzień w nowej pracy.",
     "cv": {
-      "heading": "How to write a CV",
-      "body": "Keep it concise (max 2 pages), with concrete results and numbers. Tailor your CV to each role and use keywords from the job posting."
+      "heading": "Jak napisać CV",
+      "body": "Pisz zwięźle (maks. 2 strony), podawaj konkretne wyniki i liczby. Dopasuj CV do każdego stanowiska i używaj słów kluczowych z ogłoszenia."
     },
     "interview": {
-      "heading": "Interview preparation",
-      "body": "Research the company, prepare concrete examples using the STAR method (Situation, Task, Action, Result), and have 3-5 questions ready to ask. Test your tech before remote interviews."
+      "heading": "Przygotowanie do rozmowy kwalifikacyjnej",
+      "body": "Poznaj firmę, przygotuj konkretne przykłady metodą STAR (Situation, Task, Action, Result) i 3–5 własnych pytań. Przed rozmową online sprawdź sprzęt."
     },
     "negotiation": {
-      "heading": "Salary negotiation",
-      "body": "Know the market rates for your role. Do not accept on the spot — ask for time. Negotiate not just salary but also benefits, vacation, flexibility, and remote work."
+      "heading": "Negocjowanie wynagrodzenia",
+      "body": "Poznaj stawki rynkowe dla swojego stanowiska. Nie przyjmuj oferty od razu — poproś o czas do namysłu. Negocjuj nie tylko pensję, ale też benefity, urlop, elastyczność i pracę zdalną."
     }
   },
   "featuresPage": {
-    "title": "ATS Features",
-    "intro": "JobSphere is a complete AI-powered Applicant Tracking System for modern HR teams.",
+    "title": "Funkcje ATS",
+    "intro": "JobSphere to kompletny system ATS oparty na AI dla nowoczesnych zespołów HR.",
     "ai": {
-      "heading": "AI matching",
-      "body": "Claude AI from Anthropic evaluates skill match between candidate and role including experience, education, and soft skills."
+      "heading": "Dopasowanie AI",
+      "body": "Claude AI od Anthropic ocenia dopasowanie kandydata do stanowiska, uwzględniając doświadczenie, wykształcenie i umiejętności miękkie."
     },
     "parsing": {
-      "heading": "CV parsing",
-      "body": "Automatic extraction of name, contact, skills, experience and education from PDF and DOCX. OCR fallback for scanned documents."
+      "heading": "Analiza CV",
+      "body": "Automatyczne wyodrębnianie imienia i nazwiska, danych kontaktowych, umiejętności, doświadczenia i wykształcenia z plików PDF i DOCX. OCR dla zeskanowanych dokumentów."
     },
     "pipeline": {
-      "heading": "Pipeline kanban",
-      "body": "Visual board with 7 stages. Drag-and-drop candidates across the hiring funnel."
+      "heading": "Tablica kanban rekrutacji",
+      "body": "Wizualna tablica z 7 etapami. Przeciągaj kandydatów między etapami procesu rekrutacji."
     },
     "analytics": {
-      "heading": "Recruitment analytics",
-      "body": "Time-to-hire, conversion funnel, source effectiveness, top jobs. Real-time dashboard."
+      "heading": "Analityka rekrutacji",
+      "body": "Czas zatrudnienia, lejek konwersji, skuteczność źródeł, najpopularniejsze oferty. Panel w czasie rzeczywistym."
     },
     "email": {
-      "heading": "Email sequences",
-      "body": "Automated drip campaigns with conditions (stage change, opened, replied)."
+      "heading": "Sekwencje e-mail",
+      "body": "Zautomatyzowane kampanie drip z warunkami (zmiana etapu, otwarcie, odpowiedź)."
     },
     "assessments": {
-      "heading": "Skills assessments",
-      "body": "Online skills tests with automatic grading. Standardized batteries for tech, sales, marketing."
+      "heading": "Testy umiejętności",
+      "body": "Testy umiejętności online z automatyczną oceną. Standardowe zestawy dla IT, sprzedaży i marketingu."
     }
   },
   "about": {
-    "title": "About",
-    "intro": "JobSphere is an AI-powered Applicant Tracking System built for modern HR teams in Central Europe.",
+    "title": "O nas",
+    "intro": "JobSphere to system ATS oparty na AI, stworzony dla nowoczesnych zespołów HR w Europie Środkowej.",
     "mission": {
-      "heading": "Our mission",
-      "body": "Make hiring faster, fairer, and more transparent. AI removes repetitive tasks so HR can focus on what matters — people."
+      "heading": "Nasza misja",
+      "body": "Sprawiamy, że rekrutacja jest szybsza, uczciwsza i bardziej przejrzysta. AI przejmuje powtarzalne zadania, dzięki czemu HR może skupić się na tym, co najważniejsze — na ludziach."
     },
     "team": {
-      "heading": "Team",
-      "body": "Distributed team of developers and HR experts based in Slovakia and Czechia."
+      "heading": "Zespół",
+      "body": "Rozproszony zespół programistów i ekspertów HR ze Słowacji i Czech."
     }
   },
   "blog": {
@@ -1514,7 +1661,7 @@
   },
   "admin": {
     "nav": {
-      "panelTitle": "Admin Panel",
+      "panelTitle": "Panel administracyjny",
       "dashboard": "Panel",
       "users": "Użytkownicy",
       "organizations": "Organizacje",
@@ -1860,14 +2007,24 @@
     "yourAnswer": "Twoja odpowiedź:",
     "option": "Opcja {n}",
     "feedback": "Opinia:",
-    "details": "Szczegóły"
+    "details": "Szczegóły",
+    "page": {
+      "notFound": "Nie znaleziono testu",
+      "noPermission": "Nie masz uprawnień do wyświetlania wyników tego testu.",
+      "back": "Wróć do testów",
+      "defaultDescription": "Przeglądaj i analizuj wyniki testu",
+      "duration": "Czas trwania: {minutes} min",
+      "passingScore": "Próg zaliczenia: {score}%",
+      "sections": "{count, plural, one {# sekcja} few {# sekcje} many {# sekcji} other {# sekcji}}",
+      "questions": "{count, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+    }
   },
   "settingsTabs": {
     "roles": {
       "ORG_ADMIN": "Administrator",
       "RECRUITER": "Rekruter",
       "SUB_HR": "Sub-HR",
-      "HIRING_MANAGER": "Hiring Manager",
+      "HIRING_MANAGER": "Menedżer rekrutacji",
       "AGENCY": "Agencja"
     },
     "team": {
@@ -2215,7 +2372,8 @@
     "step1": "Wyodrębniamy tekst z Twojego CV za pomocą zaawansowanego OCR",
     "step2": "Claude AI analizuje Twoje doświadczenie, wykształcenie i umiejętności",
     "step3": "Możesz sprawdzić i edytować wyodrębnione informacje",
-    "step4": "Twoje CV jest dopasowywane do odpowiednich ofert pracy"
+    "step4": "Twoje CV jest dopasowywane do odpowiednich ofert pracy",
+    "parseFailed": "Nie udało się przetworzyć CV"
   },
   "profilePage": {
     "backToDashboard": "Wróć do panelu",
@@ -4254,7 +4412,7 @@
       "ORG_ADMIN": "Główny rekruter",
       "RECRUITER": "Rekruter",
       "SUB_HR": "Rekruter (sub-HR)",
-      "HIRING_MANAGER": "Hiring manager",
+      "HIRING_MANAGER": "Menedżer rekrutacji",
       "AGENCY": "Agencja"
     },
     "roleDescriptions": {
@@ -4423,5 +4581,258 @@
       "unreadCount": "{count, plural, one {# nowa wiadomość} few {# nowe wiadomości} other {# nowych wiadomości}}",
       "digestFooter": "Podsumowanie wysyłamy najczęściej w wybranym przez Ciebie odstępie. Zmienisz je lub wyłączysz na stronie Wiadomości."
     }
+  },
+  "academy": {
+    "badge": "Akademia JobSphere",
+    "heroTitle": "Znajdź wymarzoną pracę",
+    "heroSubtitle": "Bezpłatne materiały edukacyjne, które zwiększą Twoje szanse na rynku pracy. Od pisania CV po negocjowanie wynagrodzenia.",
+    "statModules": "{count, plural, one {# moduł} few {# moduły} many {# modułów} other {# modułu}}",
+    "statTime": "~2 godziny łącznie",
+    "statFree": "Całkowicie za darmo",
+    "modulesHeading": "Moduły szkoleniowe",
+    "readingTime": "{minutes} min czytania",
+    "startModule": "Rozpocznij moduł",
+    "ctaTitle": "Gotowy, by zacząć?",
+    "ctaBody": "Załóż konto i śledź swoje postępy. Zapisuj notatki i wracaj do materiałów, kiedy tylko potrzebujesz.",
+    "ctaSignup": "Załóż konto",
+    "ctaBrowse": "Przeglądaj oferty",
+    "difficulty": {
+      "beginner": "Początkujący",
+      "intermediate": "Średniozaawansowany",
+      "advanced": "Zaawansowany"
+    },
+    "module": {
+      "back": "Wróć do Akademii",
+      "tips": "Wskazówki",
+      "warnings": "Uwaga",
+      "previous": "Poprzedni moduł",
+      "next": "Następny moduł",
+      "findJob": "Znajdź pracę",
+      "contentLanguageNotice": "Pełna treść tego modułu jest na razie dostępna tylko w języku słowackim."
+    },
+    "modules": {
+      "cvBasics": {
+        "title": "Jak napisać idealne CV",
+        "description": "Naucz się tworzyć profesjonalne CV, które zainteresuje rekruterów i przejdzie przez systemy ATS.",
+        "topics": {
+          "structure": "Struktura CV",
+          "keywords": "Słowa kluczowe",
+          "formatting": "Formatowanie",
+          "mistakes": "Częste błędy"
+        }
+      },
+      "coverLetter": {
+        "title": "List motywacyjny, który sprzedaje",
+        "description": "Naucz się pisać listy motywacyjne, które wyróżnią Cię spośród innych kandydatów.",
+        "topics": {
+          "personalization": "Personalizacja",
+          "storytelling": "Storytelling",
+          "structure": "Struktura",
+          "callToAction": "Wezwanie do działania"
+        }
+      },
+      "jobSearch": {
+        "title": "Skuteczne szukanie pracy",
+        "description": "Strategie i techniki systematycznego szukania wymarzonej pracy.",
+        "topics": {
+          "jobPortals": "Portale z ofertami",
+          "networking": "Networking",
+          "directOutreach": "Bezpośredni kontakt",
+          "companyTracking": "Obserwowanie firm"
+        }
+      },
+      "linkedin": {
+        "title": "LinkedIn jak profesjonalista",
+        "description": "Zoptymalizuj swój profil na LinkedIn i buduj sieć kontaktów zawodowych.",
+        "topics": {
+          "headline": "Nagłówek i podsumowanie",
+          "recommendations": "Rekomendacje",
+          "content": "Content marketing",
+          "networking": "Wskazówki networkingowe"
+        }
+      },
+      "interviewPrep": {
+        "title": "Przygotowanie do rozmowy kwalifikacyjnej",
+        "description": "Kompleksowy przewodnik po przygotowaniu do rozmowy — od researchu po strój.",
+        "topics": {
+          "research": "Research firmy",
+          "questions": "Częste pytania",
+          "star": "Metoda STAR",
+          "bodyLanguage": "Mowa ciała"
+        }
+      },
+      "salaryNegotiation": {
+        "title": "Negocjowanie wynagrodzenia",
+        "description": "Naucz się pewnie negocjować wynagrodzenie i benefity.",
+        "topics": {
+          "research": "Analiza wynagrodzeń",
+          "timing": "Wybór momentu",
+          "arguments": "Argumentacja",
+          "benefits": "Alternatywne benefity"
+        }
+      },
+      "personalBrand": {
+        "title": "Budowanie marki osobistej",
+        "description": "Stwórz silną markę zawodową, która wyróżni Cię na rynku pracy.",
+        "topics": {
+          "online": "Obecność online",
+          "portfolio": "Portfolio",
+          "thoughtLeadership": "Pozycja eksperta",
+          "consistency": "Spójność"
+        }
+      },
+      "careerChange": {
+        "title": "Zmiana kariery krok po kroku",
+        "description": "Praktyczny przewodnik dla osób, które chcą zmienić branżę lub zawód.",
+        "topics": {
+          "selfAssessment": "Samoocena",
+          "transferable": "Umiejętności przenoszalne",
+          "reskilling": "Przekwalifikowanie",
+          "networking": "Networking w nowej branży"
+        }
+      }
+    }
+  },
+  "savedJobs": {
+    "backToDashboard": "Wróć do panelu",
+    "title": "Zapisane oferty",
+    "count": "{count, plural, one {# zapisana oferta} few {# zapisane oferty} many {# zapisanych ofert} other {# zapisanej oferty}}",
+    "emptyTitle": "Brak zapisanych ofert",
+    "emptyBody": "Gdy znajdziesz interesującą ofertę, kliknij serce, aby zapisać ją tutaj na później.",
+    "browseJobs": "Przeglądaj oferty",
+    "salaryUpTo": "Do {amount}",
+    "savedOn": "Zapisano {date}",
+    "inactive": "Nieaktywna",
+    "apply": "Aplikuj",
+    "viewDetail": "Zobacz szczegóły",
+    "temporary": "Praca tymczasowa"
+  },
+  "myCvs": {
+    "loginPrompt": "Zaloguj się, aby zobaczyć swoje CV.",
+    "login": "Zaloguj się",
+    "title": "Moje CV",
+    "subtitle": "CV zapisane w Twoim profilu",
+    "upload": "Prześlij CV",
+    "create": "Utwórz CV",
+    "loadError": "Nie udało się wczytać Twoich CV.",
+    "retry": "Spróbuj ponownie",
+    "empty": "Nie masz jeszcze zapisanego CV. <link>Utwórz pierwsze</link> lub prześlij istniejące.",
+    "uploaded": "Przesłane",
+    "created": "Utworzone",
+    "updatedOn": "Zaktualizowano {date}",
+    "view": "Podgląd",
+    "delete": "Usuń CV",
+    "close": "Zamknij",
+    "downloading": "Pobieranie…",
+    "downloadPdf": "Pobierz PDF",
+    "downloadError": "Pobieranie nie powiodło się, spróbuj ponownie."
+  },
+  "candidateSearch": {
+    "sendAssessmentFailed": "Nie udało się wysłać testu",
+    "assessmentSent": "Test został wysłany",
+    "jobNotFound": "Nie znaleziono oferty",
+    "error": "Błąd",
+    "loadJobFailed": "Nie udało się wczytać oferty",
+    "searchFailed": "Wyszukiwanie kandydatów nie powiodło się",
+    "searchComplete": "Wyszukiwanie zakończone",
+    "foundCandidates": "{count, plural, one {Znaleziono # kandydata} few {Znaleziono # kandydatów} many {Znaleziono # kandydatów} other {Znaleziono # kandydata}}",
+    "filtersTitle": "Filtry wyszukiwania",
+    "topN": "Top {count}",
+    "maxResults": "Maks. liczba wyników",
+    "minScore": "Minimalne dopasowanie ({percent}%)",
+    "searching": "Wyszukiwanie…",
+    "search": "Szukaj",
+    "resultsLabel": "Wyniki:",
+    "emptyState": "Ustaw filtry i kliknij Szukaj, aby znaleźć pasujących kandydatów.",
+    "noResults": "Żaden kandydat nie spełnia Twoich kryteriów.",
+    "noResultsHint": "Spróbuj obniżyć minimalne dopasowanie.",
+    "anonymous": "Anonimowy kandydat",
+    "matchPercent": "Dopasowanie {percent}%",
+    "matchedSection": "Dopasowana sekcja:",
+    "availableFrom": "Dostępny od {date}",
+    "viewProfile": "Zobacz profil",
+    "contact": "Kontakt",
+    "sendAssessmentTo": "Wyślij test do: {name}",
+    "thisCandidate": "ten kandydat",
+    "sending": "Wysyłanie…",
+    "sendAssessment": "Wyślij test…"
+  },
+  "authError": {
+    "Configuration": {
+      "title": "Błąd konfiguracji",
+      "description": "Wystąpił błąd konfiguracji logowania. Skontaktuj się z administratorem."
+    },
+    "AccessDenied": {
+      "title": "Odmowa dostępu",
+      "description": "Nie masz uprawnień do tej strony."
+    },
+    "Verification": {
+      "title": "Błąd weryfikacji",
+      "description": "Link weryfikacyjny wygasł lub został już użyty."
+    },
+    "OAuthSignin": {
+      "title": "Błąd logowania",
+      "description": "Nie udało się rozpocząć logowania przez zewnętrznego dostawcę."
+    },
+    "OAuthCallback": {
+      "title": "Błąd logowania",
+      "description": "Wystąpił błąd podczas przetwarzania odpowiedzi dostawcy (Google, Microsoft)."
+    },
+    "OAuthCreateAccount": {
+      "title": "Błąd tworzenia konta",
+      "description": "Nie udało się utworzyć konta przez zewnętrznego dostawcę."
+    },
+    "EmailCreateAccount": {
+      "title": "Błąd tworzenia konta",
+      "description": "Nie udało się utworzyć konta z tym adresem e-mail."
+    },
+    "Callback": {
+      "title": "Błąd logowania",
+      "description": "Wystąpił błąd podczas przetwarzania logowania."
+    },
+    "OAuthAccountNotLinked": {
+      "title": "Konto nie jest połączone",
+      "description": "Ten adres e-mail jest już zarejestrowany z inną metodą logowania. Użyj pierwotnej metody logowania."
+    },
+    "EmailSignin": {
+      "title": "Błąd wysyłania e-maila",
+      "description": "Nie udało się wysłać e-maila z logowaniem."
+    },
+    "CredentialsSignin": {
+      "title": "Nieprawidłowe dane logowania",
+      "description": "E-mail lub hasło są nieprawidłowe. Spróbuj ponownie."
+    },
+    "SessionRequired": {
+      "title": "Wymagane logowanie",
+      "description": "Aby uzyskać dostęp do tej strony, musisz się zalogować."
+    },
+    "Default": {
+      "title": "Błąd uwierzytelniania",
+      "description": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
+    },
+    "whatDoesItMean": "Co to oznacza?",
+    "notLinkedHelp": "Twój e-mail jest już zarejestrowany z hasłem. Zaloguj się e-mailem i hasłem lub użyj opcji „Nie pamiętasz hasła?”.",
+    "tryAgain": "Spróbuj ponownie",
+    "backHome": "Wróć na stronę główną"
+  },
+  "a11y": {
+    "changeLanguage": "Zmień język, bieżący: {language}",
+    "languageOptions": "Wybór języka",
+    "switchTo": "Przełącz na {language}",
+    "skipToContent": "Przejdź do treści głównej"
+  },
+  "companies": {
+    "title": "Profile firm",
+    "subtitle": "Poznaj firmy, które szukają nowych współpracowników w JobSphere.",
+    "empty": "Nie ma tu jeszcze żadnych firm.",
+    "openPositionsCount": "{count, plural, one {# otwarta oferta} few {# otwarte oferty} many {# otwartych ofert} other {# otwartej oferty}}",
+    "openPositions": "Otwarte oferty",
+    "noJobs": "Ta firma nie ma obecnie opublikowanych ofert."
+  },
+  "candidateApplications": {
+    "title": "Aplikacje ({count})",
+    "positionRemoved": "Oferta została usunięta",
+    "appliedOn": "Aplikacja {date}",
+    "rejectedOn": "Odrzucono {date}"
   }
 }

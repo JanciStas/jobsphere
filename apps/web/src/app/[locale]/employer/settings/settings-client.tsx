@@ -37,11 +37,11 @@ export default function SettingsClient() {
 
         <Tabs defaultValue="profile" className="space-y-6">
           <TabsList className="grid w-full grid-cols-3 sm:grid-cols-6 lg:w-auto">
-            <TabsTrigger value="profile">Company Profile</TabsTrigger>
-            <TabsTrigger value="team">Team Members</TabsTrigger>
+            <TabsTrigger value="profile">{t('settingsTabs.profile')}</TabsTrigger>
+            <TabsTrigger value="team">{t('settingsTabs.team')}</TabsTrigger>
             <TabsTrigger value="branches">{t('branches')}</TabsTrigger>
-            <TabsTrigger value="billing">Billing</TabsTrigger>
-            <TabsTrigger value="notifications">Notifications</TabsTrigger>
+            <TabsTrigger value="billing">{t('settingsTabs.billing')}</TabsTrigger>
+            <TabsTrigger value="notifications">{t('settingsTabs.notifications')}</TabsTrigger>
             <TabsTrigger value="career">{t('careerPageTab')}</TabsTrigger>
           </TabsList>
 

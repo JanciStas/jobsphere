@@ -153,11 +153,11 @@ export default function NewJobClient({
       body.append('file', file)
       const res = await fetch('/api/upload/logo', { method: 'POST', body })
       const result = await res.json()
-      if (!res.ok) throw new Error(result.error || 'Upload failed')
+      if (!res.ok) throw new Error(result.error || t('employer.newJob.uploadFailed'))
       setValue('imageUrl', result.url)
       toast.success(t('employer.newJob.imageUploaded'))
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to upload image')
+      toast.error(error instanceof Error ? error.message : t('employer.newJob.uploadFailed'))
     } finally {
       setLogoUploading(false)
     }
@@ -172,11 +172,11 @@ export default function NewJobClient({
       body.append('file', file)
       const res = await fetch('/api/upload/video', { method: 'POST', body })
       const result = await res.json()
-      if (!res.ok) throw new Error(result.error || 'Upload failed')
+      if (!res.ok) throw new Error(result.error || t('employer.newJob.uploadFailed'))
       setValue('videoUrl', result.url)
       toast.success(t('employer.newJob.videoUploaded'))
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to upload video')
+      toast.error(error instanceof Error ? error.message : t('employer.newJob.uploadFailed'))
     } finally {
       setVideoUploading(false)
     }
@@ -239,7 +239,7 @@ export default function NewJobClient({
       router.refresh()
     } catch (error) {
       logger.error('Failed to create job', error)
-      toast.error(error instanceof Error ? error.message : 'Failed to create job')
+      toast.error(error instanceof Error ? error.message : t('employer.newJob.createFailed'))
     } finally {
       setIsSubmitting(false)
     }
@@ -390,7 +390,7 @@ export default function NewJobClient({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imageUrl}
-                      alt="Job ad preview"
+                      alt={t('employer.newJob.adPreviewAlt')}
                       className="max-h-40 rounded-md border object-cover"
                     />
                     <Button

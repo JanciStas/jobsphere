@@ -360,7 +360,9 @@ export default async function EmployerApplicationDetailPage({
                   {(application.job.remote || application.job.hybrid) && (
                     <div className="flex items-center gap-2 text-sm">
                       <Building2 className="h-4 w-4 text-muted-foreground" />
-                      <span>{application.job.remote ? 'Remote' : 'Hybrid'}</span>
+                      <span>
+                        {application.job.remote ? t('newJob.remote') : t('newJob.hybrid')}
+                      </span>
                     </div>
                   )}
                   {application.job.employmentType && (

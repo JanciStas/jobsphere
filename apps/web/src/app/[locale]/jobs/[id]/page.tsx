@@ -416,7 +416,7 @@ export default async function JobDetailPage({
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <MapPin className="h-4 w-4" />
-                    <span>{job.city || job.region || 'Remote'}</span>
+                    <span>{job.city || job.region || t('jobs.remote')}</span>
                   </div>
                   {(job.salaryMin || job.salaryMax) && (
                     <div className="flex items-center gap-2 text-muted-foreground">
@@ -584,7 +584,7 @@ export default async function JobDetailPage({
                         {similarJob.organization.name}
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        {similarJob.city || similarJob.region || 'Remote'}
+                        {similarJob.city || similarJob.region || t('jobs.remote')}
                       </p>
                       {(similarJob.salaryMin || similarJob.salaryMax) && (
                         <p className="text-sm font-medium text-primary">

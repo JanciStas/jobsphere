@@ -58,14 +58,14 @@ export function CVUploadZone({ onCVParsed, onManualClick }: CVUploadZoneProps) {
     ]
 
     if (!validTypes.includes(selectedFile.type)) {
-      setError('Invalid file type. Please upload PDF, DOCX, or TXT.')
+      setError(t('errors.file_invalid_type'))
       setStatus('error')
       return
     }
 
     // Validate file size (max 10MB)
     if (selectedFile.size > 10 * 1024 * 1024) {
-      setError('File too large. Maximum size is 10MB.')
+      setError(t('errors.file_too_large'))
       setStatus('error')
       return
     }
@@ -90,7 +90,7 @@ export function CVUploadZone({ onCVParsed, onManualClick }: CVUploadZoneProps) {
       })
 
       if (!uploadResponse.ok) {
-        throw new Error('Failed to upload file')
+        throw new Error(t('error'))
       }
 
       const { rawText, parseMethod } = await uploadResponse.json()
@@ -115,7 +115,7 @@ export function CVUploadZone({ onCVParsed, onManualClick }: CVUploadZoneProps) {
 
       if (!parseResponse.ok) {
         const errorData = await parseResponse.json().catch(() => ({}))
-        throw new Error(errorData.error || `Failed to parse CV (${parseResponse.status})`)
+        throw new Error(errorData.error || t('error'))
       }
 
       const { parsed } = await parseResponse.json()

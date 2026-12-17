@@ -52,12 +52,12 @@ export default function PricingClient({
         if (response.status === 401) {
           router.push(`/${locale}/signup?plan=${planId}`)
         } else {
-          alert(error.error || 'Failed to start checkout')
+          alert(error.error || t('checkoutFailed'))
         }
       }
     } catch (error) {
       logger.error('Checkout error', error)
-      alert('Failed to start checkout')
+      alert(t('checkoutFailed'))
     } finally {
       setLoading(null)
     }

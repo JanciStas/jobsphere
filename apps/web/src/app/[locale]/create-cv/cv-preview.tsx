@@ -1,5 +1,7 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+
 /**
  * Printable CV preview rendered from the builder's form state.
  * Used both for the on-screen "Náhľad" modal and the hidden #cv-print container
@@ -41,6 +43,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export function CVPreview({ data }: { data: CVPreviewData }) {
+  const t = useTranslations('createCV')
   const p = data.personalInfo
   const contact = [p.email, p.phone, p.location, p.linkedin, p.website].filter(Boolean)
   const filledExp = data.experiences.filter((e) => e.position || e.company)
@@ -63,14 +66,14 @@ export function CVPreview({ data }: { data: CVPreviewData }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={p.photo}
-            alt={p.fullName || 'Foto'}
+            alt={p.fullName || t('photo.alt')}
             crossOrigin="anonymous"
             className="h-28 w-28 flex-shrink-0 rounded-full border object-cover"
           />
         )}
         <div className="min-w-0">
           <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
-            {p.fullName || 'Tvoje meno'}
+            {p.fullName || t('preview.namePlaceholder')}
           </h1>
           {filledExp[0]?.position && (
             <p className="mt-1 text-lg text-gray-600">{filledExp[0].position}</p>
@@ -82,7 +85,7 @@ export function CVPreview({ data }: { data: CVPreviewData }) {
       </header>
 
       {filledExp.length > 0 && (
-        <Section title="Pracovné skúsenosti">
+        <Section title={t('form.experience.title')}>
           <div className="space-y-4">
             {filledExp.map((exp, i) => (
               <div key={i}>
@@ -105,7 +108,7 @@ export function CVPreview({ data }: { data: CVPreviewData }) {
       )}
 
       {filledEdu.length > 0 && (
-        <Section title="Vzdelanie">
+        <Section title={t('form.education.title')}>
           <div className="space-y-3">
             {filledEdu.map((edu, i) => (
               <div key={i} className="flex items-baseline justify-between gap-4">
@@ -124,7 +127,7 @@ export function CVPreview({ data }: { data: CVPreviewData }) {
       )}
 
       {filledSkills.length > 0 && (
-        <Section title="Zručnosti">
+        <Section title={t('form.skills.title')}>
           <div className="flex flex-wrap gap-2">
             {filledSkills.map((s, i) => (
               <span key={i} className="rounded border border-gray-300 px-2 py-0.5 text-[12px]">
@@ -136,13 +139,13 @@ export function CVPreview({ data }: { data: CVPreviewData }) {
       )}
 
       {filledInterests.length > 0 && (
-        <Section title="Záujmy">
+        <Section title={t('form.interests.title')}>
           <p className="text-gray-700">{filledInterests.join(' · ')}</p>
         </Section>
       )}
 
       {filledLangs.length > 0 && (
-        <Section title="Jazyky">
+        <Section title={t('form.languages.title')}>
           <div className="flex flex-wrap gap-x-6 gap-y-1">
             {filledLangs.map((l, i) => (
               <p key={i} className="text-gray-700">

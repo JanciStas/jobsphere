@@ -20,6 +20,7 @@ interface JobStatusSelectProps {
 
 export function JobStatusSelect({ jobId, currentStatus }: JobStatusSelectProps) {
   const t = useTranslations('admin.common')
+  const tc = useTranslations('common')
   const router = useRouter()
   const [loading, setLoading] = useState(false)
 
@@ -51,7 +52,7 @@ export function JobStatusSelect({ jobId, currentStatus }: JobStatusSelectProps) 
       <SelectContent>
         {STATUSES.map((s) => (
           <SelectItem key={s} value={s} className="text-xs">
-            {s}
+            {tc(`jobStatus.${s}`)}
           </SelectItem>
         ))}
       </SelectContent>

@@ -32,6 +32,8 @@ const SELECT_CLASS =
 export function CreateJobButton({ orgs }: { orgs: OrgOption[] }) {
   const router = useRouter()
   const t = useTranslations('admin')
+  const th = useTranslations('homePage')
+  const tj = useTranslations('employer.newJob')
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -156,9 +158,9 @@ export function CreateJobButton({ orgs }: { orgs: OrgOption[] }) {
                   value={form.workMode}
                   onChange={(e) => update('workMode', e.target.value)}
                 >
-                  <option value="ONSITE">ONSITE</option>
-                  <option value="HYBRID">HYBRID</option>
-                  <option value="REMOTE">REMOTE</option>
+                  <option value="ONSITE">{th('workModes.ONSITE')}</option>
+                  <option value="HYBRID">{th('workModes.HYBRID')}</option>
+                  <option value="REMOTE">{th('workModes.REMOTE')}</option>
                 </select>
               </div>
               <div className="grid gap-2">
@@ -169,11 +171,11 @@ export function CreateJobButton({ orgs }: { orgs: OrgOption[] }) {
                   value={form.type}
                   onChange={(e) => update('type', e.target.value)}
                 >
-                  <option value="FULL_TIME">FULL_TIME</option>
-                  <option value="PART_TIME">PART_TIME</option>
-                  <option value="CONTRACT">CONTRACT</option>
-                  <option value="FREELANCE">FREELANCE</option>
-                  <option value="INTERNSHIP">INTERNSHIP</option>
+                  <option value="FULL_TIME">{th('jobTypes.FULL_TIME')}</option>
+                  <option value="PART_TIME">{th('jobTypes.PART_TIME')}</option>
+                  <option value="CONTRACT">{th('jobTypes.CONTRACT')}</option>
+                  <option value="FREELANCE">{th('jobTypes.FREELANCE')}</option>
+                  <option value="INTERNSHIP">{th('jobTypes.INTERNSHIP')}</option>
                 </select>
               </div>
               <div className="grid gap-2">
@@ -184,11 +186,11 @@ export function CreateJobButton({ orgs }: { orgs: OrgOption[] }) {
                   value={form.seniority}
                   onChange={(e) => update('seniority', e.target.value)}
                 >
-                  <option value="JUNIOR">JUNIOR</option>
-                  <option value="MID">MID</option>
-                  <option value="SENIOR">SENIOR</option>
-                  <option value="LEAD">LEAD</option>
-                  <option value="EXECUTIVE">EXECUTIVE</option>
+                  <option value="JUNIOR">{tj('junior')}</option>
+                  <option value="MID">{tj('mid')}</option>
+                  <option value="SENIOR">{tj('senior')}</option>
+                  <option value="LEAD">{tj('lead')}</option>
+                  <option value="EXECUTIVE">{tj('executive')}</option>
                 </select>
               </div>
             </div>

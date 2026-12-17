@@ -1,6 +1,6 @@
 'use client'
 
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { usePathname, useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import {
@@ -21,6 +21,7 @@ const languages = [
 
 export function LanguageSwitcher() {
   const locale = useLocale()
+  const t = useTranslations('a11y')
   const router = useRouter()
   const pathname = usePathname()
 
@@ -39,22 +40,26 @@ export function LanguageSwitcher() {
           variant="ghost"
           size="sm"
           className="gap-2"
-          aria-label={`Change language, current: ${currentLang?.name}`}
+          aria-label={t('changeLanguage', { language: currentLang?.name ?? locale })}
         >
           <Globe className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden sm:inline" aria-hidden="true">{currentLang?.flag}</span>
+          <span className="hidden sm:inline" aria-hidden="true">
+            {currentLang?.flag}
+          </span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" aria-label="Language options">
+      <DropdownMenuContent align="end" aria-label={t('languageOptions')}>
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
             onClick={() => switchLanguage(lang.code)}
             className="cursor-pointer"
             role="menuitem"
-            aria-label={`Switch to ${lang.name}`}
+            aria-label={t('switchTo', { language: lang.name })}
           >
-            <span className="mr-2" aria-hidden="true">{lang.flag}</span>
+            <span className="mr-2" aria-hidden="true">
+              {lang.flag}
+            </span>
             {lang.name}
           </DropdownMenuItem>
         ))}

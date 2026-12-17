@@ -15,7 +15,7 @@
     "login": "Prihlásiť sa",
     "signup": "Registrovať sa",
     "loading": "Načítavam...",
-    "dashboard": "Dashboard",
+    "dashboard": "Prehľad",
     "profile": "Profil",
     "logout": "Odhlásiť sa",
     "siteHeader": "Hlavička stránky",
@@ -100,7 +100,7 @@
     "login": {
       "title": "Vitajte späť",
       "subtitle": "Prihláste sa do svojho účtu",
-      "email": "Email",
+      "email": "E-mail",
       "password": "Heslo",
       "rememberMe": "Zapamätať si ma",
       "forgotPassword": "Zabudli ste heslo?",
@@ -115,7 +115,7 @@
       "signingIn": "Prihlasovanie...",
       "error": "Prihlásenie zlyhalo"
     },
-    "email": "Email",
+    "email": "E-mail",
     "emailPlaceholder": "vas@email.com",
     "backToLogin": "Späť na prihlásenie",
     "goToLogin": "Prejsť na prihlásenie",
@@ -133,7 +133,9 @@
       "successTitle": "Email odoslaný!",
       "successMessage": "Skontrolujte svoju doručenú poštu a kliknite na odkaz na obnovenie hesla.",
       "resendEmail": "Odoslať znova",
-      "checkSpam": "Ak email nevidíte, skontrolujte priečinok so spamom."
+      "checkSpam": "Ak email nevidíte, skontrolujte priečinok so spamom.",
+      "sentToast": "E-mail na obnovenie hesla bol odoslaný",
+      "sendFailed": "E-mail na obnovenie hesla sa nepodarilo odoslať"
     },
     "resetPassword": {
       "title": "Obnoviť heslo",
@@ -144,7 +146,10 @@
       "successMessage": "Vaše heslo bolo úspešne zmenené. Môžete sa prihlásiť.",
       "invalidLink": "Neplatný alebo vypršaný odkaz",
       "invalidLinkMessage": "Tento odkaz na obnovenie hesla je neplatný alebo vypršal. Požiadajte o nový.",
-      "requestNewLink": "Požiadať o nový odkaz"
+      "requestNewLink": "Požiadať o nový odkaz",
+      "resetFailed": "Heslo sa nepodarilo obnoviť",
+      "successToast": "Heslo bolo obnovené",
+      "passwordComplexity": "Heslo musí obsahovať veľké písmeno, malé písmeno, číslicu a špeciálny znak"
     },
     "passwordRequirements": {
       "title": "Heslo musí obsahovať:",
@@ -158,7 +163,7 @@
       "title": "Vytvorte si účet",
       "subtitle": "Začnite s JobSphere ešte dnes",
       "name": "Celé meno",
-      "email": "Email",
+      "email": "E-mail",
       "password": "Heslo",
       "confirmPassword": "Potvrdiť heslo",
       "terms": "Súhlasím s Podmienkami a Ochranou súkromia",
@@ -204,7 +209,7 @@
     "legal": "Právne",
     "privacy": "Ochrana súkromia",
     "terms": "Podmienky používania",
-    "gdpr": "GDPR Compliance",
+    "gdpr": "Súlad s GDPR",
     "allRightsReserved": "Všetky práva vyhradené."
   },
   "page": {
@@ -219,7 +224,7 @@
     "viewAll": "Zobraziť všetky ponuky",
     "viewDetails": "Zobraziť detail",
     "remote": "Na diaľku",
-    "hybrid": "Hybrid",
+    "hybrid": "Hybridne",
     "onsite": "V kancelárii",
     "fullTime": "Plný úväzok",
     "partTime": "Čiastočný úväzok",
@@ -229,7 +234,7 @@
     "searchPlaceholder": "Hľadať podľa pozície, firmy alebo lokality...",
     "workMode": "Pracovný režim",
     "jobType": "Typ úväzku",
-    "seniority": "Seniority",
+    "seniority": "Seniorita",
     "seniorityLevel": "Úroveň seniorita",
     "perMonth": "mesiac",
     "upTo": "až",
@@ -266,7 +271,16 @@
     "shareJob": "Pozri si túto pracovnú ponuku",
     "jobOffer": "Pracovná ponuka",
     "shareJobLabel": "Zdieľať prácu",
-    "copyLink": "Kopírovať odkaz"
+    "copyLink": "Kopírovať odkaz",
+    "pagination": {
+      "label": "Stránkovanie ponúk",
+      "previousPage": "Predchádzajúca strana",
+      "nextPage": "Ďalšia strana",
+      "prev": "Späť",
+      "next": "Ďalej"
+    },
+    "loadError": "Ponuky sa nepodarilo načítať",
+    "recommendedError": "Odporúčania sa nepodarilo načítať"
   },
   "dashboard": {
     "welcome": "Vitajte späť, {name}!",
@@ -323,10 +337,34 @@
     "emailSendFailed": "Nepodarilo sa odoslať email",
     "noteRequired": "Poznámka nesmie byť prázdna",
     "noteAdded": "Poznámka bola úspešne pridaná",
-    "noteAddFailed": "Nepodarilo sa pridať poznámku"
+    "noteAddFailed": "Nepodarilo sa pridať poznámku",
+    "actions": {
+      "title": "Akcie",
+      "startScreening": "Začať posudzovanie",
+      "moveToInterview": "Posunúť na pohovor",
+      "hire": "Prijať kandidáta",
+      "reject": "Zamietnuť",
+      "scheduleVideo": "Naplánovať videopohovor",
+      "scheduleOnsite": "Naplánovať osobný pohovor",
+      "sendEmail": "Poslať e-mail",
+      "addNote": "Pridať poznámku",
+      "emailDialogTitle": "Poslať e-mail kandidátovi",
+      "emailDialogDescription": "Napíšte e-mail, ktorý chcete odoslať",
+      "subject": "Predmet",
+      "subjectPlaceholder": "Predmet e-mailu",
+      "message": "Správa",
+      "messagePlaceholder": "Text e-mailu…",
+      "cancel": "Zrušiť",
+      "send": "Odoslať",
+      "noteDialogTitle": "Pridať poznámku",
+      "noteDialogDescription": "Interná poznámka k tomuto kandidátovi",
+      "note": "Poznámka",
+      "notePlaceholder": "Napíšte poznámku…",
+      "add": "Pridať"
+    }
   },
   "employer": {
-    "dashboard": "ATS Dashboard",
+    "dashboard": "Prehľad ATS",
     "manage": "Spravujte vaše pracovné ponuky a kandidátov",
     "newPosition": "Nová pozícia",
     "activePositions": "Aktívne pozície",
@@ -362,7 +400,24 @@
       "title": "Upraviť pozíciu",
       "subtitle": "Aktualizujte detaily pracovnej ponuky",
       "save": "Uložiť zmeny",
-      "saving": "Ukladám..."
+      "saving": "Ukladám...",
+      "notFound": "Pozícia sa nenašla",
+      "loadFailed": "Pozíciu sa nepodarilo načítať",
+      "updateFailed": "Pozíciu sa nepodarilo uložiť",
+      "updated": "Pozícia bola aktualizovaná",
+      "statusFailed": "Stav sa nepodarilo zmeniť",
+      "confirmClose": "Naozaj chcete uzavrieť túto ponuku? Túto akciu nie je možné vrátiť späť.",
+      "closeFailed": "Pozíciu sa nepodarilo uzavrieť",
+      "closed": "Pozícia bola uzavretá",
+      "loading": "Načítavam detaily pozície…",
+      "statusActions": {
+        "resume": "Obnoviť",
+        "publish": "Zverejniť",
+        "pause": "Pozastaviť",
+        "backToDraft": "Vrátiť do konceptu"
+      },
+      "closing": "Uzatváram…",
+      "closeJob": "Uzavrieť pozíciu"
     },
     "newJob": {
       "title": "Vytvoriť novú pozíciu",
@@ -375,14 +430,14 @@
       "fullTime": "Plný úväzok",
       "partTime": "Čiastočný úväzok",
       "contract": "Kontrakt",
-      "freelance": "Freelance",
+      "freelance": "Živnosť / freelance",
       "internship": "Stáž",
       "seniorityLevel": "Úroveň seniority",
       "junior": "Junior",
       "mid": "Stredná úroveň",
       "senior": "Senior",
-      "lead": "Lead",
-      "executive": "Executive",
+      "lead": "Vedúci tímu",
+      "executive": "Vrcholový manažment",
       "department": "Oddelenie",
       "departmentPlaceholder": "napr. IT, Marketing",
       "locationWorkMode": "Lokalita a pracovný režim",
@@ -416,7 +471,7 @@
       "jobPostedSuccess": "Ponuka bola úspešne publikovaná!",
       "assignRecruiter": "Priradiť recruitera",
       "assignRecruiterDesc": "Voliteľne priraďte sub-HR recruitera, ktorý bude spravovať túto ponuku",
-      "recruiter": "Recruiter",
+      "recruiter": "Náborár",
       "recruiterPlaceholder": "Vyberte člena tímu",
       "unassigned": "Nepriradené",
       "media": "Médiá inzerátu",
@@ -441,7 +496,10 @@
       "selectAssessment": "Test",
       "selectAssessmentPlaceholder": "Vyberte test",
       "noAssessments": "Nenašli sa žiadne testy. Najprv vytvorte test v sekcii Testy.",
-      "draft": "koncept"
+      "draft": "koncept",
+      "adPreviewAlt": "Náhľad obrázka inzerátu",
+      "uploadFailed": "Nahrávanie zlyhalo",
+      "createFailed": "Pozíciu sa nepodarilo vytvoriť"
     },
     "edit": "Upraviť",
     "detail": "Detail",
@@ -467,7 +525,7 @@
       "metaDescription": "Zobraziť detaily uchádzača, životopis a históriu prihlášky.",
       "back": "Späť na kandidátov",
       "salaryPerMonth": "{range} € / mesiac",
-      "parsedCv": "Parsed CV (AI)",
+      "parsedCv": "Spracovaný životopis (AI)",
       "parsedCvDesc": "Dáta extrahované z životopisu",
       "parsedCvEmpty": "AI parsing CV ešte nebol spustený alebo zlyhal",
       "summary": "Súhrn",
@@ -502,12 +560,15 @@
       "statTotal": "Celkovo",
       "statNew": "Nové",
       "statInProgress": "V procese",
-      "statInterview": "Interview",
+      "statInterview": "Pohovor",
       "prev": "Predošlá",
-      "next": "Ďalšia"
+      "next": "Ďalšia",
+      "paginationLabel": "Stránkovanie uchádzačov",
+      "previousPage": "Predchádzajúca strana",
+      "nextPage": "Ďalšia strana"
     },
     "pipeline": {
-      "title": "Pipeline",
+      "title": "Náborový proces",
       "metaDescription": "Kanban board prehľad kandidátov.",
       "subtitle": "Presúvajte kandidátov medzi fázami"
     },
@@ -601,15 +662,15 @@
       "reject": "Odmietnuť",
       "rejectConfirmTitle": "Potvrdiť odmietnutie",
       "rejectConfirmDescription": "Naozaj odmietnuť {count} kandidátov? Táto akcia zmení ich stage na Odmietnutý.",
-      "email": "Email",
-      "exportCsv": "Export CSV",
+      "email": "E-mail",
+      "exportCsv": "Exportovať CSV",
       "moveFailed": "Nepodarilo sa presunúť prihlášky",
       "movedSuccess": "Presunutých {count}",
       "rejectFailed": "Nepodarilo sa odmietnuť prihlášky",
       "rejectedSuccess": "Odmietnutých {count}",
       "exportSuccess": "Exportovaných {count} záznamov",
       "csvName": "Meno",
-      "csvEmail": "Email",
+      "csvEmail": "E-mail",
       "csvPosition": "Pozícia",
       "csvStage": "Fáza",
       "csvAppliedAt": "Dátum prihlásenia",
@@ -626,7 +687,9 @@
       "requiredFields": "Predmet a telo správy sú povinné",
       "sendFailed": "Nepodarilo sa odoslať emaily",
       "partialSuccess": "Odoslaných {sent}, zlyhaných {failed}",
-      "sendSuccess": "Odoslaných {count} emailov"
+      "sendSuccess": "Odoslaných {count} emailov",
+      "templateLabel": "Šablóna",
+      "noTemplate": "Bez šablóny"
     },
     "interviewDialog": {
       "title": "Naplánovať pohovor",
@@ -687,7 +750,9 @@
       "filter": "Filtrovať",
       "sortDateDesc": "Najnovšie",
       "sortDateAsc": "Najstaršie",
-      "sortScoreDesc": "Najvyššie skóre"
+      "sortScoreDesc": "Najvyššie skóre",
+      "searchPlaceholder": "Meno alebo e-mail",
+      "searchLabel": "Hľadať kandidáta"
     },
     "summaryCard": {
       "matchBadge": "{score}% zhoda",
@@ -721,7 +786,25 @@
       "inviteCount": "{count, plural, =0 {zatiaľ neodoslaný} one {# pozvánka} few {# pozvánky} other {# pozvánok}}",
       "duration": "{minutes} min"
     },
-    "careerPageTab": "Kariérna stránka"
+    "careerPageTab": "Kariérna stránka",
+    "settingsTabs": {
+      "profile": "Profil firmy",
+      "team": "Členovia tímu",
+      "billing": "Fakturácia",
+      "notifications": "Notifikácie"
+    },
+    "quickLinks": {
+      "tasks": "Úlohy a pripomienky",
+      "analytics": "Štatistiky náboru",
+      "sequences": "E-mailové sekvencie",
+      "assessments": "Testy zručností"
+    },
+    "exportCsv": {
+      "success": "Export dokončený",
+      "failed": "Export zlyhal. Skúste to znova.",
+      "exporting": "Exportujem…",
+      "button": "Exportovať CSV"
+    }
   },
   "common": {
     "cancel": "Zrušiť",
@@ -742,6 +825,12 @@
       "retry": "Skúsiť znova",
       "reload": "Obnoviť stránku",
       "inline": "Túto sekciu sa nepodarilo načítať"
+    },
+    "jobStatus": {
+      "DRAFT": "Koncept",
+      "PUBLISHED": "Zverejnená",
+      "PAUSED": "Pozastavená",
+      "CLOSED": "Uzavretá"
     }
   },
   "forEmployers": {
@@ -755,7 +844,7 @@
       "stats": {
         "candidates": "234 aktívnych kandidátov",
         "today": "Dnes pribudlo +12",
-        "aiMatch": "92% AI match score",
+        "aiMatch": "92 % zhoda podľa AI",
         "position": "Senior React Developer",
         "avgTime": "3.2 dni priemerný čas",
         "process": "Od prihlášky po interview"
@@ -771,7 +860,7 @@
         "description": "Prístup k tisíckam kvalifikovaných profesionálov hľadajúcich nové príležitosti."
       },
       "aiMatching": {
-        "title": "AI-Powered Matching",
+        "title": "Párovanie pomocou AI",
         "description": "Naša AI technológia automaticky vyhodnotí a priradí najlepších kandidátov k vašim pozíciám."
       },
       "fastRecruitment": {
@@ -809,7 +898,7 @@
       "starter": {
         "name": "Starter",
         "description": "Pre malé tímy",
-        "price": "Free",
+        "price": "Zadarmo",
         "cta": "Začať zadarmo"
       },
       "pro": {
@@ -867,7 +956,7 @@
       },
       "enterprise": {
         "name": "Enterprise",
-        "price": "Custom",
+        "price": "Na mieru",
         "description": "Pre veľké organizácie",
         "features": {
           "unlimitedPositions": "Neobmedzené pozície",
@@ -877,8 +966,8 @@
           "customIntegrations": "Custom integrácie",
           "apiAccess": "Advanced API prístup",
           "whiteLabel": "White-label riešenie",
-          "sla": "SLA 99.9%",
-          "customReporting": "Custom reporting"
+          "sla": "SLA 99,9 %",
+          "customReporting": "Reporty na mieru"
         },
         "cta": "Kontaktovať predaj"
       }
@@ -892,7 +981,7 @@
         "multilingual": "Multilingválna podpora (5 jazykov)",
         "mobileApp": "Mobilná aplikácia",
         "cvStorage": "Bezpečné úložisko CV",
-        "gdpr": "GDPR compliance",
+        "gdpr": "Súlad s GDPR",
         "database": "Kandidátska databáza",
         "support247": "24/7 technická podpora"
       }
@@ -921,7 +1010,8 @@
       "subtitle": "Pripojte sa k stovkám spoločností, ktoré nám dôverujú",
       "startFree": "Začať zadarmo",
       "login": "Prihlásiť sa"
-    }
+    },
+    "checkoutFailed": "Platbu sa nepodarilo spustiť"
   },
   "createCV": {
     "title": "Vytvorte si profesionálne CV",
@@ -930,7 +1020,7 @@
       "personalInfo": {
         "title": "Osobné údaje",
         "fullName": "Celé meno",
-        "email": "Email",
+        "email": "E-mail",
         "phone": "Telefón",
         "location": "Lokalita",
         "linkedin": "LinkedIn profil",
@@ -943,7 +1033,8 @@
         "position": "Pozícia",
         "period": "Obdobie",
         "description": "Popis",
-        "current": "Pracujem tu momentálne"
+        "current": "Pracujem tu momentálne",
+        "present": "Súčasnosť"
       },
       "education": {
         "title": "Vzdelanie",
@@ -957,20 +1048,32 @@
         "title": "Zručnosti",
         "add": "Pridať zručnosť",
         "skill": "Zručnosť",
-        "level": "Úroveň"
+        "level": "Úroveň",
+        "levelPlaceholder": "Začiatočník, Pokročilý, Expert",
+        "defaultLevel": "Pokročilý"
       },
       "languages": {
         "title": "Jazyky",
         "add": "Pridať jazyk",
         "language": "Jazyk",
-        "proficiency": "Úroveň"
+        "proficiency": "Úroveň",
+        "proficiencyPlaceholder": "Materinský, plynulo, stredne pokročilý, základy"
+      },
+      "interests": {
+        "title": "Záujmy a záľuby",
+        "add": "Pridať",
+        "empty": "Napr. turistika, čítanie, futbal… (oddelené od profesijných zručností)",
+        "placeholder": "Záujem / záľuba"
       }
     },
     "actions": {
       "generate": "Generovať CV s AI",
       "preview": "Náhľad",
       "download": "Stiahnuť PDF",
-      "save": "Uložiť koncept"
+      "save": "Uložiť koncept",
+      "saved": "✓ Uložené",
+      "downloading": "Sťahujem…",
+      "close": "Zavrieť"
     },
     "aiHelper": {
       "title": "AI Asistent",
@@ -1011,6 +1114,37 @@
         "try_docx": "Skúste DOCX formát namiesto PDF, alebo vyplňte formulár manuálne",
         "manual_fill": "Vyplňte prosím formulár manuálne"
       }
+    },
+    "photo": {
+      "invalidType": "Nepodporovaný formát. Použite JPG, PNG alebo WEBP.",
+      "tooLarge": "Fotka je príliš veľká (max. 5 MB).",
+      "uploadFailed": "Nahratie fotky zlyhalo. Skúste to znova.",
+      "alt": "Profilová fotka",
+      "uploading": "Nahrávam…",
+      "change": "Zmeniť fotku",
+      "upload": "Nahrať fotku",
+      "remove": "Odstrániť",
+      "hint": "JPG, PNG alebo WEBP · max. 5 MB"
+    },
+    "profile": {
+      "loginRequired": "Ak chcete životopis uložiť do profilu, prihláste sa.",
+      "saveFailed": "Uloženie do profilu zlyhalo.",
+      "saved": "✓ Uložené do vášho profilu",
+      "saveFailedRetry": "Uloženie do profilu zlyhalo. Skúste to znova.",
+      "saving": "Ukladám…",
+      "save": "Uložiť do profilu",
+      "login": "Prihlásiť sa",
+      "viewMyCvs": "Zobraziť moje CV"
+    },
+    "tips": {
+      "title": "Tipy",
+      "actionVerbs": "Na opis skúseností používajte akčné slovesá",
+      "quantify": "Úspechy vyjadrite číslami",
+      "concise": "Buďte struční – max. 2 strany",
+      "tailor": "Prispôsobte životopis každej pozícii"
+    },
+    "preview": {
+      "namePlaceholder": "Vaše meno"
     }
   },
   "apply": {
@@ -1060,7 +1194,9 @@
     "tips": "Tipy pre prihlášku",
     "tip1": "Prispôsobte motivačný list konkrétnej pozícii",
     "tip2": "Zdôraznite relevantné skúsenosti a zručnosti",
-    "tip3": "Skontrolujte pravopis a gramatiku"
+    "tip3": "Skontrolujte pravopis a gramatiku",
+    "cvNotAttached": "Prihláška bola odoslaná, ale životopis sa nepodarilo priložiť",
+    "cvNotAttachedDescription": "Životopis nájdete v prehľade („Moje CV“) a môžete ho priložiť znova."
   },
   "postJob": {
     "title": "Pridať ponuku",
@@ -1110,7 +1246,8 @@
     "actions": {
       "preview": "Náhľad",
       "publish": "Zverejniť ponuku",
-      "saveDraft": "Uložiť ako koncept"
+      "saveDraft": "Uložiť ako koncept",
+      "publishing": "Zverejňujem…"
     },
     "aiHelper": {
       "title": "AI Asistent",
@@ -1122,7 +1259,8 @@
       "successDescription": "Vaša pracovná ponuka bola úspešne publikovaná.",
       "errorTitle": "Chyba",
       "draftSavedTitle": "Koncept uložený",
-      "draftSavedDescription": "Váš koncept pracovnej ponuky bol uložený lokálne."
+      "draftSavedDescription": "Váš koncept pracovnej ponuky bol uložený lokálne.",
+      "errorDescription": "Ponuku sa nepodarilo zverejniť"
     }
   },
   "errorPage": {
@@ -1153,7 +1291,7 @@
   },
   "contact": {
     "title": "Kontakt",
-    "intro": "Pre otázky, support alebo obchodný kontakt nás kontaktujte na nižšie uvedených adresách.",
+    "intro": "S otázkami, žiadosťou o podporu alebo obchodnou ponukou sa na nás obráťte na adresách uvedených nižšie.",
     "general": "Všeobecné otázky",
     "privacy": "Ochrana súkromia",
     "gdprDpo": "GDPR / DPO"
@@ -1162,7 +1300,16 @@
     "topJobs": "Top pozície podľa prihlášok",
     "jobTitle": "Názov pozície",
     "applications": "Prihlášky",
-    "noApplications": "Zatiaľ žiadne prihlášky"
+    "noApplications": "Zatiaľ žiadne prihlášky",
+    "applicationsByStage": "Prihlášky podľa fázy",
+    "views": "Zobrazenia",
+    "stats": {
+      "total": "Prihlášky spolu",
+      "new": "Nové",
+      "screening": "Posudzovanie",
+      "interview": "Pohovor",
+      "hired": "Prijatí"
+    }
   },
   "pageMetadata": {
     "home": {
@@ -1190,7 +1337,7 @@
       "description": "AI ATS systém na rýchlejšie nájdenie a prijatie najlepších kandidátov."
     },
     "dashboard": {
-      "title": "Dashboard",
+      "title": "Prehľad",
       "description": "Spravujte svoje žiadosti o prácu a profil."
     },
     "employer": {
@@ -1327,7 +1474,7 @@
       "description": "Nájdite freelancerov a ich služby — grafika, web, marketing a ďalšie."
     },
     "gdpr": {
-      "title": "GDPR Compliance",
+      "title": "Súlad s GDPR",
       "description": "GDPR compliance a Vaše práva dotknutej osoby."
     },
     "gigs": {
@@ -1413,7 +1560,7 @@
       }
     },
     "gdpr": {
-      "title": "GDPR Compliance",
+      "title": "Súlad s GDPR",
       "intro": "JobSphere spracúva osobné údaje v súlade s Nariadením (EÚ) 2016/679 (GDPR) a zákonom č. 18/2018 Z. z.",
       "controller": {
         "heading": "Prevádzkovateľ",
@@ -1442,7 +1589,7 @@
     },
     "interview": {
       "heading": "Príprava na pohovor",
-      "body": "Zistite si informácie o firme, pripravte si konkrétne príklady svojich úspechov (metóda STAR — Situation, Task, Action, Result) a 3-5 otázok, ktoré chcete pohovorovi položiť. Otestujte si techniku pred online pohovorom."
+      "body": "Zistite si informácie o firme, pripravte si konkrétne príklady svojich úspechov (metóda STAR — Situation, Task, Action, Result) a 3 – 5 otázok, ktoré chcete na pohovore položiť. Pred online pohovorom si otestujte techniku."
     },
     "negotiation": {
       "heading": "Vyjednávanie platu",
@@ -1450,36 +1597,36 @@
     }
   },
   "featuresPage": {
-    "title": "ATS Funkcie",
-    "intro": "JobSphere je kompletný AI-powered Applicant Tracking System pre moderné HR tímy. Tu je prehľad hlavných funkcií.",
+    "title": "Funkcie ATS",
+    "intro": "JobSphere je kompletný systém na riadenie náboru (ATS) s umelou inteligenciou pre moderné HR tímy. Tu je prehľad hlavných funkcií.",
     "ai": {
-      "heading": "AI matching",
-      "body": "Claude AI od Anthropic vyhodnocuje skill match medzi kandidátom a pozíciou vrátane skúseností, vzdelania a soft skills."
+      "heading": "Párovanie pomocou AI",
+      "body": "Claude AI od spoločnosti Anthropic vyhodnocuje zhodu zručností kandidáta s pozíciou vrátane skúseností, vzdelania a mäkkých zručností."
     },
     "parsing": {
-      "heading": "CV parsing",
-      "body": "Automatická extrakcia meno, kontakt, skills, experience a vzdelanie z PDF a DOCX. Fallback OCR pre skenované dokumenty."
+      "heading": "Spracovanie životopisov",
+      "body": "Automatické získanie mena, kontaktov, zručností, praxe a vzdelania zo súborov PDF a DOCX. Pri naskenovaných dokumentoch sa použije OCR."
     },
     "pipeline": {
-      "heading": "Pipeline kanban",
-      "body": "Vizuálny board so 7 stagmi (Nové, Posudzovanie, Pohovor, Ponuka, Prijatý, Odmietnutý). Drag-drop presun kandidátov."
+      "heading": "Kanban náborového procesu",
+      "body": "Prehľadná tabuľa so 7 fázami (Nové, Posudzovanie, Pohovor, Ponuka, Prijatý, Odmietnutý). Kandidátov presúvate potiahnutím myšou."
     },
     "analytics": {
-      "heading": "Recruitment analytics",
-      "body": "Time-to-hire, conversion funnel, source effectiveness, top jobs. Real-time dashboard pre HR manažérov."
+      "heading": "Analytika náboru",
+      "body": "Čas do prijatia, konverzný lievik, účinnosť zdrojov, najúspešnejšie pozície. Prehľad v reálnom čase pre HR manažérov."
     },
     "email": {
-      "heading": "Email sekvencie",
-      "body": "Automatizované drip kampane s podmienkami (stage change, opened, replied). Personalizácia per kandidát."
+      "heading": "E-mailové sekvencie",
+      "body": "Automatizované e-mailové kampane s podmienkami (zmena fázy, otvorenie, odpoveď). Personalizácia pre každého kandidáta."
     },
     "assessments": {
-      "heading": "Skills assessments",
-      "body": "Online testy zručností s automatickým hodnotením. Štandardizované batérie pre tech, sales, marketing."
+      "heading": "Testy zručností",
+      "body": "Online testy zručností s automatickým hodnotením. Štandardizované sady pre IT, obchod a marketing."
     }
   },
   "about": {
     "title": "O nás",
-    "intro": "JobSphere je AI-powered Applicant Tracking System postavený pre moderné HR tímy v strednej Európe.",
+    "intro": "JobSphere je systém na riadenie náboru (ATS) s umelou inteligenciou, vytvorený pre moderné HR tímy v strednej Európe.",
     "mission": {
       "heading": "Naša misia",
       "body": "Robíme nábor rýchlejším, férovejším a transparentnejším. AI eliminuje opakujúce sa úkony, takže HR sa môže venovať tomu najdôležitejšiemu — ľuďom."
@@ -1514,24 +1661,24 @@
   },
   "admin": {
     "nav": {
-      "panelTitle": "Admin Panel",
-      "dashboard": "Dashboard",
+      "panelTitle": "Administrácia",
+      "dashboard": "Prehľad",
       "users": "Používatelia",
       "organizations": "Organizácie",
       "jobs": "Joby",
       "subscriptions": "Predplatné",
       "gdpr": "GDPR žiadosti",
-      "audit": "Audit log",
+      "audit": "Auditný záznam",
       "settings": "Nastavenia",
       "logout": "Odhlásiť sa"
     },
     "common": {
       "id": "ID",
       "ip": "IP",
-      "email": "Email",
+      "email": "E-mail",
       "slug": "Slug",
       "role": "Rola",
-      "status": "Status",
+      "status": "Stav",
       "state": "Stav",
       "date": "Dátum",
       "plan": "Plán",
@@ -1560,7 +1707,7 @@
       "pageOf": "Strana {page} z {totalPages}"
     },
     "dashboard": {
-      "title": "Dashboard",
+      "title": "Prehľad",
       "subtitle": "Prehľad systémových štatistík a posledných aktivít",
       "stats": {
         "users": "Celkom používateľov",
@@ -1641,7 +1788,7 @@
       "empty": "Žiadne organizácie",
       "table": {
         "name": "Názov",
-        "industry": "Industry",
+        "industry": "Odvetvie",
         "members": "Členovia",
         "jobs": "Joby",
         "subscriptions": "Predplatné"
@@ -1711,7 +1858,7 @@
       "subtitle": "Systémové nastavenia a feature flags",
       "systemSettings": "Systémové nastavenia",
       "noSettings": "Žiadne nastavenia",
-      "featureFlags": "Feature Flags",
+      "featureFlags": "Prepínače funkcií",
       "noFlags": "Žiadne feature flags",
       "editTitle": "Upraviť nastavenie",
       "key": "Kľúč",
@@ -1860,14 +2007,24 @@
     "yourAnswer": "Vaša odpoveď:",
     "option": "Možnosť {n}",
     "feedback": "Spätná väzba:",
-    "details": "Podrobnosti"
+    "details": "Podrobnosti",
+    "page": {
+      "notFound": "Test sa nenašiel",
+      "noPermission": "Nemáte oprávnenie zobraziť výsledky tohto testu.",
+      "back": "Späť na testy",
+      "defaultDescription": "Prezrite si a analyzujte výsledky testu",
+      "duration": "Trvanie: {minutes} min",
+      "passingScore": "Hranica úspešnosti: {score} %",
+      "sections": "{count, plural, one {# sekcia} few {# sekcie} other {# sekcií}}",
+      "questions": "{count, plural, one {# otázka} few {# otázky} other {# otázok}}"
+    }
   },
   "settingsTabs": {
     "roles": {
       "ORG_ADMIN": "Administrátor",
-      "RECRUITER": "Recruiter",
+      "RECRUITER": "Náborár",
       "SUB_HR": "Sub-HR",
-      "HIRING_MANAGER": "Hiring Manager",
+      "HIRING_MANAGER": "Náborový manažér",
       "AGENCY": "Agentúra"
     },
     "team": {
@@ -2064,7 +2221,7 @@
   "teamMembers": {
     "roles": {
       "ORG_ADMIN": "Administrátor organizácie",
-      "RECRUITER": "Recruiter",
+      "RECRUITER": "Náborár",
       "SUB_HR": "Sub-HR",
       "HIRING_MANAGER": "Náborový manažér",
       "AGENCY": "Agentúra"
@@ -2175,7 +2332,7 @@
   "applicationDetail": {
     "stageNew": "Nová",
     "stageScreening": "Preveruje sa",
-    "stageInterview": "Interview",
+    "stageInterview": "Pohovor",
     "stageHired": "Prijaté",
     "stageRejected": "Zamietnuté",
     "errorTitle": "Chyba",
@@ -2183,8 +2340,8 @@
     "backToDashboard": "Späť na dashboard",
     "salaryFrom": "Od {amount} €",
     "salaryTo": "Do {amount} €",
-    "remote": "Remote",
-    "hybrid": "Hybrid",
+    "remote": "Na diaľku",
+    "hybrid": "Hybridne",
     "appliedOn": "Prihlásené {date}",
     "coverLetter": "Motivačný list",
     "timelineTitle": "Časová os prihlášky",
@@ -2215,7 +2372,8 @@
     "step1": "Text z vášho CV extrahujeme pomocou pokročilého OCR",
     "step2": "Claude AI spracuje vaše skúsenosti, vzdelanie a zručnosti",
     "step3": "Získané informácie môžete skontrolovať a upraviť",
-    "step4": "Vaše CV bude porovnané s relevantnými ponukami práce"
+    "step4": "Vaše CV bude porovnané s relevantnými ponukami práce",
+    "parseFailed": "Životopis sa nepodarilo spracovať"
   },
   "profilePage": {
     "backToDashboard": "Späť na dashboard",
@@ -2225,7 +2383,7 @@
     "personalInfoDesc": "Vaše základné údaje",
     "firstName": "Krstné meno",
     "lastName": "Priezvisko",
-    "email": "Email",
+    "email": "E-mail",
     "phone": "Telefón",
     "location": "Lokalita",
     "saving": "Ukladá sa...",
@@ -2244,14 +2402,14 @@
     "minSalary": "Minimálny plat (€/mesiac)",
     "maxSalary": "Maximálny plat (€/mesiac)",
     "workMode": "Preferovaný pracovný režim",
-    "remote": "Remote",
-    "hybrid": "Hybrid",
+    "remote": "Na diaľku",
+    "hybrid": "Hybridne",
     "onsite": "Na mieste",
     "skills": "Kľúčové zručnosti (oddelené čiarkou)",
     "savePrefs": "Uložiť preferencie"
   },
   "adminAudit": {
-    "title": "Audit log",
+    "title": "Auditný záznam",
     "intro": "Posledných {count} záznamov za {days} dní. Zoznam nie je stránkovaný — staršie záznamy sú v databáze, len sa sem nezmestia.",
     "all": "Všetko",
     "recordCount": "{count} záznamov",
@@ -2289,7 +2447,7 @@
     "applicationsOverTime": "Prihlášky v čase",
     "conversionFunnel": "Konverzný lievik",
     "stageApplied": "Prihlásení",
-    "stageScreening": "Screening",
+    "stageScreening": "Posudzovanie",
     "stageInterview": "Pohovor",
     "stageHired": "Prijatí"
   },
@@ -2299,8 +2457,8 @@
     "loadFailed": "Načítanie skóre zhody zlyhalo",
     "retry": "Skúsiť znova",
     "noPositions": "Žiadne otvorené pozície na porovnanie",
-    "remote": "Remote",
-    "hybrid": "Hybrid",
+    "remote": "Na diaľku",
+    "hybrid": "Hybridne",
     "onsite": "Na mieste",
     "matchPercent": "Zhoda {percent} %",
     "bm25": "BM25 (kľúčové slová)",
@@ -3287,7 +3445,7 @@
       }
     },
     "audit": {
-      "title": "Audit log",
+      "title": "Auditný záznam",
       "intro": "História zmien a akcií na platforme.",
       "exportCsv": "Exportovať CSV",
       "exportNote": "Export obsahuje najviac {limit} riadkov, bez user-agent.",
@@ -3870,7 +4028,7 @@
       "FULL_TIME": "Plný úväzok",
       "PART_TIME": "Skrátený úväzok",
       "CONTRACT": "Na zmluvu / živnosť",
-      "FREELANCE": "Freelance",
+      "FREELANCE": "Živnosť / freelance",
       "INTERNSHIP": "Stáž"
     },
     "stats": {
@@ -4189,8 +4347,8 @@
       "importDrafts": "Importovať ako koncepty ({count})",
       "importPublish": "Importovať a zverejniť ({count})",
       "openImport": "Importovať inzeráty",
-      "exportCsv": "Export CSV",
-      "exportXml": "Export XML"
+      "exportCsv": "Exportovať CSV",
+      "exportXml": "Exportovať XML"
     },
     "result": {
       "summary": "Hotovo: {created} nových, {updated} aktualizovaných inzerátov.",
@@ -4254,7 +4412,7 @@
       "ORG_ADMIN": "Hlavný náborár",
       "RECRUITER": "Náborár",
       "SUB_HR": "Náborár (sub-HR)",
-      "HIRING_MANAGER": "Hiring manager",
+      "HIRING_MANAGER": "Náborový manažér",
       "AGENCY": "Agentúra"
     },
     "roleDescriptions": {
@@ -4423,5 +4581,258 @@
       "unreadCount": "{count, plural, one {# nová správa} few {# nové správy} other {# nových správ}}",
       "digestFooter": "Zhrnutie posielame najčastejšie v intervale, ktorý ste si zvolili. Zmeníte ho alebo vypnete na stránke Správy."
     }
+  },
+  "academy": {
+    "badge": "JobSphere Akadémia",
+    "heroTitle": "Nájdite si vysnívanú prácu",
+    "heroSubtitle": "Bezplatné vzdelávacie materiály, ktoré vám pomôžu zlepšiť vaše šance na trhu práce. Od písania životopisu až po vyjednávanie o plate.",
+    "statModules": "{count, plural, one {# modul} few {# moduly} other {# modulov}}",
+    "statTime": "~2 hodiny celkovo",
+    "statFree": "Úplne zadarmo",
+    "modulesHeading": "Vzdelávacie moduly",
+    "readingTime": "{minutes} min čítania",
+    "startModule": "Začať modul",
+    "ctaTitle": "Pripravení začať?",
+    "ctaBody": "Vytvorte si účet a sledujte svoj pokrok. Ukladajte si poznámky a vracajte sa k materiálom, kedykoľvek potrebujete.",
+    "ctaSignup": "Vytvoriť účet",
+    "ctaBrowse": "Prehľadať ponuky",
+    "difficulty": {
+      "beginner": "Začiatočník",
+      "intermediate": "Stredne pokročilý",
+      "advanced": "Pokročilý"
+    },
+    "module": {
+      "back": "Späť na Akadémiu",
+      "tips": "Tipy",
+      "warnings": "Pozor",
+      "previous": "Predchádzajúci modul",
+      "next": "Ďalší modul",
+      "findJob": "Nájsť prácu",
+      "contentLanguageNotice": "Celý text tohto modulu je zatiaľ dostupný iba v slovenčine."
+    },
+    "modules": {
+      "cvBasics": {
+        "title": "Ako napísať perfektný životopis",
+        "description": "Naučte sa vytvoriť profesionálny životopis, ktorý zaujme náborárov a prejde cez ATS systémy.",
+        "topics": {
+          "structure": "Štruktúra životopisu",
+          "keywords": "Kľúčové slová",
+          "formatting": "Formátovanie",
+          "mistakes": "Časté chyby"
+        }
+      },
+      "coverLetter": {
+        "title": "Motivačný list, ktorý predáva",
+        "description": "Naučte sa písať motivačné listy, ktoré vás odlíšia od ostatných kandidátov.",
+        "topics": {
+          "personalization": "Personalizácia",
+          "storytelling": "Rozprávanie príbehu",
+          "structure": "Štruktúra",
+          "callToAction": "Výzva na akciu"
+        }
+      },
+      "jobSearch": {
+        "title": "Efektívne hľadanie práce",
+        "description": "Stratégie a techniky pre systematické hľadanie vysnívanej práce.",
+        "topics": {
+          "jobPortals": "Pracovné portály",
+          "networking": "Networking",
+          "directOutreach": "Priame oslovenie",
+          "companyTracking": "Sledovanie firiem"
+        }
+      },
+      "linkedin": {
+        "title": "LinkedIn ako profesionál",
+        "description": "Optimalizujte svoj LinkedIn profil a budujte svoju profesionálnu sieť.",
+        "topics": {
+          "headline": "Titulok a zhrnutie",
+          "recommendations": "Odporúčania",
+          "content": "Obsahový marketing",
+          "networking": "Tipy na networking"
+        }
+      },
+      "interviewPrep": {
+        "title": "Príprava na pohovor",
+        "description": "Komplexný sprievodca prípravou na pracovný pohovor – od prieskumu po oblečenie.",
+        "topics": {
+          "research": "Prieskum firmy",
+          "questions": "Časté otázky",
+          "star": "Metóda STAR",
+          "bodyLanguage": "Reč tela"
+        }
+      },
+      "salaryNegotiation": {
+        "title": "Vyjednávanie o plate",
+        "description": "Naučte sa sebavedome vyjednávať o plate a benefitoch.",
+        "topics": {
+          "research": "Prieskum miezd",
+          "timing": "Načasovanie",
+          "arguments": "Argumentácia",
+          "benefits": "Alternatívne benefity"
+        }
+      },
+      "personalBrand": {
+        "title": "Budovanie osobnej značky",
+        "description": "Vytvorte si silnú profesionálnu značku, ktorá vás odlíši na trhu práce.",
+        "topics": {
+          "online": "Online prítomnosť",
+          "portfolio": "Portfólio",
+          "thoughtLeadership": "Odborná autorita",
+          "consistency": "Konzistentnosť"
+        }
+      },
+      "careerChange": {
+        "title": "Zmena kariéry krok za krokom",
+        "description": "Praktický sprievodca pre tých, ktorí chcú zmeniť odbor alebo profesiu.",
+        "topics": {
+          "selfAssessment": "Sebahodnotenie",
+          "transferable": "Prenositeľné zručnosti",
+          "reskilling": "Rekvalifikácia",
+          "networking": "Networking v novom odbore"
+        }
+      }
+    }
+  },
+  "savedJobs": {
+    "backToDashboard": "Späť na prehľad",
+    "title": "Uložené ponuky",
+    "count": "{count, plural, one {# uložená ponuka} few {# uložené ponuky} other {# uložených ponúk}}",
+    "emptyTitle": "Žiadne uložené ponuky",
+    "emptyBody": "Keď nájdete zaujímavú ponuku, kliknite na srdce a uložte si ju sem na neskôr.",
+    "browseJobs": "Prehľadať ponuky",
+    "salaryUpTo": "Do {amount}",
+    "savedOn": "Uložené {date}",
+    "inactive": "Neaktívna",
+    "apply": "Prihlásiť sa",
+    "viewDetail": "Zobraziť detail",
+    "temporary": "Dočasný úväzok"
+  },
+  "myCvs": {
+    "loginPrompt": "Prihláste sa a zobrazte si svoje životopisy.",
+    "login": "Prihlásiť sa",
+    "title": "Moje CV",
+    "subtitle": "Vaše životopisy uložené v profile",
+    "upload": "Nahrať CV",
+    "create": "Vytvoriť CV",
+    "loadError": "Vaše životopisy sa nepodarilo načítať.",
+    "retry": "Skúsiť znova",
+    "empty": "Zatiaľ nemáte uložený žiadny životopis. <link>Vytvorte si prvý</link> alebo nahrajte existujúci.",
+    "uploaded": "Nahraté",
+    "created": "Vytvorené",
+    "updatedOn": "Aktualizované {date}",
+    "view": "Zobraziť",
+    "delete": "Odstrániť CV",
+    "close": "Zavrieť",
+    "downloading": "Sťahujem…",
+    "downloadPdf": "Stiahnuť PDF",
+    "downloadError": "Stiahnutie zlyhalo, skúste to znova."
+  },
+  "candidateSearch": {
+    "sendAssessmentFailed": "Test sa nepodarilo odoslať",
+    "assessmentSent": "Test bol odoslaný",
+    "jobNotFound": "Pozícia sa nenašla",
+    "error": "Chyba",
+    "loadJobFailed": "Pozíciu sa nepodarilo načítať",
+    "searchFailed": "Vyhľadávanie kandidátov zlyhalo",
+    "searchComplete": "Vyhľadávanie dokončené",
+    "foundCandidates": "{count, plural, one {Nájdený # kandidát} few {Nájdení # kandidáti} other {Nájdených # kandidátov}}",
+    "filtersTitle": "Filtre vyhľadávania",
+    "topN": "Top {count}",
+    "maxResults": "Max. počet výsledkov",
+    "minScore": "Minimálna zhoda ({percent} %)",
+    "searching": "Hľadám…",
+    "search": "Hľadať",
+    "resultsLabel": "Výsledky:",
+    "emptyState": "Nastavte filtre a kliknite na Hľadať – nájdeme vhodných kandidátov.",
+    "noResults": "Vašim kritériám nezodpovedá žiadny kandidát.",
+    "noResultsHint": "Skúste znížiť minimálnu zhodu.",
+    "anonymous": "Anonymný kandidát",
+    "matchPercent": "Zhoda {percent} %",
+    "matchedSection": "Zhodná sekcia:",
+    "availableFrom": "Dostupný od {date}",
+    "viewProfile": "Zobraziť profil",
+    "contact": "Kontaktovať",
+    "sendAssessmentTo": "Poslať test kandidátovi {name}",
+    "thisCandidate": "tento kandidát",
+    "sending": "Odosielam…",
+    "sendAssessment": "Poslať test…"
+  },
+  "authError": {
+    "Configuration": {
+      "title": "Chyba konfigurácie",
+      "description": "Nastala chyba v konfigurácii prihlasovania. Kontaktujte administrátora."
+    },
+    "AccessDenied": {
+      "title": "Prístup zamietnutý",
+      "description": "Nemáte oprávnenie na prístup k tejto stránke."
+    },
+    "Verification": {
+      "title": "Chyba overenia",
+      "description": "Odkaz na overenie vypršal alebo už bol použitý."
+    },
+    "OAuthSignin": {
+      "title": "Chyba prihlásenia",
+      "description": "Nepodarilo sa začať prihlásenie cez externého poskytovateľa."
+    },
+    "OAuthCallback": {
+      "title": "Chyba prihlásenia",
+      "description": "Nastala chyba pri spracovaní odpovede od poskytovateľa (Google, Microsoft)."
+    },
+    "OAuthCreateAccount": {
+      "title": "Chyba vytvorenia účtu",
+      "description": "Nepodarilo sa vytvoriť účet pomocou externého poskytovateľa."
+    },
+    "EmailCreateAccount": {
+      "title": "Chyba vytvorenia účtu",
+      "description": "Nepodarilo sa vytvoriť účet s touto e-mailovou adresou."
+    },
+    "Callback": {
+      "title": "Chyba prihlásenia",
+      "description": "Nastala chyba pri spracovaní prihlásenia."
+    },
+    "OAuthAccountNotLinked": {
+      "title": "Účet nie je prepojený",
+      "description": "Táto e-mailová adresa je už registrovaná s iným spôsobom prihlásenia. Použite pôvodný spôsob prihlásenia."
+    },
+    "EmailSignin": {
+      "title": "Chyba odoslania e-mailu",
+      "description": "Nepodarilo sa odoslať prihlasovací e-mail."
+    },
+    "CredentialsSignin": {
+      "title": "Nesprávne prihlasovacie údaje",
+      "description": "E-mail alebo heslo nie sú správne. Skúste to znova."
+    },
+    "SessionRequired": {
+      "title": "Vyžaduje sa prihlásenie",
+      "description": "Pre prístup k tejto stránke sa musíte prihlásiť."
+    },
+    "Default": {
+      "title": "Chyba prihlásenia",
+      "description": "Nastala neočakávaná chyba. Skúste to znova."
+    },
+    "whatDoesItMean": "Čo to znamená?",
+    "notLinkedHelp": "Váš e-mail je už registrovaný s heslom. Prihláste sa e-mailom a heslom alebo použite funkciu „Zabudnuté heslo“.",
+    "tryAgain": "Skúsiť znova",
+    "backHome": "Späť na hlavnú stránku"
+  },
+  "a11y": {
+    "changeLanguage": "Zmeniť jazyk, aktuálny: {language}",
+    "languageOptions": "Výber jazyka",
+    "switchTo": "Prepnúť na {language}",
+    "skipToContent": "Preskočiť na hlavný obsah"
+  },
+  "companies": {
+    "title": "Profily firiem",
+    "subtitle": "Objavte firmy, ktoré na JobSphere hľadajú nových kolegov.",
+    "empty": "Zatiaľ tu nie sú žiadne firmy.",
+    "openPositionsCount": "{count, plural, one {# otvorená pozícia} few {# otvorené pozície} other {# otvorených pozícií}}",
+    "openPositions": "Otvorené pozície",
+    "noJobs": "Táto firma momentálne nemá zverejnené žiadne pozície."
+  },
+  "candidateApplications": {
+    "title": "Prihlášky ({count})",
+    "positionRemoved": "Pozícia bola odstránená",
+    "appliedOn": "Prihláška {date}",
+    "rejectedOn": "Zamietnutý {date}"
   }
 }

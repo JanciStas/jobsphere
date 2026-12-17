@@ -1,6 +1,7 @@
 'use client'
 
 import { Briefcase, Users, Phone, CheckCircle } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Card, CardContent } from '@/components/ui/card'
 
 interface StatsOverviewProps {
@@ -18,37 +19,38 @@ export function StatsOverview({
   interview,
   hired,
 }: StatsOverviewProps) {
+  const t = useTranslations('analytics.stats')
   const stats = [
     {
-      label: 'Total Applications',
+      label: t('total'),
       value: total,
       icon: Briefcase,
       color: 'text-blue-600',
       bgColor: 'bg-blue-100',
     },
     {
-      label: 'New',
+      label: t('new'),
       value: newApplications,
       icon: Users,
       color: 'text-green-600',
       bgColor: 'bg-green-100',
     },
     {
-      label: 'Screening',
+      label: t('screening'),
       value: screening,
       icon: Phone,
       color: 'text-yellow-600',
       bgColor: 'bg-yellow-100',
     },
     {
-      label: 'Interview',
+      label: t('interview'),
       value: interview,
       icon: Phone,
       color: 'text-purple-600',
       bgColor: 'bg-purple-100',
     },
     {
-      label: 'Hired',
+      label: t('hired'),
       value: hired,
       icon: CheckCircle,
       color: 'text-emerald-600',

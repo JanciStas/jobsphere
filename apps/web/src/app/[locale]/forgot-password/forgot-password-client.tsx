@@ -57,15 +57,15 @@ export default function ForgotPasswordClient({ params }: { params: { locale: str
       const result = await response.json()
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to send reset email')
+        throw new Error(result.error || t('auth.forgotPassword.sendFailed'))
       }
 
       setSubmittedEmail(data.email)
       setIsSuccess(true)
-      toast.success('Reset email sent successfully!')
+      toast.success(t('auth.forgotPassword.sentToast'))
     } catch (error) {
       logger.error('Password reset error', error)
-      toast.error(error instanceof Error ? error.message : 'Failed to send reset email')
+      toast.error(error instanceof Error ? error.message : t('auth.forgotPassword.sendFailed'))
     } finally {
       setIsSubmitting(false)
     }

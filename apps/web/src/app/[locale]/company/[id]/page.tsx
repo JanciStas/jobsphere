@@ -91,20 +91,19 @@ export async function generateMetadata({
   }
 }
 
-const EMPLOYMENT_TYPE_LABELS: Record<string, string> = {
-  FULL_TIME: 'Plný úväzok',
-  PART_TIME: 'Čiastočný úväzok',
-  CONTRACT: 'Kontrakt',
-  FREELANCE: 'Freelance',
-  INTERNSHIP: 'Stáž',
-  TEMPORARY: 'Dočasný',
-}
+// Employment types with a label under `homePage.jobTypes`.
+const LABELLED_JOB_TYPES = ['FULL_TIME', 'PART_TIME', 'CONTRACT', 'FREELANCE', 'INTERNSHIP']
 
-function formatSalary(min: number | null, max: number | null, currency: string) {
+function formatSalary(
+  min: number | null,
+  max: number | null,
+  currency: string,
+  upTo: (amount: string) => string,
+) {
   const c = currency || 'EUR'
   if (min && max) return `${min.toLocaleString()} - ${max.toLocaleString()} ${c}`
   if (min) return `${min.toLocaleString()}+ ${c}`
-  if (max) return `do ${max.toLocaleString()} ${c}`
+  if (max) return upTo(`${max.toLocaleString()} ${c}`)
   return null
 }
 
@@ -119,11 +118,20 @@ export default async function CompanyProfilePage({
     notFound()
   }
 
-  const [jobs, careerSlug, tCareer] = await Promise.all([
+  const [jobs, careerSlug, tCareer, t, th, tSaved] = await Promise.all([
     getPublishedJobs(company.id),
     getPublishedCareerSlug(company.id),
     getTranslations({ locale: params.locale, namespace: 'careerPage' }),
+    getTranslations({ locale: params.locale, namespace: 'companies' }),
+    getTranslations({ locale: params.locale, namespace: 'homePage' }),
+    getTranslations({ locale: params.locale, namespace: 'savedJobs' }),
   ])
+  const jobTypeLabel = (type: string) =>
+    LABELLED_JOB_TYPES.includes(type)
+      ? th(`jobTypes.${type}`)
+      : type === 'TEMPORARY'
+        ? tSaved('temporary')
+        : type
   const initial = company.name?.trim().charAt(0).toUpperCase() || '?'
 
   return (
@@ -200,7 +208,7 @@ export default async function CompanyProfilePage({
         {/* Published Jobs */}
         <div className="mb-6 flex items-center gap-2">
           <Briefcase className="h-5 w-5 text-primary" />
-          <h2 className="text-2xl font-bold">Otvorené pozície</h2>
+          <h2 className="text-2xl font-bold">{t('openPositions')}</h2>
           <Badge variant="secondary" className="ml-1">
             {jobs.length}
           </Badge>
@@ -211,14 +219,17 @@ export default async function CompanyProfilePage({
         {jobs.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-12 text-center">
             <Building2 className="h-10 w-10 text-muted-foreground" />
-            <p className="text-lg text-muted-foreground">
-              Táto firma momentálne nemá zverejnené žiadne pozície.
-            </p>
+            <p className="text-lg text-muted-foreground">{t('noJobs')}</p>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {jobs.map((job) => {
-              const salary = formatSalary(job.salaryMin, job.salaryMax, job.salaryCurrency)
+              const salary = formatSalary(
+                job.salaryMin,
+                job.salaryMax,
+                job.salaryCurrency,
+                (amount) => tSaved('salaryUpTo', { amount }),
+              )
               return (
                 <Link key={job.id} href={`/${params.locale}/jobs/${job.id}`} className="group">
                   <Card className="flex h-full flex-col transition-shadow group-hover:shadow-lg">
@@ -233,11 +244,11 @@ export default async function CompanyProfilePage({
                     <CardContent className="flex-1 space-y-3 text-sm text-muted-foreground">
                       <div className="flex items-center gap-2">
                         <MapPin className="h-4 w-4" />
-                        {job.city || job.region || 'Remote'}
+                        {job.city || job.region || th('workModes.REMOTE')}
                       </div>
                       <div className="flex items-center gap-2">
                         <Briefcase className="h-4 w-4" />
-                        {EMPLOYMENT_TYPE_LABELS[job.employmentType] || job.employmentType}
+                        {jobTypeLabel(job.employmentType)}
                       </div>
                       {salary && (
                         <div className="flex items-center gap-2 font-medium text-foreground">

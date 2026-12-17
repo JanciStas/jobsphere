@@ -22,23 +22,28 @@ import { AlertCircle, ArrowLeft, Lock, Eye, EyeOff, CheckCircle } from 'lucide-r
 import { toast } from 'sonner'
 import { logger } from '@/lib/logger'
 
-const resetPasswordSchema = z
-  .object({
-    password: z
-      .string()
-      .min(12, 'Password must be at least 12 characters')
-      .regex(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/,
-        'Password must contain uppercase, lowercase, number and special character',
-      ),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords don't match",
-    path: ['confirmPassword'],
-  })
+const makeResetPasswordSchema = (messages: {
+  length: string
+  complexity: string
+  mismatch: string
+}) =>
+  z
+    .object({
+      password: z
+        .string()
+        .min(12, messages.length)
+        .regex(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/,
+          messages.complexity,
+        ),
+      confirmPassword: z.string(),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: messages.mismatch,
+      path: ['confirmPassword'],
+    })
 
-type ResetPasswordData = z.infer<typeof resetPasswordSchema>
+type ResetPasswordData = z.infer<ReturnType<typeof makeResetPasswordSchema>>
 
 export default function ResetPasswordClient({ params }: { params: { locale: string } }) {
   const router = useRouter()
@@ -63,12 +68,18 @@ export default function ResetPasswordClient({ params }: { params: { locale: stri
     handleSubmit,
     formState: { errors },
   } = useForm<ResetPasswordData>({
-    resolver: zodResolver(resetPasswordSchema),
+    resolver: zodResolver(
+      makeResetPasswordSchema({
+        length: t('auth.signup.errors.passwordLength'),
+        complexity: t('auth.resetPassword.passwordComplexity'),
+        mismatch: t('auth.signup.errors.passwordMismatch'),
+      }),
+    ),
   })
 
   const onSubmit = async (data: ResetPasswordData) => {
     if (!token) {
-      toast.error('Invalid reset link')
+      toast.error(t('auth.resetPassword.invalidLink'))
       return
     }
 
@@ -89,11 +100,11 @@ export default function ResetPasswordClient({ params }: { params: { locale: stri
       const result = await response.json()
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to reset password')
+        throw new Error(result.error || t('auth.resetPassword.resetFailed'))
       }
 
       setIsSuccess(true)
-      toast.success('Password reset successfully!')
+      toast.success(t('auth.resetPassword.successToast'))
 
       // Redirect to login after 3 seconds
       setTimeout(() => {

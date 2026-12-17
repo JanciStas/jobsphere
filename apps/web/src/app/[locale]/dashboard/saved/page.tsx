@@ -53,6 +53,8 @@ export async function generateMetadata({
 export default async function SavedJobsPage({ params }: { params: { locale: string } }) {
   const session = await auth()
   const format = await getFormatter()
+  const t = await getTranslations({ locale: params.locale, namespace: 'savedJobs' })
+  const th = await getTranslations({ locale: params.locale, namespace: 'homePage' })
 
   if (!session?.user?.id) {
     redirect(`/${params.locale}/login`)
@@ -64,23 +66,21 @@ export default async function SavedJobsPage({ params }: { params: { locale: stri
   const money = (amount: number, currency: string) => formatMoney(format.number, amount, currency)
 
   const getWorkModeLabel = (job: (typeof savedJobs)[number]['job']) => {
-    if (job.remote) return 'Remote'
-    if (job.hybrid) return 'Hybrid'
-    return 'On-site'
+    if (job.remote) return th('workModes.REMOTE')
+    if (job.hybrid) return th('workModes.HYBRID')
+    return th('workModes.ONSITE')
   }
 
   const getJobTypeLabel = (type: string) => {
     switch (type) {
       case 'FULL_TIME':
-        return 'Full-time'
       case 'PART_TIME':
-        return 'Part-time'
       case 'CONTRACT':
-        return 'Contract'
-      case 'TEMPORARY':
-        return 'Temporary'
+      case 'FREELANCE':
       case 'INTERNSHIP':
-        return 'Internship'
+        return th(`jobTypes.${type}`)
+      case 'TEMPORARY':
+        return t('temporary')
       default:
         return type
     }
@@ -94,7 +94,7 @@ export default async function SavedJobsPage({ params }: { params: { locale: stri
           <Button variant="ghost" asChild className="mb-4">
             <Link href={`/${params.locale}/dashboard`}>
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Späť na dashboard
+              {t('backToDashboard')}
             </Link>
           </Button>
 
@@ -103,15 +103,8 @@ export default async function SavedJobsPage({ params }: { params: { locale: stri
               <Heart className="h-6 w-6 fill-primary text-primary" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold">Uložené práce</h1>
-              <p className="text-muted-foreground">
-                {savedJobs.length}{' '}
-                {savedJobs.length === 1
-                  ? 'práca uložená'
-                  : savedJobs.length < 5
-                    ? 'práce uložené'
-                    : 'prác uložených'}
-              </p>
+              <h1 className="text-3xl font-bold">{t('title')}</h1>
+              <p className="text-muted-foreground">{t('count', { count: savedJobs.length })}</p>
             </div>
           </div>
         </div>
@@ -121,15 +114,12 @@ export default async function SavedJobsPage({ params }: { params: { locale: stri
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-16">
               <Heart className="mb-4 h-16 w-16 text-muted-foreground/30" />
-              <h3 className="mb-2 text-xl font-semibold">Žiadne uložené práce</h3>
-              <p className="mb-6 max-w-md text-center text-muted-foreground">
-                Keď nájdete zaujímavú prácu, kliknite na srdce a uložte si ju sem pre neskoršie
-                prehliadanie.
-              </p>
+              <h3 className="mb-2 text-xl font-semibold">{t('emptyTitle')}</h3>
+              <p className="mb-6 max-w-md text-center text-muted-foreground">{t('emptyBody')}</p>
               <Button asChild>
                 <Link href={`/${params.locale}/jobs`}>
                   <Briefcase className="mr-2 h-4 w-4" />
-                  Prehľadať práce
+                  {t('browseJobs')}
                 </Link>
               </Button>
             </CardContent>
@@ -179,7 +169,7 @@ export default async function SavedJobsPage({ params }: { params: { locale: stri
                       <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                         <div className="flex items-center gap-1">
                           <MapPin className="h-4 w-4" />
-                          <span>{job.city || 'Remote'}</span>
+                          <span>{job.city || th('workModes.REMOTE')}</span>
                         </div>
                         {(job.salaryMin || job.salaryMax) && (
                           <div className="flex items-center gap-1">
@@ -189,12 +179,16 @@ export default async function SavedJobsPage({ params }: { params: { locale: stri
                                 ? `${money(job.salaryMin, job.salaryCurrency)} - ${money(job.salaryMax, job.salaryCurrency)}`
                                 : job.salaryMin
                                   ? `${money(job.salaryMin, job.salaryCurrency)}+`
-                                  : `Do ${money(job.salaryMax ?? 0, job.salaryCurrency)}`}
+                                  : t('salaryUpTo', {
+                                      amount: money(job.salaryMax ?? 0, job.salaryCurrency),
+                                    })}
                             </span>
                           </div>
                         )}
                         <span className="text-muted-foreground/50">•</span>
-                        <span>Uložené {format.dateTime(new Date(createdAt), SHORT_DATE)}</span>
+                        <span>
+                          {t('savedOn', { date: format.dateTime(new Date(createdAt), SHORT_DATE) })}
+                        </span>
                       </div>
 
                       {/* Badges */}
@@ -203,7 +197,7 @@ export default async function SavedJobsPage({ params }: { params: { locale: stri
                         <Badge variant="outline">{getWorkModeLabel(job)}</Badge>
                         <Badge variant="outline">{getJobTypeLabel(job.employmentType)}</Badge>
                         {job.status !== 'PUBLISHED' && (
-                          <Badge variant="destructive">Neaktívna</Badge>
+                          <Badge variant="destructive">{t('inactive')}</Badge>
                         )}
                       </div>
                     </div>
@@ -212,10 +206,10 @@ export default async function SavedJobsPage({ params }: { params: { locale: stri
                   {/* Action Buttons */}
                   <div className="mt-4 flex gap-3 border-t pt-4">
                     <Button asChild className="flex-1">
-                      <Link href={`/${params.locale}/jobs/${job.id}/apply`}>Prihlásiť sa</Link>
+                      <Link href={`/${params.locale}/jobs/${job.id}/apply`}>{t('apply')}</Link>
                     </Button>
                     <Button variant="outline" asChild className="flex-1">
-                      <Link href={`/${params.locale}/jobs/${job.id}`}>Zobraziť detail</Link>
+                      <Link href={`/${params.locale}/jobs/${job.id}`}>{t('viewDetail')}</Link>
                     </Button>
                   </div>
                 </CardContent>

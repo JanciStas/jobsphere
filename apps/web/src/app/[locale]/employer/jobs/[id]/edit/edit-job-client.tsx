@@ -85,7 +85,7 @@ export default function EditJobClient({
       try {
         const response = await fetch(`/api/jobs/${params.id}`)
         if (!response.ok) {
-          throw new Error('Job not found')
+          throw new Error(t('employer.editJob.notFound'))
         }
 
         const job = await response.json()
@@ -115,13 +115,13 @@ export default function EditJobClient({
         setIsLoading(false)
       } catch (error) {
         logger.error('Failed to load job', error)
-        toast.error('Failed to load job')
+        toast.error(t('employer.editJob.loadFailed'))
         router.push(`/${params.locale}/employer`)
       }
     }
 
     loadJob()
-  }, [params.id, params.locale, reset, router])
+  }, [params.id, params.locale, reset, router, t])
 
   const onSubmit = async (data: JobFormData) => {
     setIsSubmitting(true)
@@ -155,15 +155,15 @@ export default function EditJobClient({
       const result = await response.json()
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to update job')
+        throw new Error(result.error || t('employer.editJob.updateFailed'))
       }
 
-      toast.success('Job updated successfully!')
+      toast.success(t('employer.editJob.updated'))
       router.push(`/${params.locale}/employer`)
       router.refresh()
     } catch (error) {
       logger.error('Failed to update job', error)
-      toast.error(error instanceof Error ? error.message : 'Failed to update job')
+      toast.error(error instanceof Error ? error.message : t('employer.editJob.updateFailed'))
     } finally {
       setIsSubmitting(false)
     }
@@ -179,21 +179,19 @@ export default function EditJobClient({
       })
       if (!response.ok) {
         const error = await response.json().catch(() => ({}))
-        throw new Error(error.error || 'Failed to change status')
+        throw new Error(error.error || t('employer.editJob.statusFailed'))
       }
       setStatus(next)
       router.refresh()
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Failed to change status')
+      alert(error instanceof Error ? error.message : t('employer.editJob.statusFailed'))
     } finally {
       setIsChangingStatus(false)
     }
   }
 
   const handleDelete = async () => {
-    if (
-      !confirm('Are you sure you want to close this job posting? This action cannot be undone.')
-    ) {
+    if (!confirm(t('employer.editJob.confirmClose'))) {
       return
     }
 
@@ -206,14 +204,14 @@ export default function EditJobClient({
 
       if (!response.ok) {
         const result = await response.json()
-        throw new Error(result.error || 'Failed to close job')
+        throw new Error(result.error || t('employer.editJob.closeFailed'))
       }
 
-      toast.success('Job closed successfully!')
+      toast.success(t('employer.editJob.closed'))
       router.push(`/${params.locale}/employer`)
     } catch (error) {
       logger.error('Failed to close job', error)
-      toast.error(error instanceof Error ? error.message : 'Failed to close job')
+      toast.error(error instanceof Error ? error.message : t('employer.editJob.closeFailed'))
     } finally {
       setIsDeleting(false)
     }
@@ -224,7 +222,7 @@ export default function EditJobClient({
       <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-background to-muted/30">
         <div className="flex items-center gap-2">
           <Loader2 className="h-6 w-6 animate-spin" />
-          <span>Loading job details...</span>
+          <span>{t('employer.editJob.loading')}</span>
         </div>
       </div>
     )
@@ -248,7 +246,9 @@ export default function EditJobClient({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {status && (
-                <span className="rounded-full border px-3 py-1 text-xs font-medium">{status}</span>
+                <span className="rounded-full border px-3 py-1 text-xs font-medium">
+                  {t(`common.jobStatus.${status}`)}
+                </span>
               )}
               {/* Only moves the API will accept — the same table it validates
                   against, so the UI cannot offer a button that returns 400. */}
@@ -262,15 +262,19 @@ export default function EditJobClient({
                       disabled={isChangingStatus}
                       onClick={() => changeStatus(next)}
                     >
-                      {next === 'PUBLISHED' && status === 'PAUSED' && 'Resume'}
-                      {next === 'PUBLISHED' && status === 'DRAFT' && 'Publish'}
-                      {next === 'PAUSED' && 'Pause'}
-                      {next === 'DRAFT' && 'Back to draft'}
+                      {next === 'PUBLISHED' &&
+                        status === 'PAUSED' &&
+                        t('employer.editJob.statusActions.resume')}
+                      {next === 'PUBLISHED' &&
+                        status === 'DRAFT' &&
+                        t('employer.editJob.statusActions.publish')}
+                      {next === 'PAUSED' && t('employer.editJob.statusActions.pause')}
+                      {next === 'DRAFT' && t('employer.editJob.statusActions.backToDraft')}
                     </Button>
                   ))}
               {status !== 'CLOSED' && (
                 <Button variant="destructive" onClick={handleDelete} disabled={isDeleting}>
-                  {isDeleting ? 'Closing...' : 'Close Job'}
+                  {isDeleting ? t('employer.editJob.closing') : t('employer.editJob.closeJob')}
                 </Button>
               )}
             </div>

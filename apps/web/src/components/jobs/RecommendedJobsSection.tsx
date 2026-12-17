@@ -55,12 +55,12 @@ export function RecommendedJobsSection({ locale }: RecommendedJobsSectionProps) 
   const [recommendations, setRecommendations] = useState<JobRecommendation[]>([])
   const [pending, setPending] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState(false)
 
   const fetchRecommendations = useCallback(async () => {
     try {
       setLoading(true)
-      setError(null)
+      setError(false)
 
       const response = await fetch('/api/jobs/recommended')
 
@@ -87,7 +87,7 @@ export function RecommendedJobsSection({ locale }: RecommendedJobsSectionProps) 
       }
     } catch (err) {
       logger.error('Error fetching recommendations', err)
-      setError(err instanceof Error ? err.message : 'Failed to load recommendations')
+      setError(true)
     } finally {
       setLoading(false)
     }
@@ -142,9 +142,9 @@ export function RecommendedJobsSection({ locale }: RecommendedJobsSectionProps) 
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription className="flex items-center justify-between">
-            {error}
+            {t('jobs.recommendedError')}
             <Button variant="outline" size="sm" onClick={() => fetchRecommendations()}>
-              Retry
+              {t('jobs.retry')}
             </Button>
           </AlertDescription>
         </Alert>

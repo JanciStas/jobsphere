@@ -6,9 +6,18 @@ import { LanguageSwitcher } from '../language-switcher'
 const mockPush = vi.fn()
 const mockPathname = '/en/jobs'
 
-// Mock next-intl
+// Mock next-intl — the translator renders the English `a11y.*` messages so the
+// accessible names asserted below stay readable.
 vi.mock('next-intl', () => ({
   useLocale: () => 'en',
+  useTranslations: () => (key: string, values?: { language?: string }) => {
+    const messages: Record<string, string> = {
+      changeLanguage: `Change language, current: ${values?.language}`,
+      switchTo: `Switch to ${values?.language}`,
+      languageOptions: 'Language options',
+    }
+    return messages[key] ?? key
+  },
 }))
 
 // Mock next/navigation

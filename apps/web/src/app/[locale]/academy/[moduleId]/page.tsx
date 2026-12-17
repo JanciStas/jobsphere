@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
+import { findAcademyModule } from '../modules'
 import {
   ArrowLeft,
   ArrowRight,
@@ -535,13 +536,14 @@ export async function generateMetadata({
   params: { locale: string; moduleId: string }
 }): Promise<Metadata> {
   const t = await getTranslations({ locale: params.locale, namespace: 'pageMetadata' })
-  const academyModule = moduleContent[params.moduleId]
-  if (!academyModule) {
+  const ta = await getTranslations({ locale: params.locale, namespace: 'academy' })
+  const meta = findAcademyModule(params.moduleId)
+  if (!moduleContent[params.moduleId] || !meta) {
     return { title: t('moduleNotFound') }
   }
   return {
-    title: t('moduleTitle', { title: academyModule.title }),
-    description: academyModule.description,
+    title: t('moduleTitle', { title: ta(`modules.${meta.key}.title`) }),
+    description: ta(`modules.${meta.key}.description`),
   }
 }
 
@@ -551,10 +553,13 @@ export default async function AcademyModulePage({
   params: { locale: string; moduleId: string }
 }) {
   const academyModule = moduleContent[params.moduleId]
+  const meta = findAcademyModule(params.moduleId)
 
-  if (!academyModule) {
+  if (!academyModule || !meta) {
     notFound()
   }
+
+  const t = await getTranslations({ locale: params.locale, namespace: 'academy' })
 
   const Icon = academyModule.icon
 
@@ -566,7 +571,7 @@ export default async function AcademyModulePage({
           <Button variant="ghost" asChild className="mb-4">
             <Link href={`/${params.locale}/academy`}>
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Späť na Akadémiu
+              {t('module.back')}
             </Link>
           </Button>
 
@@ -576,13 +581,15 @@ export default async function AcademyModulePage({
             </div>
             <div>
               <Badge variant="outline" className="mb-2">
-                {academyModule.difficulty}
+                {t(`difficulty.${meta.difficulty}`)}
               </Badge>
-              <h1 className="text-3xl font-bold md:text-4xl">{academyModule.title}</h1>
-              <p className="mt-2 max-w-2xl text-muted-foreground">{academyModule.description}</p>
+              <h1 className="text-3xl font-bold md:text-4xl">{t(`modules.${meta.key}.title`)}</h1>
+              <p className="mt-2 max-w-2xl text-muted-foreground">
+                {t(`modules.${meta.key}.description`)}
+              </p>
               <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
                 <Clock className="h-4 w-4" />
-                <span>{academyModule.duration} čítania</span>
+                <span>{t('readingTime', { minutes: meta.minutes })}</span>
               </div>
             </div>
           </div>
@@ -592,6 +599,11 @@ export default async function AcademyModulePage({
       {/* Content */}
       <div className="container mx-auto px-4 py-12">
         <div className="mx-auto max-w-3xl">
+          {params.locale !== 'sk' && (
+            <p className="mb-8 rounded-md border bg-muted/50 p-4 text-sm text-muted-foreground">
+              {t('module.contentLanguageNotice')}
+            </p>
+          )}
           {academyModule.sections.map((section, index) => (
             <div key={index} className="mb-12">
               <h2 className="mb-4 text-2xl font-bold">{section.title}</h2>
@@ -618,7 +630,7 @@ export default async function AcademyModulePage({
                     <div className="flex items-start gap-3">
                       <LightbulbIcon className="mt-0.5 h-5 w-5 text-primary" />
                       <div>
-                        <p className="mb-2 text-sm font-semibold">Tipy</p>
+                        <p className="mb-2 text-sm font-semibold">{t('module.tips')}</p>
                         <ul className="space-y-1">
                           {section.tips.map((tip, tIndex) => (
                             <li
@@ -642,7 +654,7 @@ export default async function AcademyModulePage({
                     <div className="flex items-start gap-3">
                       <AlertCircle className="mt-0.5 h-5 w-5 text-destructive" />
                       <div>
-                        <p className="mb-2 text-sm font-semibold">Pozor</p>
+                        <p className="mb-2 text-sm font-semibold">{t('module.warnings')}</p>
                         <ul className="space-y-1">
                           {section.warnings.map((warning, wIndex) => (
                             <li key={wIndex} className="text-sm text-muted-foreground">
@@ -666,7 +678,7 @@ export default async function AcademyModulePage({
               <Button variant="outline" asChild>
                 <Link href={`/${params.locale}/academy/${academyModule.prevModule}`}>
                   <ArrowLeft className="mr-2 h-4 w-4" />
-                  Predchádzajúci modul
+                  {t('module.previous')}
                 </Link>
               </Button>
             ) : (
@@ -676,14 +688,14 @@ export default async function AcademyModulePage({
             {academyModule.nextModule ? (
               <Button asChild>
                 <Link href={`/${params.locale}/academy/${academyModule.nextModule}`}>
-                  Ďalší modul
+                  {t('module.next')}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
             ) : (
               <Button asChild>
                 <Link href={`/${params.locale}/jobs`}>
-                  Nájsť prácu
+                  {t('module.findJob')}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
