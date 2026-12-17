@@ -95,7 +95,16 @@ async function loadDigestRows(now: Date): Promise<DigestRow[]> {
         c."candidateUserId" = r."userId"
         OR EXISTS (
           SELECT 1 FROM "UserOrgRole" o
+          JOIN "Organization" og ON og."id" = o."orgId" AND og."deletedAt" IS NULL
+          JOIN "Application" ap ON ap."id" = c."applicationId"
+          JOIN "Job" jb ON jb."id" = ap."jobId"
           WHERE o."userId" = r."userId" AND o."orgId" = c."orgId" AND o."deletedAt" IS NULL
+            -- regional recruiters: same rule as lib/auth/member-scope.ts
+            AND (
+              o."role" = 'ORG_ADMIN'
+              OR cardinality(COALESCE(o."regions", ARRAY[]::text[])) = 0
+              OR UPPER(TRIM(jb."region")) = ANY(o."regions")
+            )
         )
       )
     ORDER BY m."createdAt" DESC

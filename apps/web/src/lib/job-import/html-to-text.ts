@@ -66,8 +66,10 @@ export function htmlToJobText(input: string | null | undefined): string {
 
   const safe = sanitizeHtml(input) ?? ''
   const text = safe
-    // Source line breaks inside HTML are not meaningful.
-    .replace(/\s*\n\s*/g, ' ')
+    // Source line breaks inside HTML are not meaningful. Collapse horizontal whitespace
+    // first: `\s*\n\s*` backtracks quadratically on long runs of spaces (ReDoS).
+    .replace(/[^\S\n]+/g, ' ')
+    .replace(/ ?\n[\n ]*/g, ' ')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<h[1-6][^>]*>/gi, '\n\n## ')
     .replace(/<\/h[1-6]>/gi, '\n\n')

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
+import { getMemberScope, jobScopeWhere } from '@/lib/auth/member-scope'
 import { prisma } from '@/lib/prisma'
 import { addCandidateMatchScoreCacheJob } from '@/lib/queue'
 import { logger } from '@/lib/logger'
@@ -51,14 +52,9 @@ export const GET = withRateLimit(
       }
 
       // Verify user has access to this candidate's organization
-      const membership = await prisma.userOrgRole.findFirst({
-        where: {
-          userId: session.user.id,
-          orgId: candidate.orgId,
-        },
-      })
+      const scope = await getMemberScope(session.user.id, candidate.orgId)
 
-      if (!membership) {
+      if (!scope) {
         return NextResponse.json({ error: 'Access denied' }, { status: 403 })
       }
 
@@ -68,6 +64,9 @@ export const GET = withRateLimit(
         where: {
           orgId: candidate.orgId,
           status: 'PUBLISHED',
+          deletedAt: null,
+          // Regional recruiters only see jobs (and scores) in their kraje.
+          ...jobScopeWhere(scope),
         },
         select: {
           id: true,

@@ -283,3 +283,21 @@ describe('export → import round-trip', () => {
     })
   })
 })
+
+describe('description DoS guards', () => {
+  it('converts HTML with a huge run of spaces in linear time', async () => {
+    const { htmlToJobText } = await import('../html-to-text')
+    const started = Date.now()
+    const text = htmlToJobText(`<p>${' '.repeat(200_000)}Ahoj</p>`)
+    expect(Date.now() - started).toBeLessThan(500)
+    expect(text).toBe('Ahoj')
+  })
+
+  it('rejects an oversized raw description without parsing it', async () => {
+    const { mapRecord } = await import('../mapping')
+    const started = Date.now()
+    const result = mapRecord({ title: 'Skladník', description: `<p>${' '.repeat(1_000_000)}</p>` })
+    expect(Date.now() - started).toBeLessThan(500)
+    expect(result.errors).toContain('descriptionTooLong')
+  })
+})

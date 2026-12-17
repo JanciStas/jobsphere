@@ -169,4 +169,17 @@ describe('PERF-001 candidate match-scores cache endpoint', () => {
     expect(prisma.matchScore.findMany).not.toHaveBeenCalled()
     expect(calculateMatchScore).not.toHaveBeenCalled()
   })
+
+  it('limits a regional recruiter to jobs in their kraje and skips deleted jobs', async () => {
+    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({
+      userId: 'user-1',
+      orgId: 'org-1',
+      role: 'RECRUITER',
+      regions: ['BA'],
+    } as any)
+    vi.mocked(prisma.job.findMany).mockResolvedValue([] as any)
+    await GET(req() as any, ctx as any)
+    const where = (vi.mocked(prisma.job.findMany).mock.calls[0][0] as any).where
+    expect(where).toMatchObject({ orgId: 'org-1', deletedAt: null, region: { in: ['BA'] } })
+  })
 })

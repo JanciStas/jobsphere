@@ -76,7 +76,16 @@ export async function unreadCounts(
         c."candidateUserId" = ${userId}
         OR EXISTS (
           SELECT 1 FROM "UserOrgRole" u
+          JOIN "Organization" og ON og."id" = u."orgId" AND og."deletedAt" IS NULL
+          JOIN "Application" ap ON ap."id" = c."applicationId"
+          JOIN "Job" jb ON jb."id" = ap."jobId"
           WHERE u."userId" = ${userId} AND u."orgId" = c."orgId" AND u."deletedAt" IS NULL
+            -- regional recruiters: same rule as lib/auth/member-scope.ts
+            AND (
+              u."role" = 'ORG_ADMIN'
+              OR cardinality(COALESCE(u."regions", ARRAY[]::text[])) = 0
+              OR UPPER(TRIM(jb."region")) = ANY(u."regions")
+            )
         )
       )
       ${filter}

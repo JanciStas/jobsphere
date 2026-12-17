@@ -41,7 +41,8 @@ const row = {
   createdAt: new Date('2026-12-10T00:00:00Z'),
   updatedAt: new Date('2026-12-10T00:00:00Z'),
   application: {
-    job: { title: 'Backend', organization: { name: 'Acme' } },
+    orgId: 'org-1',
+    job: { title: 'Backend', orgId: 'org-1', region: 'BA', organization: { name: 'Acme' } },
     candidate: { userId: 'cand-user', contacts: [{ fullName: 'Ján Novák' }] },
   },
 }
@@ -63,18 +64,38 @@ describe('GET /api/interviews/[id]/ics', () => {
 
   it('200 for a member of the owning org, scoped on the interview orgId', async () => {
     auth.mockResolvedValue({ user: { id: 'rec-1' } })
-    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({ orgId: 'org-1' } as any)
+    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({
+      userId: 'rec-1',
+      orgId: 'org-1',
+      role: 'RECRUITER',
+    } as any)
     const res = await GET(req, ctx)
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toContain('text/calendar')
     expect(res.headers.get('content-disposition')).toContain('attachment')
     const where = vi.mocked(prisma.userOrgRole.findFirst).mock.calls[0][0]!.where
-    expect(where).toEqual({ userId: 'rec-1', orgId: 'org-1', deletedAt: null })
+    expect(where).toEqual({
+      userId: 'rec-1',
+      orgId: 'org-1',
+      deletedAt: null,
+      organization: { deletedAt: null },
+    })
     const body = await res.text()
     expect(body).toContain('BEGIN:VCALENDAR')
     expect(body).toContain('METHOD:PUBLISH')
     expect(body).toContain('Ján Novák')
     expect(body).not.toContain('TAJN')
+  })
+
+  it('404 for a regional recruiter outside the job region', async () => {
+    auth.mockResolvedValue({ user: { id: 'rec-1' } })
+    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValue({
+      userId: 'rec-1',
+      orgId: 'org-1',
+      role: 'RECRUITER',
+      regions: ['KE'],
+    } as any)
+    expect((await GET(req, ctx)).status).toBe(404)
   })
 
   it('404 for a member of another org', async () => {

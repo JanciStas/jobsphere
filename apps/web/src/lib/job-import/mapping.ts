@@ -453,6 +453,8 @@ function contentId(title: string, city: string | null): string {
   return `auto-${h.slice(0, 20)}`
 }
 
+const RAW_DESCRIPTION_FACTOR = 5
+
 export function mapRecord(raw: Record<string, string>): MapResult {
   const r = canonicalizeRecord(raw)
   const errors: RowErrorCode[] = []
@@ -462,8 +464,13 @@ export function mapRecord(raw: Record<string, string>): MapResult {
   if (!title) errors.push('titleMissing')
   else if (title.length < TITLE_MIN || title.length > TITLE_MAX) errors.push('titleLength')
 
-  const description = htmlToJobText(r.description)
-  if (!description) errors.push('descriptionMissing')
+  // Reject absurdly long raw input before any HTML/regex processing (DoS guard): raw HTML
+  // may be several times longer than its text, but not more than RAW_DESCRIPTION_FACTOR.
+  const rawDescription = r.description ?? ''
+  const tooLongRaw = rawDescription.length > DESCRIPTION_MAX * RAW_DESCRIPTION_FACTOR
+  const description = tooLongRaw ? '' : htmlToJobText(rawDescription)
+  if (tooLongRaw) errors.push('descriptionTooLong')
+  else if (!description) errors.push('descriptionMissing')
   else if (description.length < DESCRIPTION_MIN) errors.push('descriptionTooShort')
   else if (description.length > DESCRIPTION_MAX) errors.push('descriptionTooLong')
 

@@ -12,6 +12,7 @@
 
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
+import { canViewApplication, scopeFromMembership } from '@/lib/auth/member-scope'
 import { prisma } from '@/lib/prisma'
 import { logger } from '@/lib/logger'
 import { withRateLimit } from '@/lib/rate-limit'
@@ -47,7 +48,15 @@ export const GET = withRateLimit(
         include: {
           application: {
             select: {
-              job: { select: { title: true, organization: { select: { name: true } } } },
+              orgId: true,
+              job: {
+                select: {
+                  title: true,
+                  orgId: true,
+                  region: true,
+                  organization: { select: { name: true } },
+                },
+              },
               candidate: {
                 select: { userId: true, contacts: { select: { fullName: true }, take: 1 } },
               },
@@ -61,10 +70,21 @@ export const GET = withRateLimit(
       let isOrgMember = false
       if (!isCandidateOwner) {
         const membership = await prisma.userOrgRole.findFirst({
-          where: { userId, orgId: interview.orgId, deletedAt: null },
-          select: { orgId: true },
+          where: {
+            userId,
+            orgId: interview.orgId,
+            deletedAt: null,
+            organization: { deletedAt: null },
+          },
+          select: { userId: true, orgId: true, role: true, regions: true },
         })
-        isOrgMember = Boolean(membership)
+        // Regional recruiters only get interviews for jobs in their kraje.
+        isOrgMember =
+          !!membership &&
+          canViewApplication(scopeFromMembership(membership), {
+            orgId: interview.application.orgId,
+            job: interview.application.job,
+          })
       }
       if (!isCandidateOwner && !isOrgMember) return notFound()
 
