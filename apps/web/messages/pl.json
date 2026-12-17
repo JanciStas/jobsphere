@@ -126,7 +126,16 @@
     "shareJob": "Sprawdź tę ofertę pracy",
     "jobOffer": "Oferta pracy",
     "shareJobLabel": "Udostępnij ofertę",
-    "copyLink": "Kopiuj link"
+    "copyLink": "Kopiuj link",
+    "pagination": {
+      "label": "Paginacja ofert",
+      "previousPage": "Poprzednia strona",
+      "nextPage": "Następna strona",
+      "prev": "Wstecz",
+      "next": "Dalej"
+    },
+    "loadError": "Nie udało się wczytać ofert",
+    "recommendedError": "Nie udało się wczytać rekomendacji"
   },
   "auth": {
     "login": {
@@ -165,7 +174,9 @@
       "successTitle": "E-mail wysłany!",
       "successMessage": "Sprawdź skrzynkę odbiorczą i kliknij link do resetowania hasła.",
       "resendEmail": "Wyślij ponownie",
-      "checkSpam": "Jeśli nie widzisz e-maila, sprawdź folder ze spamem."
+      "checkSpam": "Jeśli nie widzisz e-maila, sprawdź folder ze spamem.",
+      "sentToast": "Wysłano e-mail do resetowania hasła",
+      "sendFailed": "Nie udało się wysłać e-maila do resetowania hasła"
     },
     "resetPassword": {
       "title": "Resetowanie hasła",
@@ -176,7 +187,10 @@
       "successMessage": "Twoje hasło zostało pomyślnie zmienione. Możesz się teraz zalogować.",
       "invalidLink": "Nieprawidłowy lub wygasły link",
       "invalidLinkMessage": "Ten link do resetowania hasła jest nieprawidłowy lub wygasł. Poproś o nowy.",
-      "requestNewLink": "Poproś o nowy link"
+      "requestNewLink": "Poproś o nowy link",
+      "resetFailed": "Nie udało się zresetować hasła",
+      "successToast": "Hasło zostało zresetowane",
+      "passwordComplexity": "Hasło musi zawierać wielką literę, małą literę, cyfrę i znak specjalny"
     },
     "passwordRequirements": {
       "title": "Hasło musi zawierać:",
@@ -301,7 +315,31 @@
     "emailSendFailed": "Nie udało się wysłać e-maila",
     "noteRequired": "Notatka nie może być pusta",
     "noteAdded": "Notatka została pomyślnie dodana",
-    "noteAddFailed": "Nie udało się dodać notatki"
+    "noteAddFailed": "Nie udało się dodać notatki",
+    "actions": {
+      "title": "Akcje",
+      "startScreening": "Rozpocznij selekcję",
+      "moveToInterview": "Przenieś do rozmowy",
+      "hire": "Zatrudnij kandydata",
+      "reject": "Odrzuć",
+      "scheduleVideo": "Zaplanuj rozmowę wideo",
+      "scheduleOnsite": "Zaplanuj rozmowę na miejscu",
+      "sendEmail": "Wyślij e-mail",
+      "addNote": "Dodaj notatkę",
+      "emailDialogTitle": "Wyślij e-mail do kandydata",
+      "emailDialogDescription": "Napisz wiadomość, którą chcesz wysłać",
+      "subject": "Temat",
+      "subjectPlaceholder": "Temat wiadomości",
+      "message": "Wiadomość",
+      "messagePlaceholder": "Treść wiadomości…",
+      "cancel": "Anuluj",
+      "send": "Wyślij",
+      "noteDialogTitle": "Dodaj notatkę",
+      "noteDialogDescription": "Wewnętrzna notatka o tym kandydacie",
+      "note": "Notatka",
+      "notePlaceholder": "Napisz notatkę…",
+      "add": "Dodaj"
+    }
   },
   "employer": {
     "dashboard": "Panel ATS",
@@ -413,13 +451,33 @@
       "selectAssessment": "Test",
       "selectAssessmentPlaceholder": "Wybierz test",
       "noAssessments": "Nie znaleziono testów. Najpierw utwórz test w sekcji Testy.",
-      "draft": "wersja robocza"
+      "draft": "wersja robocza",
+      "adPreviewAlt": "Podgląd grafiki ogłoszenia",
+      "uploadFailed": "Przesyłanie nie powiodło się",
+      "createFailed": "Nie udało się utworzyć oferty"
     },
     "editJob": {
       "title": "Edytuj ofertę pracy",
       "subtitle": "Zaktualizuj szczegóły swojej oferty pracy",
       "save": "Zapisz zmiany",
-      "saving": "Zapisywanie..."
+      "saving": "Zapisywanie...",
+      "notFound": "Nie znaleziono oferty",
+      "loadFailed": "Nie udało się wczytać oferty",
+      "updateFailed": "Nie udało się zaktualizować oferty",
+      "updated": "Oferta została zaktualizowana",
+      "statusFailed": "Nie udało się zmienić statusu",
+      "confirmClose": "Czy na pewno chcesz zamknąć tę ofertę? Tej operacji nie można cofnąć.",
+      "closeFailed": "Nie udało się zamknąć oferty",
+      "closed": "Oferta została zamknięta",
+      "loading": "Wczytywanie szczegółów oferty…",
+      "statusActions": {
+        "resume": "Wznów",
+        "publish": "Opublikuj",
+        "pause": "Wstrzymaj",
+        "backToDraft": "Przywróć do wersji roboczej"
+      },
+      "closing": "Zamykanie…",
+      "closeJob": "Zamknij ofertę"
     },
     "edit": "Edytuj",
     "detail": "Szczegóły",
@@ -482,7 +540,10 @@
       "statInProgress": "W trakcie",
       "statInterview": "Rozmowa",
       "prev": "Poprzednia",
-      "next": "Następna"
+      "next": "Następna",
+      "paginationLabel": "Paginacja kandydatów",
+      "previousPage": "Poprzednia strona",
+      "nextPage": "Następna strona"
     },
     "pipeline": {
       "title": "Proces rekrutacji",
@@ -604,7 +665,9 @@
       "requiredFields": "Temat i treść wiadomości są wymagane",
       "sendFailed": "Nie udało się wysłać e-maili",
       "partialSuccess": "Wysłano {sent}, nie powiodło się {failed}",
-      "sendSuccess": "Wysłano {count} e-maili"
+      "sendSuccess": "Wysłano {count} e-maili",
+      "templateLabel": "Szablon",
+      "noTemplate": "Bez szablonu"
     },
     "interviewDialog": {
       "title": "Zaplanuj rozmowę",
@@ -665,7 +728,9 @@
       "filter": "Filtruj",
       "sortDateDesc": "Najnowsze",
       "sortDateAsc": "Najstarsze",
-      "sortScoreDesc": "Najwyższy wynik"
+      "sortScoreDesc": "Najwyższy wynik",
+      "searchPlaceholder": "Imię lub e-mail",
+      "searchLabel": "Szukaj kandydata"
     },
     "summaryCard": {
       "matchBadge": "{score}% dopasowania",
@@ -699,7 +764,25 @@
       "inviteCount": "{count, plural, =0 {jeszcze nie wysłano} one {# zaproszenie} few {# zaproszenia} many {# zaproszeń} other {# zaproszeń}}",
       "duration": "{minutes} min"
     },
-    "careerPageTab": "Strona kariery"
+    "careerPageTab": "Strona kariery",
+    "settingsTabs": {
+      "profile": "Profil firmy",
+      "team": "Członkowie zespołu",
+      "billing": "Rozliczenia",
+      "notifications": "Powiadomienia"
+    },
+    "quickLinks": {
+      "tasks": "Zadania i przypomnienia",
+      "analytics": "Statystyki rekrutacji",
+      "sequences": "Sekwencje e-mail",
+      "assessments": "Testy umiejętności"
+    },
+    "exportCsv": {
+      "success": "Eksport zakończony",
+      "failed": "Eksport nie powiódł się. Spróbuj ponownie.",
+      "exporting": "Eksportowanie…",
+      "button": "Eksportuj CSV"
+    }
   },
   "common": {
     "cancel": "Anuluj",
@@ -720,6 +803,12 @@
       "retry": "Spróbuj ponownie",
       "reload": "Odśwież stronę",
       "inline": "Nie udało się załadować tej sekcji"
+    },
+    "jobStatus": {
+      "DRAFT": "Wersja robocza",
+      "PUBLISHED": "Opublikowana",
+      "PAUSED": "Wstrzymana",
+      "CLOSED": "Zamknięta"
     }
   },
   "forEmployers": {
@@ -899,7 +988,8 @@
       "subtitle": "Dołącz do setek firm, które nam ufają",
       "startFree": "Zacznij za darmo",
       "login": "Zaloguj się"
-    }
+    },
+    "checkoutFailed": "Nie udało się rozpocząć płatności"
   },
   "createCV": {
     "title": "Stwórz swoje profesjonalne CV",
@@ -921,7 +1011,8 @@
         "position": "Stanowisko",
         "period": "Okres",
         "description": "Opis",
-        "current": "Obecnie tu pracuję"
+        "current": "Obecnie tu pracuję",
+        "present": "Obecnie"
       },
       "education": {
         "title": "Wykształcenie",
@@ -935,20 +1026,32 @@
         "title": "Umiejętności",
         "add": "Dodaj umiejętność",
         "skill": "Umiejętność",
-        "level": "Poziom"
+        "level": "Poziom",
+        "levelPlaceholder": "Początkujący, Zaawansowany, Ekspert",
+        "defaultLevel": "Zaawansowany"
       },
       "languages": {
         "title": "Języki",
         "add": "Dodaj język",
         "language": "Język",
-        "proficiency": "Biegłość"
+        "proficiency": "Biegłość",
+        "proficiencyPlaceholder": "Ojczysty, biegły, średniozaawansowany, podstawowy"
+      },
+      "interests": {
+        "title": "Zainteresowania i hobby",
+        "add": "Dodaj",
+        "empty": "Np. turystyka, czytanie, piłka nożna… (oddzielnie od umiejętności zawodowych)",
+        "placeholder": "Zainteresowanie / hobby"
       }
     },
     "actions": {
       "generate": "Wygeneruj CV za pomocą AI",
       "preview": "Podgląd",
       "download": "Pobierz PDF",
-      "save": "Zapisz szkic"
+      "save": "Zapisz szkic",
+      "saved": "✓ Zapisano",
+      "downloading": "Pobieranie…",
+      "close": "Zamknij"
     },
     "aiHelper": {
       "title": "Asystent AI",
@@ -989,6 +1092,37 @@
         "try_docx": "Spróbuj formatu DOCX zamiast PDF lub wypełnij formularz ręcznie",
         "manual_fill": "Proszę wypełnić formularz ręcznie"
       }
+    },
+    "photo": {
+      "invalidType": "Nieobsługiwany format. Użyj JPG, PNG lub WEBP.",
+      "tooLarge": "Zdjęcie jest za duże (maks. 5 MB).",
+      "uploadFailed": "Przesyłanie zdjęcia nie powiodło się. Spróbuj ponownie.",
+      "alt": "Zdjęcie profilowe",
+      "uploading": "Przesyłanie…",
+      "change": "Zmień zdjęcie",
+      "upload": "Prześlij zdjęcie",
+      "remove": "Usuń",
+      "hint": "JPG, PNG lub WEBP · maks. 5 MB"
+    },
+    "profile": {
+      "loginRequired": "Zaloguj się, aby zapisać CV w profilu.",
+      "saveFailed": "Nie udało się zapisać w profilu.",
+      "saved": "✓ Zapisano w Twoim profilu",
+      "saveFailedRetry": "Nie udało się zapisać w profilu. Spróbuj ponownie.",
+      "saving": "Zapisywanie…",
+      "save": "Zapisz w profilu",
+      "login": "Zaloguj się",
+      "viewMyCvs": "Zobacz moje CV"
+    },
+    "tips": {
+      "title": "Wskazówki",
+      "actionVerbs": "Opisując doświadczenie, używaj czasowników akcji",
+      "quantify": "Wyrażaj osiągnięcia liczbami",
+      "concise": "Pisz zwięźle – maks. 2 strony",
+      "tailor": "Dopasuj CV do każdego stanowiska"
+    },
+    "preview": {
+      "namePlaceholder": "Twoje imię i nazwisko"
     }
   },
   "postJob": {
@@ -1039,7 +1173,8 @@
     "actions": {
       "preview": "Podgląd",
       "publish": "Opublikuj ofertę",
-      "saveDraft": "Zapisz jako szkic"
+      "saveDraft": "Zapisz jako szkic",
+      "publishing": "Publikowanie…"
     },
     "aiHelper": {
       "title": "Asystent AI",
@@ -1051,7 +1186,8 @@
       "successDescription": "Twoja oferta pracy została pomyślnie opublikowana.",
       "errorTitle": "Błąd",
       "draftSavedTitle": "Szkic zapisany",
-      "draftSavedDescription": "Twój szkic oferty pracy został zapisany lokalnie."
+      "draftSavedDescription": "Twój szkic oferty pracy został zapisany lokalnie.",
+      "errorDescription": "Nie udało się opublikować oferty"
     }
   },
   "jobDetail": {
@@ -1123,7 +1259,9 @@
     "fieldsAutoFilled": "Pola zostały wypełnione automatycznie",
     "parseError": "Błąd analizy",
     "parseErrorDescription": "Nie udało się przeanalizować CV. Proszę wypełnić formularz ręcznie.",
-    "parsingCV": "Analizuję CV..."
+    "parsingCV": "Analizuję CV...",
+    "cvNotAttached": "Aplikacja została wysłana, ale nie udało się dołączyć CV",
+    "cvNotAttachedDescription": "Swoje CV znajdziesz w panelu („Moje CV”) i możesz dołączyć je ponownie."
   },
   "errorPage": {
     "title": "Ups! Coś poszło nie tak",
@@ -1162,7 +1300,16 @@
     "topJobs": "Najpopularniejsze oferty według aplikacji",
     "jobTitle": "Nazwa stanowiska",
     "applications": "Aplikacje",
-    "noApplications": "Brak aplikacji"
+    "noApplications": "Brak aplikacji",
+    "applicationsByStage": "Aplikacje według etapu",
+    "views": "Wyświetlenia",
+    "stats": {
+      "total": "Wszystkie aplikacje",
+      "new": "Nowe",
+      "screening": "Selekcja",
+      "interview": "Rozmowa",
+      "hired": "Zatrudnieni"
+    }
   },
   "pageMetadata": {
     "home": {
@@ -1860,7 +2007,17 @@
     "yourAnswer": "Twoja odpowiedź:",
     "option": "Opcja {n}",
     "feedback": "Opinia:",
-    "details": "Szczegóły"
+    "details": "Szczegóły",
+    "page": {
+      "notFound": "Nie znaleziono testu",
+      "noPermission": "Nie masz uprawnień do wyświetlania wyników tego testu.",
+      "back": "Wróć do testów",
+      "defaultDescription": "Przeglądaj i analizuj wyniki testu",
+      "duration": "Czas trwania: {minutes} min",
+      "passingScore": "Próg zaliczenia: {score}%",
+      "sections": "{count, plural, one {# sekcja} few {# sekcje} many {# sekcji} other {# sekcji}}",
+      "questions": "{count, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
+    }
   },
   "settingsTabs": {
     "roles": {
@@ -2215,7 +2372,8 @@
     "step1": "Wyodrębniamy tekst z Twojego CV za pomocą zaawansowanego OCR",
     "step2": "Claude AI analizuje Twoje doświadczenie, wykształcenie i umiejętności",
     "step3": "Możesz sprawdzić i edytować wyodrębnione informacje",
-    "step4": "Twoje CV jest dopasowywane do odpowiednich ofert pracy"
+    "step4": "Twoje CV jest dopasowywane do odpowiednich ofert pracy",
+    "parseFailed": "Nie udało się przetworzyć CV"
   },
   "profilePage": {
     "backToDashboard": "Wróć do panelu",
@@ -4423,5 +4581,258 @@
       "unreadCount": "{count, plural, one {# nowa wiadomość} few {# nowe wiadomości} other {# nowych wiadomości}}",
       "digestFooter": "Podsumowanie wysyłamy najczęściej w wybranym przez Ciebie odstępie. Zmienisz je lub wyłączysz na stronie Wiadomości."
     }
+  },
+  "academy": {
+    "badge": "Akademia JobSphere",
+    "heroTitle": "Znajdź wymarzoną pracę",
+    "heroSubtitle": "Bezpłatne materiały edukacyjne, które zwiększą Twoje szanse na rynku pracy. Od pisania CV po negocjowanie wynagrodzenia.",
+    "statModules": "{count, plural, one {# moduł} few {# moduły} many {# modułów} other {# modułu}}",
+    "statTime": "~2 godziny łącznie",
+    "statFree": "Całkowicie za darmo",
+    "modulesHeading": "Moduły szkoleniowe",
+    "readingTime": "{minutes} min czytania",
+    "startModule": "Rozpocznij moduł",
+    "ctaTitle": "Gotowy, by zacząć?",
+    "ctaBody": "Załóż konto i śledź swoje postępy. Zapisuj notatki i wracaj do materiałów, kiedy tylko potrzebujesz.",
+    "ctaSignup": "Załóż konto",
+    "ctaBrowse": "Przeglądaj oferty",
+    "difficulty": {
+      "beginner": "Początkujący",
+      "intermediate": "Średniozaawansowany",
+      "advanced": "Zaawansowany"
+    },
+    "module": {
+      "back": "Wróć do Akademii",
+      "tips": "Wskazówki",
+      "warnings": "Uwaga",
+      "previous": "Poprzedni moduł",
+      "next": "Następny moduł",
+      "findJob": "Znajdź pracę",
+      "contentLanguageNotice": "Pełna treść tego modułu jest na razie dostępna tylko w języku słowackim."
+    },
+    "modules": {
+      "cvBasics": {
+        "title": "Jak napisać idealne CV",
+        "description": "Naucz się tworzyć profesjonalne CV, które zainteresuje rekruterów i przejdzie przez systemy ATS.",
+        "topics": {
+          "structure": "Struktura CV",
+          "keywords": "Słowa kluczowe",
+          "formatting": "Formatowanie",
+          "mistakes": "Częste błędy"
+        }
+      },
+      "coverLetter": {
+        "title": "List motywacyjny, który sprzedaje",
+        "description": "Naucz się pisać listy motywacyjne, które wyróżnią Cię spośród innych kandydatów.",
+        "topics": {
+          "personalization": "Personalizacja",
+          "storytelling": "Storytelling",
+          "structure": "Struktura",
+          "callToAction": "Wezwanie do działania"
+        }
+      },
+      "jobSearch": {
+        "title": "Skuteczne szukanie pracy",
+        "description": "Strategie i techniki systematycznego szukania wymarzonej pracy.",
+        "topics": {
+          "jobPortals": "Portale z ofertami",
+          "networking": "Networking",
+          "directOutreach": "Bezpośredni kontakt",
+          "companyTracking": "Obserwowanie firm"
+        }
+      },
+      "linkedin": {
+        "title": "LinkedIn jak profesjonalista",
+        "description": "Zoptymalizuj swój profil na LinkedIn i buduj sieć kontaktów zawodowych.",
+        "topics": {
+          "headline": "Nagłówek i podsumowanie",
+          "recommendations": "Rekomendacje",
+          "content": "Content marketing",
+          "networking": "Wskazówki networkingowe"
+        }
+      },
+      "interviewPrep": {
+        "title": "Przygotowanie do rozmowy kwalifikacyjnej",
+        "description": "Kompleksowy przewodnik po przygotowaniu do rozmowy — od researchu po strój.",
+        "topics": {
+          "research": "Research firmy",
+          "questions": "Częste pytania",
+          "star": "Metoda STAR",
+          "bodyLanguage": "Mowa ciała"
+        }
+      },
+      "salaryNegotiation": {
+        "title": "Negocjowanie wynagrodzenia",
+        "description": "Naucz się pewnie negocjować wynagrodzenie i benefity.",
+        "topics": {
+          "research": "Analiza wynagrodzeń",
+          "timing": "Wybór momentu",
+          "arguments": "Argumentacja",
+          "benefits": "Alternatywne benefity"
+        }
+      },
+      "personalBrand": {
+        "title": "Budowanie marki osobistej",
+        "description": "Stwórz silną markę zawodową, która wyróżni Cię na rynku pracy.",
+        "topics": {
+          "online": "Obecność online",
+          "portfolio": "Portfolio",
+          "thoughtLeadership": "Pozycja eksperta",
+          "consistency": "Spójność"
+        }
+      },
+      "careerChange": {
+        "title": "Zmiana kariery krok po kroku",
+        "description": "Praktyczny przewodnik dla osób, które chcą zmienić branżę lub zawód.",
+        "topics": {
+          "selfAssessment": "Samoocena",
+          "transferable": "Umiejętności przenoszalne",
+          "reskilling": "Przekwalifikowanie",
+          "networking": "Networking w nowej branży"
+        }
+      }
+    }
+  },
+  "savedJobs": {
+    "backToDashboard": "Wróć do panelu",
+    "title": "Zapisane oferty",
+    "count": "{count, plural, one {# zapisana oferta} few {# zapisane oferty} many {# zapisanych ofert} other {# zapisanej oferty}}",
+    "emptyTitle": "Brak zapisanych ofert",
+    "emptyBody": "Gdy znajdziesz interesującą ofertę, kliknij serce, aby zapisać ją tutaj na później.",
+    "browseJobs": "Przeglądaj oferty",
+    "salaryUpTo": "Do {amount}",
+    "savedOn": "Zapisano {date}",
+    "inactive": "Nieaktywna",
+    "apply": "Aplikuj",
+    "viewDetail": "Zobacz szczegóły",
+    "temporary": "Praca tymczasowa"
+  },
+  "myCvs": {
+    "loginPrompt": "Zaloguj się, aby zobaczyć swoje CV.",
+    "login": "Zaloguj się",
+    "title": "Moje CV",
+    "subtitle": "CV zapisane w Twoim profilu",
+    "upload": "Prześlij CV",
+    "create": "Utwórz CV",
+    "loadError": "Nie udało się wczytać Twoich CV.",
+    "retry": "Spróbuj ponownie",
+    "empty": "Nie masz jeszcze zapisanego CV. <link>Utwórz pierwsze</link> lub prześlij istniejące.",
+    "uploaded": "Przesłane",
+    "created": "Utworzone",
+    "updatedOn": "Zaktualizowano {date}",
+    "view": "Podgląd",
+    "delete": "Usuń CV",
+    "close": "Zamknij",
+    "downloading": "Pobieranie…",
+    "downloadPdf": "Pobierz PDF",
+    "downloadError": "Pobieranie nie powiodło się, spróbuj ponownie."
+  },
+  "candidateSearch": {
+    "sendAssessmentFailed": "Nie udało się wysłać testu",
+    "assessmentSent": "Test został wysłany",
+    "jobNotFound": "Nie znaleziono oferty",
+    "error": "Błąd",
+    "loadJobFailed": "Nie udało się wczytać oferty",
+    "searchFailed": "Wyszukiwanie kandydatów nie powiodło się",
+    "searchComplete": "Wyszukiwanie zakończone",
+    "foundCandidates": "{count, plural, one {Znaleziono # kandydata} few {Znaleziono # kandydatów} many {Znaleziono # kandydatów} other {Znaleziono # kandydata}}",
+    "filtersTitle": "Filtry wyszukiwania",
+    "topN": "Top {count}",
+    "maxResults": "Maks. liczba wyników",
+    "minScore": "Minimalne dopasowanie ({percent}%)",
+    "searching": "Wyszukiwanie…",
+    "search": "Szukaj",
+    "resultsLabel": "Wyniki:",
+    "emptyState": "Ustaw filtry i kliknij Szukaj, aby znaleźć pasujących kandydatów.",
+    "noResults": "Żaden kandydat nie spełnia Twoich kryteriów.",
+    "noResultsHint": "Spróbuj obniżyć minimalne dopasowanie.",
+    "anonymous": "Anonimowy kandydat",
+    "matchPercent": "Dopasowanie {percent}%",
+    "matchedSection": "Dopasowana sekcja:",
+    "availableFrom": "Dostępny od {date}",
+    "viewProfile": "Zobacz profil",
+    "contact": "Kontakt",
+    "sendAssessmentTo": "Wyślij test do: {name}",
+    "thisCandidate": "ten kandydat",
+    "sending": "Wysyłanie…",
+    "sendAssessment": "Wyślij test…"
+  },
+  "authError": {
+    "Configuration": {
+      "title": "Błąd konfiguracji",
+      "description": "Wystąpił błąd konfiguracji logowania. Skontaktuj się z administratorem."
+    },
+    "AccessDenied": {
+      "title": "Odmowa dostępu",
+      "description": "Nie masz uprawnień do tej strony."
+    },
+    "Verification": {
+      "title": "Błąd weryfikacji",
+      "description": "Link weryfikacyjny wygasł lub został już użyty."
+    },
+    "OAuthSignin": {
+      "title": "Błąd logowania",
+      "description": "Nie udało się rozpocząć logowania przez zewnętrznego dostawcę."
+    },
+    "OAuthCallback": {
+      "title": "Błąd logowania",
+      "description": "Wystąpił błąd podczas przetwarzania odpowiedzi dostawcy (Google, Microsoft)."
+    },
+    "OAuthCreateAccount": {
+      "title": "Błąd tworzenia konta",
+      "description": "Nie udało się utworzyć konta przez zewnętrznego dostawcę."
+    },
+    "EmailCreateAccount": {
+      "title": "Błąd tworzenia konta",
+      "description": "Nie udało się utworzyć konta z tym adresem e-mail."
+    },
+    "Callback": {
+      "title": "Błąd logowania",
+      "description": "Wystąpił błąd podczas przetwarzania logowania."
+    },
+    "OAuthAccountNotLinked": {
+      "title": "Konto nie jest połączone",
+      "description": "Ten adres e-mail jest już zarejestrowany z inną metodą logowania. Użyj pierwotnej metody logowania."
+    },
+    "EmailSignin": {
+      "title": "Błąd wysyłania e-maila",
+      "description": "Nie udało się wysłać e-maila z logowaniem."
+    },
+    "CredentialsSignin": {
+      "title": "Nieprawidłowe dane logowania",
+      "description": "E-mail lub hasło są nieprawidłowe. Spróbuj ponownie."
+    },
+    "SessionRequired": {
+      "title": "Wymagane logowanie",
+      "description": "Aby uzyskać dostęp do tej strony, musisz się zalogować."
+    },
+    "Default": {
+      "title": "Błąd uwierzytelniania",
+      "description": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
+    },
+    "whatDoesItMean": "Co to oznacza?",
+    "notLinkedHelp": "Twój e-mail jest już zarejestrowany z hasłem. Zaloguj się e-mailem i hasłem lub użyj opcji „Nie pamiętasz hasła?”.",
+    "tryAgain": "Spróbuj ponownie",
+    "backHome": "Wróć na stronę główną"
+  },
+  "a11y": {
+    "changeLanguage": "Zmień język, bieżący: {language}",
+    "languageOptions": "Wybór języka",
+    "switchTo": "Przełącz na {language}",
+    "skipToContent": "Przejdź do treści głównej"
+  },
+  "companies": {
+    "title": "Profile firm",
+    "subtitle": "Poznaj firmy, które szukają nowych współpracowników w JobSphere.",
+    "empty": "Nie ma tu jeszcze żadnych firm.",
+    "openPositionsCount": "{count, plural, one {# otwarta oferta} few {# otwarte oferty} many {# otwartych ofert} other {# otwartej oferty}}",
+    "openPositions": "Otwarte oferty",
+    "noJobs": "Ta firma nie ma obecnie opublikowanych ofert."
+  },
+  "candidateApplications": {
+    "title": "Aplikacje ({count})",
+    "positionRemoved": "Oferta została usunięta",
+    "appliedOn": "Aplikacja {date}",
+    "rejectedOn": "Odrzucono {date}"
   }
 }
