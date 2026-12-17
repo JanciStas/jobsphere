@@ -3834,5 +3834,100 @@
       "employers": "Für Arbeitgeber"
     },
     "footerLink": "FAQ"
+  },
+  "chat": {
+    "nav": "Nachrichten",
+    "title": "Nachrichten",
+    "description": "Unterhaltungen mit Kandidaten und Unternehmen zu jeder Bewerbung.",
+    "conversations": "Unterhaltungen",
+    "emptyList": "Sie haben noch keine Unterhaltungen.",
+    "emptyListHintCandidate": "Eine Unterhaltung mit dem Unternehmen starten Sie im Detail Ihrer Bewerbung über „Nachricht schreiben“.",
+    "emptyListHintOrg": "Eine Unterhaltung mit dem Kandidaten starten Sie im Bewerberdetail über „Nachricht schreiben“.",
+    "selectConversation": "Wählen Sie eine Unterhaltung aus der Liste.",
+    "emptyThread": "Noch keine Nachrichten. Schreiben Sie die erste.",
+    "back": "Zurück zu den Unterhaltungen",
+    "loadOlder": "Ältere Nachrichten laden",
+    "loading": "Wird geladen…",
+    "composerLabel": "Nachricht",
+    "composerPlaceholder": "Nachricht schreiben…",
+    "composerHint": "Enter sendet, Umschalt+Enter fügt eine neue Zeile ein",
+    "send": "Senden",
+    "sending": "Wird gesendet…",
+    "sendFailed": "Die Nachricht konnte nicht gesendet werden.",
+    "retry": "Erneut versuchen",
+    "tooLong": "Eine Nachricht darf höchstens {max} Zeichen haben.",
+    "rateLimited": "Sie senden zu schnell Nachrichten. Versuchen Sie es gleich noch einmal.",
+    "loadFailed": "Die Nachrichten konnten nicht geladen werden.",
+    "notMigrated": "Nachrichten sind noch nicht verfügbar.",
+    "you": "Sie",
+    "candidate": "Kandidat",
+    "unreadAria": "{count, plural, one {# ungelesene Nachricht} other {# ungelesene Nachrichten}}",
+    "noMessagesYet": "Noch keine Nachrichten",
+    "openChat": "Nachricht schreiben",
+    "noCandidateAccount": "Dieser Kandidat hat kein JobSphere-Konto, daher ist kein Chat möglich. Kontaktieren Sie ihn per E-Mail oder Telefon.",
+    "openChatFailed": "Die Unterhaltung konnte nicht geöffnet werden.",
+    "proposeInterview": "Interview vorschlagen",
+    "proposalFailed": "Der Interviewvorschlag konnte nicht in die Unterhaltung eingefügt werden.",
+    "interview": {
+      "title": "Interviewvorschlag",
+      "type": {
+        "VIDEO": "Videoanruf",
+        "ONSITE": "Vor Ort",
+        "PHONE": "Telefonisch"
+      },
+      "duration": "{minutes} Min.",
+      "join": "Teilnehmen",
+      "canceled": "Das Interview wurde abgesagt.",
+      "done": "Das Interview hat stattgefunden.",
+      "confirm": "Bestätigen",
+      "reschedule": "Anderen Termin anfragen",
+      "notePlaceholder": "Notiz (optional) – z. B. wann es Ihnen passt",
+      "noteLabel": "Notiz",
+      "submit": "Senden",
+      "cancel": "Abbrechen",
+      "confirmed": "Termin bestätigt",
+      "rescheduleRequested": "Anderer Termin angefragt",
+      "responseFailed": "Die Antwort konnte nicht gesendet werden.",
+      "awaiting": "Warten auf die Antwort des Kandidaten."
+    },
+    "system": {
+      "interviewConfirmed": "Der Kandidat hat den Interviewtermin bestätigt.",
+      "interviewReschedule": "Der Kandidat bittet um einen anderen Interviewtermin.",
+      "generic": "Systemnachricht",
+      "note": "Notiz: {note}"
+    },
+    "preview": {
+      "interviewProposal": "Interviewvorschlag",
+      "interviewConfirmed": "Interviewtermin bestätigt",
+      "interviewReschedule": "Anderer Interviewtermin angefragt",
+      "system": "Systemnachricht"
+    },
+    "digest": {
+      "settings": "E-Mail-Einstellungen für Nachrichten",
+      "label": "Zusammenfassung per E-Mail senden",
+      "never": "nie",
+      "every": "alle {minutes} Min.",
+      "hint": "Über die erste Nachricht einer Unterhaltung informieren wir Sie sofort per E-Mail, über weitere ungelesene in einer Zusammenfassung.",
+      "saved": "Einstellung gespeichert.",
+      "failed": "Die Einstellung konnte nicht gespeichert werden."
+    },
+    "notification": {
+      "interviewConfirmed": "Der Kandidat hat das Interview bestätigt",
+      "interviewReschedule": "Der Kandidat bittet um einen anderen Interviewtermin"
+    },
+    "email": {
+      "someone": "Ein JobSphere-Nutzer",
+      "newMessageSubject": "Sie haben eine neue Nachricht von {name}",
+      "newMessageHeading": "Sie haben eine neue Nachricht von {name}",
+      "newMessageIntro": "{name} hat Ihnen eine Nachricht zur Stelle „{job}“ geschickt.",
+      "openConversation": "Unterhaltung öffnen",
+      "openMessages": "Nachrichten öffnen",
+      "footer": "Dies ist eine automatische E-Mail von JobSphere. Wie oft wir Ihnen zu Nachrichten schreiben, stellen Sie auf der Seite Nachrichten ein.",
+      "digestSubject": "{count, plural, one {Sie haben # ungelesene Nachricht} other {Sie haben # ungelesene Nachrichten}} auf JobSphere",
+      "digestHeading": "{count, plural, one {Sie haben # ungelesene Nachricht} other {Sie haben # ungelesene Nachrichten}}",
+      "digestIntro": "Ihre ungelesenen Nachrichten ({conversations, plural, one {# Unterhaltung} other {# Unterhaltungen}}):",
+      "unreadCount": "{count, plural, one {# neue Nachricht} other {# neue Nachrichten}}",
+      "digestFooter": "Wir senden diese Zusammenfassung höchstens so oft wie das gewählte Intervall. Ändern oder deaktivieren Sie es auf der Seite Nachrichten."
+    }
   }
 }

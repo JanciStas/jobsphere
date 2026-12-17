@@ -3834,5 +3834,100 @@
       "employers": "Dla pracodawców"
     },
     "footerLink": "FAQ"
+  },
+  "chat": {
+    "nav": "Wiadomości",
+    "title": "Wiadomości",
+    "description": "Rozmowy z kandydatami i firmami dotyczące poszczególnych aplikacji.",
+    "conversations": "Rozmowy",
+    "emptyList": "Nie masz jeszcze żadnych rozmów.",
+    "emptyListHintCandidate": "Rozmowę z firmą rozpoczniesz w szczegółach swojej aplikacji przyciskiem „Napisz wiadomość”.",
+    "emptyListHintOrg": "Rozmowę z kandydatem rozpoczniesz w szczegółach kandydata przyciskiem „Napisz wiadomość”.",
+    "selectConversation": "Wybierz rozmowę z listy.",
+    "emptyThread": "Nie ma jeszcze wiadomości. Napisz pierwszą.",
+    "back": "Wróć do rozmów",
+    "loadOlder": "Wczytaj starsze wiadomości",
+    "loading": "Wczytywanie…",
+    "composerLabel": "Wiadomość",
+    "composerPlaceholder": "Napisz wiadomość…",
+    "composerHint": "Enter wysyła, Shift+Enter dodaje nową linię",
+    "send": "Wyślij",
+    "sending": "Wysyłanie…",
+    "sendFailed": "Nie udało się wysłać wiadomości.",
+    "retry": "Spróbuj ponownie",
+    "tooLong": "Wiadomość może mieć maksymalnie {max} znaków.",
+    "rateLimited": "Wysyłasz wiadomości zbyt szybko. Spróbuj za chwilę.",
+    "loadFailed": "Nie udało się wczytać wiadomości.",
+    "notMigrated": "Wiadomości nie są jeszcze dostępne.",
+    "you": "Ty",
+    "candidate": "Kandydat",
+    "unreadAria": "{count, plural, one {# nieprzeczytana wiadomość} few {# nieprzeczytane wiadomości} other {# nieprzeczytanych wiadomości}}",
+    "noMessagesYet": "Brak wiadomości",
+    "openChat": "Napisz wiadomość",
+    "noCandidateAccount": "Kandydat nie ma konta w JobSphere, więc nie możesz z nim rozmawiać na czacie. Skontaktuj się z nim e-mailem lub telefonicznie.",
+    "openChatFailed": "Nie udało się otworzyć rozmowy.",
+    "proposeInterview": "Zaproponuj rozmowę kwalifikacyjną",
+    "proposalFailed": "Nie udało się dodać propozycji rozmowy do czatu.",
+    "interview": {
+      "title": "Propozycja rozmowy kwalifikacyjnej",
+      "type": {
+        "VIDEO": "Rozmowa wideo",
+        "ONSITE": "Osobiście",
+        "PHONE": "Telefonicznie"
+      },
+      "duration": "{minutes} min",
+      "join": "Dołącz",
+      "canceled": "Rozmowa została odwołana.",
+      "done": "Rozmowa się odbyła.",
+      "confirm": "Potwierdź",
+      "reschedule": "Poproś o inny termin",
+      "notePlaceholder": "Notatka (opcjonalnie) – np. kiedy Ci pasuje",
+      "noteLabel": "Notatka",
+      "submit": "Wyślij",
+      "cancel": "Anuluj",
+      "confirmed": "Termin potwierdzony",
+      "rescheduleRequested": "Poproszono o inny termin",
+      "responseFailed": "Nie udało się wysłać odpowiedzi.",
+      "awaiting": "Oczekiwanie na odpowiedź kandydata."
+    },
+    "system": {
+      "interviewConfirmed": "Kandydat potwierdził termin rozmowy.",
+      "interviewReschedule": "Kandydat poprosił o inny termin rozmowy.",
+      "generic": "Wiadomość systemowa",
+      "note": "Notatka: {note}"
+    },
+    "preview": {
+      "interviewProposal": "Propozycja rozmowy",
+      "interviewConfirmed": "Termin rozmowy potwierdzony",
+      "interviewReschedule": "Prośba o inny termin rozmowy",
+      "system": "Wiadomość systemowa"
+    },
+    "digest": {
+      "settings": "Ustawienia e-maili o wiadomościach",
+      "label": "Wysyłaj podsumowanie e-mailem",
+      "never": "nigdy",
+      "every": "co {minutes} min",
+      "hint": "O pierwszej wiadomości w rozmowie poinformujemy Cię e-mailem od razu, o kolejnych nieprzeczytanych w podsumowaniu.",
+      "saved": "Ustawienie zapisane.",
+      "failed": "Nie udało się zapisać ustawienia."
+    },
+    "notification": {
+      "interviewConfirmed": "Kandydat potwierdził rozmowę",
+      "interviewReschedule": "Kandydat prosi o inny termin rozmowy"
+    },
+    "email": {
+      "someone": "Użytkownik JobSphere",
+      "newMessageSubject": "Masz nową wiadomość od {name}",
+      "newMessageHeading": "Masz nową wiadomość od {name}",
+      "newMessageIntro": "{name} wysłał(a) Ci wiadomość dotyczącą stanowiska „{job}”.",
+      "openConversation": "Otwórz rozmowę",
+      "openMessages": "Otwórz wiadomości",
+      "footer": "To jest automatyczny e-mail JobSphere. Jak często wysyłamy e-maile o wiadomościach, ustawisz na stronie Wiadomości.",
+      "digestSubject": "{count, plural, one {Masz # nieprzeczytaną wiadomość} few {Masz # nieprzeczytane wiadomości} other {Masz # nieprzeczytanych wiadomości}} w JobSphere",
+      "digestHeading": "{count, plural, one {Masz # nieprzeczytaną wiadomość} few {Masz # nieprzeczytane wiadomości} other {Masz # nieprzeczytanych wiadomości}}",
+      "digestIntro": "Twoje nieprzeczytane wiadomości ({conversations, plural, one {# rozmowa} few {# rozmowy} other {# rozmów}}):",
+      "unreadCount": "{count, plural, one {# nowa wiadomość} few {# nowe wiadomości} other {# nowych wiadomości}}",
+      "digestFooter": "Podsumowanie wysyłamy najczęściej w wybranym przez Ciebie odstępie. Zmienisz je lub wyłączysz na stronie Wiadomości."
+    }
   }
 }
