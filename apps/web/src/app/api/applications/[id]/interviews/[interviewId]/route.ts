@@ -19,6 +19,11 @@ import { logger } from '@/lib/logger'
 import { handleApiError } from '@/lib/errors'
 import { withCsrfProtection } from '@/lib/csrf'
 import { withRateLimit } from '@/lib/rate-limit'
+import {
+  interviewChangedMaterially,
+  notifyInterviewCanceled,
+  notifyInterviewUpdated,
+} from '@/lib/interviews/notifications'
 
 export const runtime = 'nodejs'
 
@@ -110,6 +115,12 @@ export const PATCH = withCsrfProtection(
             ...(data.meetingUrl !== undefined && { meetingUrl: data.meetingUrl }),
             ...(data.notes !== undefined && { notes: data.notes }),
             ...(data.status !== undefined && { status: data.status }),
+            // A moved interview is owed fresh reminders for the new slot.
+            ...(data.scheduledAt !== undefined &&
+              new Date(data.scheduledAt).getTime() !== interview.scheduledAt.getTime() && {
+                reminderDayBeforeSentAt: null,
+                reminderHourBeforeSentAt: null,
+              }),
           },
         })
 
@@ -130,6 +141,24 @@ export const PATCH = withCsrfProtection(
         }
 
         logger.info('Interview updated', { interviewId: parsed.interviewId })
+
+        // Attendees hear about a cancellation, or about a change to when/where/how —
+        // not about an edited note or a DONE flag. Best-effort, never throws.
+        try {
+          if (updated.status === 'CANCELED') {
+            await notifyInterviewCanceled(updated.id, { actorUserId: session.user.id })
+          } else if (
+            updated.status === 'SCHEDULED' &&
+            interviewChangedMaterially(interview, updated)
+          ) {
+            await notifyInterviewUpdated(updated.id, { actorUserId: session.user.id })
+          }
+        } catch (error) {
+          logger.warn('Interview update notification skipped', {
+            interviewId: parsed.interviewId,
+            error: error instanceof Error ? error.name : 'unknown',
+          })
+        }
 
         return NextResponse.json({ interview: updated })
       } catch (error) {
@@ -181,6 +210,10 @@ export const DELETE = withCsrfProtection(
         })
 
         logger.info('Interview cancelled', { interviewId: parsed.interviewId })
+
+        if (interview.status !== 'CANCELED') {
+          await notifyInterviewCanceled(cancelled.id, { actorUserId: session.user.id })
+        }
 
         return NextResponse.json({ interview: cancelled })
       } catch (error) {

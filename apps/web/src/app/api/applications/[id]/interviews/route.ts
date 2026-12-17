@@ -5,6 +5,7 @@ import { withCsrfProtection } from '@/lib/csrf'
 import { withRateLimit } from '@/lib/rate-limit'
 import { sanitizeNote } from '@/lib/sanitize'
 import { logger } from '@/lib/logger'
+import { notifyInterviewScheduled } from '@/lib/interviews/notifications'
 import { z } from 'zod'
 
 export const runtime = 'nodejs'
@@ -167,6 +168,10 @@ export const POST = withCsrfProtection(
             },
           },
         })
+
+        // Tell the candidate and the attendees. Best-effort: never throws, so a
+        // mail outage cannot turn a saved interview into an error response.
+        await notifyInterviewScheduled(interview.id, { actorUserId: session.user.id })
 
         return NextResponse.json({ interview }, { status: 201 })
       } catch (error) {

@@ -19,7 +19,11 @@ vi.mock('@/lib/logger', () => ({
 }))
 vi.mock('@/lib/sanitize', () => ({ sanitizeNote: (s: string) => s }))
 
-const { auth } = vi.hoisted(() => ({ auth: vi.fn() }))
+const { auth, notifyInterviewScheduled } = vi.hoisted(() => ({
+  auth: vi.fn(),
+  notifyInterviewScheduled: vi.fn(),
+}))
+vi.mock('@/lib/interviews/notifications', () => ({ notifyInterviewScheduled }))
 vi.mock('@/lib/auth', () => ({ auth }))
 
 vi.mock('@/lib/prisma', () => ({
@@ -114,6 +118,14 @@ describe('POST /api/applications/[id]/interviews', () => {
       data: { stage: 'INTERVIEW' },
     })
     expect(prisma.applicationActivity.create).toHaveBeenCalledTimes(1)
+    // Candidate + attendees are notified after the write, with the actor excluded.
+    expect(notifyInterviewScheduled).toHaveBeenCalledWith('int-1', { actorUserId: 'user-1' })
+  })
+
+  it('does not notify anyone when the request is rejected', async () => {
+    vi.mocked(prisma.userOrgRole.findFirst).mockResolvedValueOnce(null as any)
+    await POST(req(validVideoBody), ctx as any)
+    expect(notifyInterviewScheduled).not.toHaveBeenCalled()
   })
 
   it('snapshots the branch address into location for an ONSITE interview', async () => {
