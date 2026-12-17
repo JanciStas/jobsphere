@@ -3950,7 +3950,8 @@
     "groups": {
       "home": "Home page",
       "pricing": "Pricing",
-      "forEmployers": "For employers"
+      "forEmployers": "For employers",
+      "footer": "Footer (all pages)"
     },
     "labels": {
       "hero_title": "Main heading",
@@ -3967,7 +3968,31 @@
       "forEmployers_hero_subtitle": "Subheading",
       "forEmployers_hero_cta_start": "Primary button",
       "forEmployers_cta_title": "Closing call to action — heading",
-      "forEmployers_cta_subtitle": "Closing call to action — text"
+      "forEmployers_cta_subtitle": "Closing call to action — text",
+      "homePage_latestJobs_title": "Latest jobs — heading",
+      "homePage_latestJobs_subtitle": "Latest jobs — text",
+      "homePage_latestJobs_viewAll": "Latest jobs — view all link",
+      "homePage_gigs_title": "Gigs — heading",
+      "homePage_gigs_subtitle": "Gigs — text",
+      "homePage_gigs_viewAll": "Gigs — view all link",
+      "homePage_companies_title": "Companies — heading",
+      "homePage_companies_subtitle": "Companies — text",
+      "homePage_companies_viewAll": "Companies — view all link",
+      "homePage_employers_title": "Employer band — heading",
+      "homePage_employers_subtitle": "Employer band — text",
+      "homePage_employers_point1": "Employer band — point 1",
+      "homePage_employers_point2": "Employer band — point 2",
+      "homePage_employers_point3": "Employer band — point 3",
+      "homePage_employers_postJob": "Employer band — main button",
+      "homePage_employers_pricing": "Employer band — pricing link",
+      "pricing_comparison_title": "Feature comparison — heading",
+      "pricing_comparison_subtitle": "Feature comparison — text",
+      "pricing_faq_title": "FAQ — heading",
+      "forEmployers_whyUs_title": "Why JobSphere — heading",
+      "forEmployers_whyUs_subtitle": "Why JobSphere — text",
+      "forEmployers_benefits_title": "Complete ATS — heading",
+      "forEmployers_benefits_subtitle": "Complete ATS — text",
+      "footer_tagline": "Footer tagline"
     },
     "overridden": "Customized",
     "builtIn": "Built-in text",
@@ -4834,5 +4859,30 @@
     "positionRemoved": "Position removed",
     "appliedOn": "Applied {date}",
     "rejectedOn": "Rejected {date}"
+  },
+  "cmsEditMode": {
+    "toggle": "Edit mode",
+    "on": "On",
+    "off": "Off",
+    "hint": "Click a text with a dashed outline, edit it and save. The change applies to the {locale} language only.",
+    "allTexts": "All texts: Admin → Content → Site texts",
+    "editAria": "Edit text: {text}",
+    "editHint": "Click to edit this text",
+    "editorLabel": "Edit site text",
+    "fieldLabel": "New text",
+    "save": "Save",
+    "cancel": "Cancel",
+    "reset": "Restore original text",
+    "shortcutsSingle": "Enter saves, Escape cancels.",
+    "shortcutsMultiline": "Ctrl+Enter saves, Escape cancels.",
+    "errors": {
+      "empty": "The text cannot be empty. Use “Restore original text” to bring back the built-in text.",
+      "invalid": "The text was rejected: at most {max} characters, no HTML or control characters.",
+      "forbidden": "You are not allowed to edit site texts. Sign in as a platform administrator.",
+      "notMigrated": "The CMS database tables do not exist yet, so changes cannot be saved.",
+      "rateLimited": "Too many changes at once. Please try again in a moment.",
+      "network": "The server is unreachable. Check your connection and try again.",
+      "failed": "Saving failed. Please try again."
+    }
   }
 }

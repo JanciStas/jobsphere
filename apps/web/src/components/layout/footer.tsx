@@ -1,8 +1,11 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useTranslations, useLocale } from 'next-intl'
+import { EditableText } from '@/components/cms/editable-text'
+import type { EditableTextProps } from '@/lib/cms/text-keys'
 
-export function Footer() {
+/** `tagline`: CMS-resolved text from the layout (editable in "Režim úprav"); else built-in. */
+export function Footer({ tagline }: { tagline?: EditableTextProps } = {}) {
   const t = useTranslations('footer')
   const tFaq = useTranslations('faqPage')
   const locale = useLocale()
@@ -55,7 +58,9 @@ export function Footer() {
               height={40}
               className="h-8 w-auto"
             />
-            <p className="mt-2 text-sm text-muted-foreground">{t('tagline')}</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {tagline ? <EditableText {...tagline} /> : t('tagline')}
+            </p>
           </div>
           {footerSections.map((section, index) => (
             <div key={index}>

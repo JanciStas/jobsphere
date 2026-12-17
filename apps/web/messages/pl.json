@@ -3950,7 +3950,8 @@
     "groups": {
       "home": "Strona główna",
       "pricing": "Cennik",
-      "forEmployers": "Dla pracodawców"
+      "forEmployers": "Dla pracodawców",
+      "footer": "Stopka (wszystkie strony)"
     },
     "labels": {
       "hero_title": "Główny nagłówek",
@@ -3967,7 +3968,31 @@
       "forEmployers_hero_subtitle": "Podtytuł",
       "forEmployers_hero_cta_start": "Główny przycisk",
       "forEmployers_cta_title": "Wezwanie do działania na końcu strony — nagłówek",
-      "forEmployers_cta_subtitle": "Wezwanie do działania na końcu strony — tekst"
+      "forEmployers_cta_subtitle": "Wezwanie do działania na końcu strony — tekst",
+      "homePage_latestJobs_title": "Najnowsze oferty — nagłówek",
+      "homePage_latestJobs_subtitle": "Najnowsze oferty — tekst",
+      "homePage_latestJobs_viewAll": "Najnowsze oferty — link do wszystkich",
+      "homePage_gigs_title": "Zlecenia — nagłówek",
+      "homePage_gigs_subtitle": "Zlecenia — tekst",
+      "homePage_gigs_viewAll": "Zlecenia — link do wszystkich",
+      "homePage_companies_title": "Firmy — nagłówek",
+      "homePage_companies_subtitle": "Firmy — tekst",
+      "homePage_companies_viewAll": "Firmy — link do wszystkich",
+      "homePage_employers_title": "Pas dla pracodawców — nagłówek",
+      "homePage_employers_subtitle": "Pas dla pracodawców — tekst",
+      "homePage_employers_point1": "Pas dla pracodawców — punkt 1",
+      "homePage_employers_point2": "Pas dla pracodawców — punkt 2",
+      "homePage_employers_point3": "Pas dla pracodawców — punkt 3",
+      "homePage_employers_postJob": "Pas dla pracodawców — główny przycisk",
+      "homePage_employers_pricing": "Pas dla pracodawców — link do cennika",
+      "pricing_comparison_title": "Porównanie funkcji — nagłówek",
+      "pricing_comparison_subtitle": "Porównanie funkcji — tekst",
+      "pricing_faq_title": "Częste pytania — nagłówek",
+      "forEmployers_whyUs_title": "Dlaczego JobSphere — nagłówek",
+      "forEmployers_whyUs_subtitle": "Dlaczego JobSphere — tekst",
+      "forEmployers_benefits_title": "Kompletny ATS — nagłówek",
+      "forEmployers_benefits_subtitle": "Kompletny ATS — tekst",
+      "footer_tagline": "Slogan w stopce"
     },
     "overridden": "Zmienione",
     "builtIn": "Tekst wbudowany",
@@ -4834,5 +4859,30 @@
     "positionRemoved": "Oferta została usunięta",
     "appliedOn": "Aplikacja {date}",
     "rejectedOn": "Odrzucono {date}"
+  },
+  "cmsEditMode": {
+    "toggle": "Tryb edycji",
+    "on": "Wł.",
+    "off": "Wył.",
+    "hint": "Kliknij tekst z przerywaną ramką, edytuj go i zapisz. Zmiana dotyczy tylko języka {locale}.",
+    "allTexts": "Wszystkie teksty: Admin → Treści → Teksty strony",
+    "editAria": "Edytuj tekst: {text}",
+    "editHint": "Kliknij, aby edytować tekst",
+    "editorLabel": "Edycja tekstu strony",
+    "fieldLabel": "Nowy tekst",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "reset": "Przywróć oryginalny tekst",
+    "shortcutsSingle": "Enter zapisuje, Escape anuluje.",
+    "shortcutsMultiline": "Ctrl+Enter zapisuje, Escape anuluje.",
+    "errors": {
+      "empty": "Tekst nie może być pusty. Oryginalny tekst przywrócisz przyciskiem „Przywróć oryginalny tekst”.",
+      "invalid": "Tekst został odrzucony: maksymalnie {max} znaków, bez HTML i znaków sterujących.",
+      "forbidden": "Nie masz uprawnień do edycji tekstów strony. Zaloguj się jako administrator platformy.",
+      "notMigrated": "Tabele CMS w bazie danych jeszcze nie istnieją, więc zmian nie można jeszcze zapisać.",
+      "rateLimited": "Zbyt wiele zmian naraz. Spróbuj ponownie za chwilę.",
+      "network": "Serwer jest niedostępny. Sprawdź połączenie i spróbuj ponownie.",
+      "failed": "Zapisywanie nie powiodło się. Spróbuj ponownie."
+    }
   }
 }

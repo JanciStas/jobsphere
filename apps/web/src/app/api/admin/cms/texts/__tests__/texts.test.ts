@@ -14,7 +14,7 @@ vi.mock('@/lib/logger', () => ({
 }))
 vi.mock('@/lib/rate-limit', () => ({ withRateLimit: (handler: any) => handler }))
 vi.mock('@/lib/csrf', () => ({ withCsrfProtection: (handler: any) => handler }))
-vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }))
+vi.mock('next/cache', () => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn() }))
 
 const { auth } = vi.hoisted(() => ({ auth: vi.fn() }))
 vi.mock('@/lib/auth', () => ({ auth }))
@@ -162,6 +162,32 @@ describe('PUT / DELETE', () => {
     expect((await res.json()).reset).toBe(false)
     expect(p.cmsText.delete).not.toHaveBeenCalled()
     expect(createAuditLog).not.toHaveBeenCalled()
+  })
+
+  it('accepts the on-page editable keys; the footer tagline purges each locale layout', async () => {
+    p.cmsText.findUnique.mockResolvedValue(null)
+    expect(
+      (await PUT(put({ ...VALID, key: 'homePage.gigs.title', value: 'Brigády' }))).status,
+    ).toBe(201)
+    expect(revalidatePath).toHaveBeenCalledWith('/sk')
+
+    vi.mocked(revalidatePath).mockClear()
+    expect(
+      (await PUT(put({ ...VALID, key: 'footer.tagline', value: 'Práca blízko vás' }))).status,
+    ).toBe(201)
+    expect(revalidatePath).toHaveBeenCalledWith('/sk', 'layout')
+    expect(revalidatePath).toHaveBeenCalledWith('/pl', 'layout')
+  })
+
+  it('new editable keys are still admin-only (401 / 403, nothing written)', async () => {
+    const body = { ...VALID, key: 'footer.tagline', value: 'X' }
+    auth.mockResolvedValue(null)
+    expect((await PUT(put(body))).status).toBe(401)
+    auth.mockResolvedValue({ user: { id: 'u1', isGlobalAdmin: false } })
+    expect((await PUT(put(body))).status).toBe(403)
+    expect((await DELETE(del('key=homePage.employers.title&locale=sk'))).status).toBe(403)
+    expect(p.cmsText.upsert).not.toHaveBeenCalled()
+    expect(p.cmsText.delete).not.toHaveBeenCalled()
   })
 
   it('503 with cms_not_migrated when the table is missing', async () => {

@@ -1,10 +1,12 @@
 import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cmsTexts } from '@/lib/cms/texts'
+import { EditableText } from '@/components/cms/editable-text'
 import { HeroSearch } from '@/components/home/hero-search'
 import { CompanyLogo, GigCard, JobCard } from '@/components/home/home-cards'
 import {
@@ -43,10 +45,10 @@ function SectionHeader({
   linkLabel,
 }: {
   id: string
-  title: string
-  subtitle?: string
+  title: ReactNode
+  subtitle?: ReactNode
   href: string
-  linkLabel: string
+  linkLabel: ReactNode
 }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -76,7 +78,8 @@ export default async function HomePage({ params }: Props) {
   // NOT the useTranslations() hook (calling a hook here crashes the render).
   const t = await getTranslations({ locale })
   const h = await getTranslations({ locale, namespace: 'homePage' })
-  // Admin overrides (CMS "Texty webu") for the whitelisted keys, else the built-in text.
+  // Admin overrides (CMS "Texty webu") for the whitelisted keys, else the built-in text;
+  // <EditableText {...tx.edit(key)} /> makes them editable in place for global admins.
   const tx = await cmsTexts(locale, t)
 
   const [stats, latestJobs, latestGigs, companies] = await Promise.all([
@@ -156,10 +159,10 @@ export default async function HomePage({ params }: Props) {
         <div className="container relative z-10">
           <div className="mx-auto max-w-4xl text-center">
             <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {tx('hero.title')}
+              <EditableText {...tx.edit('hero.title')} />
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl">
-              {tx('hero.subtitle')}
+              <EditableText {...tx.edit('hero.subtitle')} />
             </p>
           </div>
 
@@ -241,14 +244,18 @@ export default async function HomePage({ params }: Props) {
             </ul>
             <div className="flex flex-wrap justify-center gap-3">
               <Button variant="secondary" asChild>
-                <Link href={jobsUrl}>{tx('hero.ctaPrimary')}</Link>
+                <Link href={jobsUrl}>
+                  <EditableText {...tx.edit('hero.ctaPrimary')} />
+                </Link>
               </Button>
               <Button
                 variant="outline"
                 className="border-white bg-transparent text-white hover:bg-white hover:text-foreground"
                 asChild
               >
-                <Link href={`/${locale}/for-employers`}>{tx('hero.ctaSecondary')}</Link>
+                <Link href={`/${locale}/for-employers`}>
+                  <EditableText {...tx.edit('hero.ctaSecondary')} />
+                </Link>
               </Button>
             </div>
           </div>
@@ -260,10 +267,10 @@ export default async function HomePage({ params }: Props) {
         <div className="container">
           <SectionHeader
             id="home-latest-jobs"
-            title={h('latestJobs.title')}
-            subtitle={h('latestJobs.subtitle')}
+            title={<EditableText {...tx.edit('homePage.latestJobs.title')} />}
+            subtitle={<EditableText {...tx.edit('homePage.latestJobs.subtitle')} />}
             href={jobsUrl}
-            linkLabel={h('latestJobs.viewAll')}
+            linkLabel={<EditableText {...tx.edit('homePage.latestJobs.viewAll')} />}
           />
           {jobCards.length === 0 ? (
             <div className="mt-8 flex flex-col items-center gap-4 rounded-xl border bg-background py-12 text-center">
@@ -281,7 +288,7 @@ export default async function HomePage({ params }: Props) {
               </ul>
               <div className="mt-8 text-center">
                 <Button size="lg" asChild>
-                  <Link href={jobsUrl}>{h('latestJobs.viewAll')}</Link>
+                  <Link href={jobsUrl}>{tx('homePage.latestJobs.viewAll')}</Link>
                 </Button>
               </div>
             </>
@@ -294,10 +301,10 @@ export default async function HomePage({ params }: Props) {
         <div className="container">
           <SectionHeader
             id="home-gigs"
-            title={h('gigs.title')}
-            subtitle={h('gigs.subtitle')}
+            title={<EditableText {...tx.edit('homePage.gigs.title')} />}
+            subtitle={<EditableText {...tx.edit('homePage.gigs.subtitle')} />}
             href={`/${locale}/gigs`}
-            linkLabel={h('gigs.viewAll')}
+            linkLabel={<EditableText {...tx.edit('homePage.gigs.viewAll')} />}
           />
           {gigCards.length === 0 ? (
             <div className="mt-8 flex flex-col items-center gap-4 rounded-xl border bg-muted/30 py-10 text-center">
@@ -322,10 +329,10 @@ export default async function HomePage({ params }: Props) {
           <div className="container">
             <SectionHeader
               id="home-companies"
-              title={h('companies.title')}
-              subtitle={h('companies.subtitle')}
+              title={<EditableText {...tx.edit('homePage.companies.title')} />}
+              subtitle={<EditableText {...tx.edit('homePage.companies.subtitle')} />}
               href={`/${locale}/companies`}
-              linkLabel={h('companies.viewAll')}
+              linkLabel={<EditableText {...tx.edit('homePage.companies.viewAll')} />}
             />
             <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
               {companies.map((company) => (
@@ -357,24 +364,32 @@ export default async function HomePage({ params }: Props) {
           <div className="grid items-center gap-8 rounded-2xl bg-primary/5 p-6 sm:p-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 id="home-employers" className="text-2xl font-bold tracking-tight sm:text-3xl">
-                {h('employers.title')}
+                <EditableText {...tx.edit('homePage.employers.title')} />
               </h2>
-              <p className="mt-3 text-muted-foreground">{h('employers.subtitle')}</p>
+              <p className="mt-3 text-muted-foreground">
+                <EditableText {...tx.edit('homePage.employers.subtitle')} />
+              </p>
               <ul className="mt-5 space-y-2">
                 {(['point1', 'point2', 'point3'] as const).map((key) => (
                   <li key={key} className="flex items-start gap-2">
                     <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-                    <span>{h(`employers.${key}`)}</span>
+                    <span>
+                      <EditableText {...tx.edit(`homePage.employers.${key}`)} />
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <Button size="lg" asChild>
-                <Link href={`/${locale}/post-job`}>{h('employers.postJob')}</Link>
+                <Link href={`/${locale}/post-job`}>
+                  <EditableText {...tx.edit('homePage.employers.postJob')} />
+                </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href={`/${locale}/pricing`}>{h('employers.pricing')}</Link>
+                <Link href={`/${locale}/pricing`}>
+                  <EditableText {...tx.edit('homePage.employers.pricing')} />
+                </Link>
               </Button>
             </div>
           </div>
@@ -386,10 +401,10 @@ export default async function HomePage({ params }: Props) {
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {tx('page.cta.title')}
+              <EditableText {...tx.edit('page.cta.title')} />
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              {tx('page.cta.subtitle')}
+              <EditableText {...tx.edit('page.cta.subtitle')} />
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button size="lg" className="px-8" asChild>

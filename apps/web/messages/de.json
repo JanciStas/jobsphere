@@ -3950,7 +3950,8 @@
     "groups": {
       "home": "Startseite",
       "pricing": "Preise",
-      "forEmployers": "Für Arbeitgeber"
+      "forEmployers": "Für Arbeitgeber",
+      "footer": "Fußzeile (alle Seiten)"
     },
     "labels": {
       "hero_title": "Hauptüberschrift",
@@ -3967,7 +3968,31 @@
       "forEmployers_hero_subtitle": "Unterüberschrift",
       "forEmployers_hero_cta_start": "Hauptschaltfläche",
       "forEmployers_cta_title": "Handlungsaufruf am Seitenende — Überschrift",
-      "forEmployers_cta_subtitle": "Handlungsaufruf am Seitenende — Text"
+      "forEmployers_cta_subtitle": "Handlungsaufruf am Seitenende — Text",
+      "homePage_latestJobs_title": "Neueste Stellen — Überschrift",
+      "homePage_latestJobs_subtitle": "Neueste Stellen — Text",
+      "homePage_latestJobs_viewAll": "Neueste Stellen — Link „Alle anzeigen“",
+      "homePage_gigs_title": "Aufträge — Überschrift",
+      "homePage_gigs_subtitle": "Aufträge — Text",
+      "homePage_gigs_viewAll": "Aufträge — Link „Alle anzeigen“",
+      "homePage_companies_title": "Unternehmen — Überschrift",
+      "homePage_companies_subtitle": "Unternehmen — Text",
+      "homePage_companies_viewAll": "Unternehmen — Link „Alle anzeigen“",
+      "homePage_employers_title": "Arbeitgeber-Bereich — Überschrift",
+      "homePage_employers_subtitle": "Arbeitgeber-Bereich — Text",
+      "homePage_employers_point1": "Arbeitgeber-Bereich — Punkt 1",
+      "homePage_employers_point2": "Arbeitgeber-Bereich — Punkt 2",
+      "homePage_employers_point3": "Arbeitgeber-Bereich — Punkt 3",
+      "homePage_employers_postJob": "Arbeitgeber-Bereich — Hauptschaltfläche",
+      "homePage_employers_pricing": "Arbeitgeber-Bereich — Link zu den Preisen",
+      "pricing_comparison_title": "Funktionsvergleich — Überschrift",
+      "pricing_comparison_subtitle": "Funktionsvergleich — Text",
+      "pricing_faq_title": "Häufige Fragen — Überschrift",
+      "forEmployers_whyUs_title": "Warum JobSphere — Überschrift",
+      "forEmployers_whyUs_subtitle": "Warum JobSphere — Text",
+      "forEmployers_benefits_title": "Komplettes ATS — Überschrift",
+      "forEmployers_benefits_subtitle": "Komplettes ATS — Text",
+      "footer_tagline": "Slogan in der Fußzeile"
     },
     "overridden": "Angepasst",
     "builtIn": "Integrierter Text",
@@ -4834,5 +4859,30 @@
     "positionRemoved": "Stelle entfernt",
     "appliedOn": "Beworben am {date}",
     "rejectedOn": "Abgelehnt am {date}"
+  },
+  "cmsEditMode": {
+    "toggle": "Bearbeitungsmodus",
+    "on": "An",
+    "off": "Aus",
+    "hint": "Klicken Sie auf einen gestrichelt umrandeten Text, bearbeiten Sie ihn und speichern Sie. Die Änderung gilt nur für die Sprache {locale}.",
+    "allTexts": "Alle Texte: Admin → Inhalte → Website-Texte",
+    "editAria": "Text bearbeiten: {text}",
+    "editHint": "Zum Bearbeiten klicken",
+    "editorLabel": "Website-Text bearbeiten",
+    "fieldLabel": "Neuer Text",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "reset": "Originaltext wiederherstellen",
+    "shortcutsSingle": "Enter speichert, Escape bricht ab.",
+    "shortcutsMultiline": "Strg+Enter speichert, Escape bricht ab.",
+    "errors": {
+      "empty": "Der Text darf nicht leer sein. Mit „Originaltext wiederherstellen“ holen Sie den eingebauten Text zurück.",
+      "invalid": "Der Text wurde abgelehnt: höchstens {max} Zeichen, kein HTML und keine Steuerzeichen.",
+      "forbidden": "Sie dürfen keine Website-Texte bearbeiten. Melden Sie sich als Plattform-Administrator an.",
+      "notMigrated": "Die CMS-Datenbanktabellen existieren noch nicht, Änderungen können noch nicht gespeichert werden.",
+      "rateLimited": "Zu viele Änderungen auf einmal. Bitte versuchen Sie es gleich noch einmal.",
+      "network": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "failed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut."
+    }
   }
 }

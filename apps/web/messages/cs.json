@@ -3950,7 +3950,8 @@
     "groups": {
       "home": "Úvodní stránka",
       "pricing": "Ceník",
-      "forEmployers": "Pro zaměstnavatele"
+      "forEmployers": "Pro zaměstnavatele",
+      "footer": "Patička (všechny stránky)"
     },
     "labels": {
       "hero_title": "Hlavní nadpis",
@@ -3967,7 +3968,31 @@
       "forEmployers_hero_subtitle": "Podnadpis",
       "forEmployers_hero_cta_start": "Hlavní tlačítko",
       "forEmployers_cta_title": "Výzva na konci stránky — nadpis",
-      "forEmployers_cta_subtitle": "Výzva na konci stránky — text"
+      "forEmployers_cta_subtitle": "Výzva na konci stránky — text",
+      "homePage_latestJobs_title": "Nejnovější nabídky — nadpis",
+      "homePage_latestJobs_subtitle": "Nejnovější nabídky — text",
+      "homePage_latestJobs_viewAll": "Nejnovější nabídky — odkaz na všechny",
+      "homePage_gigs_title": "Zakázky — nadpis",
+      "homePage_gigs_subtitle": "Zakázky — text",
+      "homePage_gigs_viewAll": "Zakázky — odkaz na všechny",
+      "homePage_companies_title": "Firmy — nadpis",
+      "homePage_companies_subtitle": "Firmy — text",
+      "homePage_companies_viewAll": "Firmy — odkaz na všechny",
+      "homePage_employers_title": "Pás pro zaměstnavatele — nadpis",
+      "homePage_employers_subtitle": "Pás pro zaměstnavatele — text",
+      "homePage_employers_point1": "Pás pro zaměstnavatele — bod 1",
+      "homePage_employers_point2": "Pás pro zaměstnavatele — bod 2",
+      "homePage_employers_point3": "Pás pro zaměstnavatele — bod 3",
+      "homePage_employers_postJob": "Pás pro zaměstnavatele — hlavní tlačítko",
+      "homePage_employers_pricing": "Pás pro zaměstnavatele — odkaz na ceník",
+      "pricing_comparison_title": "Porovnání funkcí — nadpis",
+      "pricing_comparison_subtitle": "Porovnání funkcí — text",
+      "pricing_faq_title": "Časté dotazy — nadpis",
+      "forEmployers_whyUs_title": "Proč JobSphere — nadpis",
+      "forEmployers_whyUs_subtitle": "Proč JobSphere — text",
+      "forEmployers_benefits_title": "Kompletní ATS — nadpis",
+      "forEmployers_benefits_subtitle": "Kompletní ATS — text",
+      "footer_tagline": "Slogan v patičce"
     },
     "overridden": "Upraveno",
     "builtIn": "Vestavěný text",
@@ -4834,5 +4859,30 @@
     "positionRemoved": "Pozice byla odstraněna",
     "appliedOn": "Přihláška {date}",
     "rejectedOn": "Zamítnut {date}"
+  },
+  "cmsEditMode": {
+    "toggle": "Režim úprav",
+    "on": "Zapnutý",
+    "off": "Vypnutý",
+    "hint": "Klikněte na text s přerušovaným ohraničením, upravte ho a uložte. Změna platí jen pro jazyk {locale}.",
+    "allTexts": "Všechny texty: Admin → Obsah → Texty webu",
+    "editAria": "Upravit text: {text}",
+    "editHint": "Kliknutím text upravíte",
+    "editorLabel": "Úprava textu webu",
+    "fieldLabel": "Nový text",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "reset": "Obnovit původní text",
+    "shortcutsSingle": "Enter uloží, Escape zruší.",
+    "shortcutsMultiline": "Ctrl+Enter uloží, Escape zruší.",
+    "errors": {
+      "empty": "Text nemůže být prázdný. Původní text vrátíte tlačítkem „Obnovit původní text“.",
+      "invalid": "Text nebyl přijat: nejvýše {max} znaků, bez HTML a řídicích znaků.",
+      "forbidden": "Nemáte oprávnění upravovat texty webu. Přihlaste se jako správce platformy.",
+      "notMigrated": "Databázové tabulky CMS zatím neexistují, změny zatím nelze uložit.",
+      "rateLimited": "Příliš mnoho změn najednou. Zkuste to za chvíli znovu.",
+      "network": "Server je nedostupný. Zkontrolujte připojení a zkuste to znovu.",
+      "failed": "Uložení selhalo. Zkuste to znovu."
+    }
   }
 }

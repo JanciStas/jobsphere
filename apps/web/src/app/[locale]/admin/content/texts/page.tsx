@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { prisma } from '@/lib/prisma'
 import { CMS_LOCALES, isCmsLocale } from '@/lib/cms/constants'
 import { isCmsTableMissing } from '@/lib/cms/safe'
-import { CMS_TEXT_KEYS, CMS_TEXT_MAX_LENGTH, cmsTextPath } from '@/lib/cms/texts'
+import { CMS_TEXT_KEYS, CMS_TEXT_MAX_LENGTH, cmsTextGroup } from '@/lib/cms/text-keys'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { NotMigratedNotice } from '../pages/_components/not-migrated-notice'
 import { TextsEditor, type TextRow } from './_components/texts-editor'
@@ -19,12 +19,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'adminCmsTexts' })
   return { title: t('metaTitle') }
 }
-
-const GROUP_BY_PATH = {
-  '': 'home',
-  '/pricing': 'pricing',
-  '/for-employers': 'forEmployers',
-} as const
 
 /** Whitelisted site texts of one locale: built-in text + optional admin override. */
 export default async function AdminCmsTextsPage({ params, searchParams }: Props) {
@@ -49,7 +43,7 @@ export default async function AdminCmsTextsPage({ params, searchParams }: Props)
 
   const rows: TextRow[] = CMS_TEXT_KEYS.map((key) => ({
     key,
-    group: GROUP_BY_PATH[cmsTextPath(key)],
+    group: cmsTextGroup(key),
     label: t(`labels.${key.replace(/\./g, '_')}`),
     builtIn: builtIn(key),
     override: overrides.get(key) ?? null,

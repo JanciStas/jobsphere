@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Check, Loader2 } from 'lucide-react'
 import { logger } from '@/lib/logger'
+import { EditableText } from '@/components/cms/editable-text'
+import type { CmsTextKey, EditableTextProps } from '@/lib/cms/text-keys'
 
 export default function PricingClient({
   params,
@@ -19,8 +21,19 @@ export default function PricingClient({
   textOverrides?: Record<string, string>
 }) {
   const t = useTranslations('pricing')
-  const tx = (key: string) => textOverrides[`pricing.${key}`] ?? t(key)
   const locale = params.locale
+  // Overridable 'pricing.*' text, editable in place ("Režim úprav") by global admins.
+  const editable = (key: string): EditableTextProps => {
+    const cmsKey = `pricing.${key}` as CmsTextKey
+    const override = textOverrides[cmsKey]
+    return {
+      cmsKey,
+      value: override ?? t(key),
+      defaultValue: t(key),
+      locale,
+      overridden: override !== undefined,
+    }
+  }
   const router = useRouter()
   const [loading, setLoading] = useState<string | null>(null)
 
@@ -123,8 +136,12 @@ export default function PricingClient({
       <div className="container mx-auto px-4 py-12">
         {/* Header */}
         <div className="mb-12 text-center">
-          <h1 className="mb-4 text-4xl font-bold">{tx('title')}</h1>
-          <p className="mx-auto max-w-2xl text-xl text-muted-foreground">{tx('subtitle')}</p>
+          <h1 className="mb-4 text-4xl font-bold">
+            <EditableText {...editable('title')} />
+          </h1>
+          <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
+            <EditableText {...editable('subtitle')} />
+          </p>
         </div>
 
         {/* Pricing Cards */}
@@ -188,8 +205,12 @@ export default function PricingClient({
         <div className="mx-auto max-w-4xl">
           <Card>
             <CardHeader>
-              <CardTitle>{t('comparison.title')}</CardTitle>
-              <CardDescription>{t('comparison.subtitle')}</CardDescription>
+              <CardTitle>
+                <EditableText {...editable('comparison.title')} />
+              </CardTitle>
+              <CardDescription>
+                <EditableText {...editable('comparison.subtitle')} />
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -221,7 +242,9 @@ export default function PricingClient({
 
         {/* FAQ */}
         <div className="mx-auto mt-16 max-w-4xl">
-          <h2 className="mb-8 text-center text-3xl font-bold">{t('faq.title')}</h2>
+          <h2 className="mb-8 text-center text-3xl font-bold">
+            <EditableText {...editable('faq.title')} />
+          </h2>
           <div className="grid gap-6 md:grid-cols-2">
             <Card>
               <CardHeader>
@@ -260,8 +283,12 @@ export default function PricingClient({
 
         {/* CTA */}
         <div className="mt-16 text-center">
-          <h2 className="mb-4 text-3xl font-bold">{tx('cta.title')}</h2>
-          <p className="mb-8 text-muted-foreground">{tx('cta.subtitle')}</p>
+          <h2 className="mb-4 text-3xl font-bold">
+            <EditableText {...editable('cta.title')} />
+          </h2>
+          <p className="mb-8 text-muted-foreground">
+            <EditableText {...editable('cta.subtitle')} />
+          </p>
           <div className="flex justify-center gap-4">
             <Button size="lg" asChild>
               <Link href={`/${locale}/signup`}>{t('cta.startFree')}</Link>
