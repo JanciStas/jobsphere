@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import { scopeFromMembership, applicationScopeWhere, jobScopeWhere } from '@/lib/auth/member-scope'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
 import { PipelineBoard } from '@/components/employer/pipeline-board'
@@ -53,6 +54,9 @@ export default async function PipelinePage({
   }
 
   const orgId = userOrgRole.orgId
+  // 2026-11-A1: a regional member's board shows only their regions.
+  const scope = scopeFromMembership(userOrgRole)
+  const appScope = applicationScopeWhere(scope)
   const currentJobId = searchParams.jobId
   const currentStage = APPLICATION_STAGES.includes(searchParams.stage as ApplicationStage)
     ? (searchParams.stage as ApplicationStage)
@@ -78,6 +82,7 @@ export default async function PipelinePage({
             // cannot use @@index([orgId, stage, createdAt]).
             orgId,
             stage,
+            ...appScope,
             ...(currentJobId ? { jobId: currentJobId } : {}),
           },
           select: {
@@ -109,12 +114,13 @@ export default async function PipelinePage({
       where: {
         orgId,
         stage: { in: [...stagesToLoad] },
+        ...appScope,
         ...(currentJobId ? { jobId: currentJobId } : {}),
       },
       _count: { _all: true },
     }),
     prisma.job.findMany({
-      where: { orgId },
+      where: { orgId, ...jobScopeWhere(scope) },
       select: { id: true, title: true },
       orderBy: { createdAt: 'desc' },
     }),

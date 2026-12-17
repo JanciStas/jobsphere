@@ -11,6 +11,7 @@ import { ApplicationService } from '@/services/application.service'
 import { APPLICATION_STAGES } from '@/lib/constants/application-stages'
 import { sanitizeEmailHtml } from '@/lib/sanitize-email'
 import { z } from 'zod'
+import { scopeFromMembership, applicationScopeWhere } from '@/lib/auth/member-scope'
 
 export const runtime = 'nodejs'
 
@@ -59,7 +60,13 @@ export const POST = withCsrfProtection(
         const permitted = await prisma.application.findMany({
           // Tenant boundary: filter Application.orgId directly (non-nullable column,
           // always written as job.orgId on create) instead of joining Job.
-          where: { id: { in: ids }, deletedAt: null, orgId },
+          // 2026-11-A1: plus the member's regions — out-of-region rows count as foreign.
+          where: {
+            id: { in: ids },
+            deletedAt: null,
+            orgId,
+            ...applicationScopeWhere(scopeFromMembership(membership)),
+          },
           select: { id: true },
         })
 

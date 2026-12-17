@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import { Prisma } from '@prisma/client'
+import { scopeFromMembership, applicationScopeWhere, isUnrestricted } from '@/lib/auth/member-scope'
 import { redirect } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -82,7 +84,12 @@ export default async function AnalyticsPage({
   // Scope on Application.orgId (its own non-nullable column, always written as
   // job.orgId on create) rather than the `job` relation — a relation filter forces
   // a join against Job and cannot use @@index([orgId, stage, createdAt]).
-  const orgScope = { orgId }
+  // 2026-11-A1: a regional member's numbers cover their regions only.
+  const scope = scopeFromMembership(membership)
+  const orgScope = { orgId, ...applicationScopeWhere(scope) }
+  const regionSql = isUnrestricted(scope)
+    ? Prisma.empty
+    : Prisma.sql`AND "jobId" IN (SELECT "id" FROM "Job" WHERE "orgId" = ${orgId} AND "region" IN (${Prisma.join(scope.regions)}))`
 
   // ── DB-side aggregations — no full row scan in JS ──────────────────────────
 
@@ -118,6 +125,7 @@ export default async function AnalyticsPage({
     WHERE "orgId" = ${orgId}
       AND "deletedAt" IS NULL
       AND "createdAt" >= ${thirtyDaysAgo}
+      ${regionSql}
     GROUP BY 1
     ORDER BY 1 ASC
   `

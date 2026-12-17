@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resolveActiveMembership } from '@/lib/api-helpers'
+import { scopeFromMembership, applicationScopeWhere, jobScopeWhere } from '@/lib/auth/member-scope'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -46,8 +47,11 @@ async function getApplicants(
   // The search DOES need the relation filter, unlike the two above: candidate
   // names and emails live on CandidateContact, not on Application. It is opt-in
   // — no search term, no join — so the indexed path stays the common one.
+  const scope = scopeFromMembership(userOrgRole)
   const where = {
     orgId: userOrgRole.orgId,
+    // 2026-11-A1: a regional member only sees applications to jobs in their regions.
+    ...applicationScopeWhere(scope),
     ...(filters.jobId ? { jobId: filters.jobId } : {}),
     ...(filters.stage ? { stage: filters.stage } : {}),
     ...(filters.search
@@ -118,7 +122,7 @@ async function getApplicants(
     }
   }
 
-  return { applications, total, orgId: userOrgRole.orgId, scoreMap }
+  return { applications, total, orgId: userOrgRole.orgId, scoreMap, scope }
 }
 
 export async function generateMetadata({
@@ -181,7 +185,7 @@ export default async function ApplicantsPage({
   // Stats require DB-side aggregation — org-wide overview (unaffected by filters).
   const stageCounts = await prisma.application.groupBy({
     by: ['stage'],
-    where: { orgId: result.orgId },
+    where: { orgId: result.orgId, ...applicationScopeWhere(result.scope) },
     _count: { stage: true },
   })
 
@@ -196,7 +200,7 @@ export default async function ApplicantsPage({
 
   // Load org jobs for the position filter dropdown.
   const jobs = await prisma.job.findMany({
-    where: { orgId: result.orgId },
+    where: { orgId: result.orgId, ...jobScopeWhere(result.scope) },
     select: { id: true, title: true },
     orderBy: { createdAt: 'desc' },
   })

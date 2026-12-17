@@ -8,6 +8,7 @@ import { notifyOrg } from '@/lib/notifications'
 import { z } from 'zod'
 import { getOrCreateCandidateForUser } from '@/lib/identity'
 import type { Application, ApplicationActivity, EmailStep } from '@prisma/client'
+import { scopeFromMembership, canViewApplication } from '@/lib/auth/member-scope'
 
 const createApplicationSchema = z.object({
   jobId: z.string().cuid(),
@@ -121,6 +122,10 @@ export async function updateApplicationStatus(
 
   if (!membership) {
     throw new Error('Forbidden')
+  }
+  // 2026-11-A1: out-of-region applications do not exist for a regional member.
+  if (!canViewApplication(scopeFromMembership(membership), application)) {
+    throw new Error('Application not found')
   }
 
   const updatedApplication = await prisma.application.update({
@@ -287,6 +292,10 @@ export async function addApplicationNote(
 
   if (!membership) {
     throw new Error('Forbidden')
+  }
+  // 2026-11-A1: out-of-region applications do not exist for a regional member.
+  if (!canViewApplication(scopeFromMembership(membership), application)) {
+    throw new Error('Application not found')
   }
 
   const activity = await prisma.applicationActivity.create({

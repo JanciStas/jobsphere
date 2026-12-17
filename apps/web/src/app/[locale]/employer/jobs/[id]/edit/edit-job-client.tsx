@@ -23,6 +23,8 @@ import { AlertCircle, ArrowLeft, Briefcase, MapPin, DollarSign, Loader2 } from '
 import { toast } from 'sonner'
 import Link from 'next/link'
 import { logger } from '@/lib/logger'
+import { toRegionCode } from '@/lib/regions'
+import { JobRegionSelect } from '@/components/team-regions/job-region-select'
 
 // Validation schema (same as create form)
 const jobSchema = z.object({
@@ -41,9 +43,17 @@ const jobSchema = z.object({
 
 type JobFormData = z.infer<typeof jobSchema>
 
-export default function EditJobClient({ params }: { params: { locale: string; id: string } }) {
+export default function EditJobClient({
+  params,
+  allowedRegions = [],
+}: {
+  params: { locale: string; id: string }
+  allowedRegions?: readonly string[]
+}) {
   const router = useRouter()
   const t = useTranslations()
+  // Kraj, kept outside the zod form: '' = no region (only for unrestricted members).
+  const [region, setRegion] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -80,6 +90,7 @@ export default function EditJobClient({ params }: { params: { locale: string; id
 
         const job = await response.json()
         setStatus(isJobStatus(job.status) ? job.status : null)
+        setRegion(toRegionCode(job.region) ?? '')
 
         // Determine work mode from remote/hybrid flags
         let workMode: 'REMOTE' | 'HYBRID' | 'ONSITE' = 'ONSITE'
@@ -130,6 +141,7 @@ export default function EditJobClient({ params }: { params: { locale: string; id
         salaryMin: data.salaryMin === '' ? null : Number(data.salaryMin),
         salaryMax: data.salaryMax === '' ? null : Number(data.salaryMax),
         salaryCurrency: data.currency,
+        region: region || null,
       }
 
       const response = await fetch(`/api/jobs/${params.id}`, {
@@ -357,6 +369,12 @@ export default function EditJobClient({ params }: { params: { locale: string; id
                   </p>
                 )}
               </div>
+
+              <JobRegionSelect
+                value={region}
+                onChange={setRegion}
+                allowedRegions={allowedRegions}
+              />
 
               <div className="space-y-2">
                 <Label htmlFor="workMode">{t('employer.newJob.workMode')} *</Label>

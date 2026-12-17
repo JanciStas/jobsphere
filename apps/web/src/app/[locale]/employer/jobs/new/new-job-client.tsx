@@ -37,6 +37,7 @@ import {
 import { toast } from 'sonner'
 import Link from 'next/link'
 import { logger } from '@/lib/logger'
+import { JobRegionSelect } from '@/components/team-regions/job-region-select'
 
 // Validation schema
 const jobSchema = z.object({
@@ -75,9 +76,17 @@ interface OrgAssessment {
   isPublished: boolean
 }
 
-export default function NewJobClient({ params }: { params: { locale: string } }) {
+export default function NewJobClient({
+  params,
+  allowedRegions = [],
+}: {
+  params: { locale: string }
+  allowedRegions?: readonly string[]
+}) {
   const router = useRouter()
   const t = useTranslations()
+  // Kraj: a regional recruiter starts on their first region; '' = no region.
+  const [region, setRegion] = useState<string>(allowedRegions[0] ?? '')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [members, setMembers] = useState<OrgMember[]>([])
   const [assessments, setAssessments] = useState<OrgAssessment[]>([])
@@ -196,6 +205,7 @@ export default function NewJobClient({ params }: { params: { locale: string } })
         salaryMin: data.salaryMin === '' ? undefined : Number(data.salaryMin),
         salaryMax: data.salaryMax === '' ? undefined : Number(data.salaryMax),
         salaryCurrency: data.currency,
+        region: region || undefined,
         assignedRecruiterId: data.assignedRecruiterId || undefined,
         imageUrl: data.imageUrl || undefined,
         videoUrl: data.videoUrl || undefined,
@@ -490,6 +500,12 @@ export default function NewJobClient({ params }: { params: { locale: string } })
                   </p>
                 )}
               </div>
+
+              <JobRegionSelect
+                value={region}
+                onChange={setRegion}
+                allowedRegions={allowedRegions}
+              />
 
               <div className="space-y-2">
                 <Label htmlFor="workMode">{t('employer.newJob.workMode')} *</Label>

@@ -11,6 +11,7 @@ import { z } from 'zod'
 import { logger } from '@/lib/logger'
 import { withRateLimit } from '@/lib/rate-limit'
 import { withCsrfProtection } from '@/lib/csrf'
+import { scopeFromMembership, canViewJob } from '@/lib/auth/member-scope'
 
 export const runtime = 'nodejs'
 
@@ -71,6 +72,10 @@ export const POST = withCsrfProtection(
             { error: 'Forbidden - not a member of this organization' },
             { status: 403 },
           )
+        }
+        // 2026-11-A1: a job outside the member's regions does not exist for them.
+        if (!canViewJob(scopeFromMembership(userOrg), job)) {
+          return NextResponse.json({ error: 'Job not found' }, { status: 404 })
         }
 
         // 5. Perform semantic search

@@ -19,6 +19,7 @@ import { logger } from '@/lib/logger'
 import { handleApiError } from '@/lib/errors'
 import { withCsrfProtection } from '@/lib/csrf'
 import { withRateLimit } from '@/lib/rate-limit'
+import { scopeFromMembership, isUnrestricted, applicationScopeWhere } from '@/lib/auth/member-scope'
 
 export const runtime = 'nodejs'
 
@@ -53,7 +54,18 @@ async function findOwnedInterview(interviewId: string, applicationId: string, us
   const membership = await prisma.userOrgRole.findFirst({
     where: { userId, orgId: interview.orgId, deletedAt: null },
   })
-  return membership ? interview : null
+  if (!membership) return null
+
+  // 2026-11-A1: a regional member only touches interviews of in-region applications.
+  const scope = scopeFromMembership(membership)
+  if (!isUnrestricted(scope)) {
+    const application = await prisma.application.findFirst({
+      where: { id: applicationId, orgId: interview.orgId, ...applicationScopeWhere(scope) },
+      select: { id: true },
+    })
+    if (!application) return null
+  }
+  return interview
 }
 
 export const PATCH = withCsrfProtection(

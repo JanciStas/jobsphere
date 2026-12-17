@@ -8,6 +8,7 @@ import { withCsrfProtection } from '@/lib/csrf'
 import { createAuditLog } from '@/lib/audit-log'
 import { z } from 'zod'
 import { sanitizeEmailHtml } from '@/lib/sanitize-email'
+import { scopeFromMembership, canViewApplication } from '@/lib/auth/member-scope'
 
 export const runtime = 'nodejs'
 
@@ -67,6 +68,10 @@ export const POST = withCsrfProtection(
 
         if (!membership) {
           return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+        }
+        // 2026-11-A1: out-of-region applications do not exist for a regional member.
+        if (!canViewApplication(scopeFromMembership(membership), application)) {
+          return NextResponse.json({ error: 'Application not found' }, { status: 404 })
         }
 
         const candidateEmail = application.candidate.contacts?.[0]?.email

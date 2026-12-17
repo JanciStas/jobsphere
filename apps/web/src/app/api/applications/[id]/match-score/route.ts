@@ -5,6 +5,7 @@ import { withCsrfProtection } from '@/lib/csrf'
 import { withRateLimit } from '@/lib/rate-limit'
 import { logger } from '@/lib/logger'
 import { z } from 'zod'
+import { scopeFromMembership, canViewApplication } from '@/lib/auth/member-scope'
 
 export const runtime = 'nodejs'
 
@@ -47,7 +48,7 @@ export const PATCH = withCsrfProtection(
           select: {
             jobId: true,
             candidateId: true,
-            job: { select: { orgId: true } },
+            job: { select: { orgId: true, region: true } },
           },
         })
 
@@ -65,6 +66,10 @@ export const PATCH = withCsrfProtection(
 
         if (!membership) {
           return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+        }
+        // 2026-11-A1: out-of-region applications do not exist for a regional member.
+        if (!canViewApplication(scopeFromMembership(membership), application)) {
+          return NextResponse.json({ error: 'Application not found' }, { status: 404 })
         }
 
         const isClearing = overrideScore === null
