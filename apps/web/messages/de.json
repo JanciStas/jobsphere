@@ -3834,5 +3834,85 @@
       "employers": "Für Arbeitgeber"
     },
     "footerLink": "FAQ"
+  },
+  "homePage": {
+    "search": {
+      "formLabel": "Jobsuche",
+      "keywordLabel": "Position, Firma oder Stichwort",
+      "keywordPlaceholder": "z. B. Buchhalter, Lager, Java",
+      "locationLabel": "Ort",
+      "anywhere": "Ganze Slowakei",
+      "remote": "Remote-Arbeit",
+      "regionsGroup": "Regionen",
+      "submit": "Jobs suchen"
+    },
+    "regions": {
+      "BA": "Region Bratislava",
+      "TT": "Region Trnava",
+      "TN": "Region Trenčín",
+      "NR": "Region Nitra",
+      "ZA": "Region Žilina",
+      "BB": "Region Banská Bystrica",
+      "PO": "Region Prešov",
+      "KE": "Region Košice"
+    },
+    "quickLinks": {
+      "regions": "Jobs nach Region",
+      "workModes": "Arbeitsmodell",
+      "jobTypes": "Anstellungsart"
+    },
+    "workModes": {
+      "REMOTE": "Remote",
+      "HYBRID": "Hybrid",
+      "ONSITE": "Vor Ort"
+    },
+    "jobTypes": {
+      "FULL_TIME": "Vollzeit",
+      "PART_TIME": "Teilzeit",
+      "CONTRACT": "Auf Vertragsbasis",
+      "FREELANCE": "Freelance",
+      "INTERNSHIP": "Praktikum"
+    },
+    "stats": {
+      "label": "JobSphere in Zahlen",
+      "jobs": "aktive Stellen",
+      "companies": "Firmen stellen ein",
+      "gigs": "offene Aufträge"
+    },
+    "heroLinks": "Schnellzugriff",
+    "latestJobs": {
+      "title": "Neueste Stellen",
+      "subtitle": "Frisch veröffentlichte Stellen von geprüften Arbeitgebern.",
+      "viewAll": "Alle Stellen anzeigen",
+      "empty": "Derzeit gibt es keine veröffentlichten Stellen.",
+      "emptyCta": "Stelle ausschreiben",
+      "salaryFrom": "ab {amount}",
+      "salaryUpTo": "bis {amount}"
+    },
+    "gigs": {
+      "title": "Einmalige Aufgaben und Aufträge",
+      "subtitle": "Kurzfristige Projekte für Freelancer — wählen Sie eines aus und senden Sie ein Angebot.",
+      "viewAll": "Alle Aufträge",
+      "empty": "Derzeit gibt es keine offenen Aufträge.",
+      "emptyCta": "Freelancer-Profil erstellen",
+      "budget": "Budget",
+      "budgetNegotiable": "Budget nach Vereinbarung",
+      "duration": "{days, plural, one {# Tag} other {# Tage}}"
+    },
+    "companies": {
+      "title": "Firmen, die bei uns suchen",
+      "subtitle": "Sehen Sie, wer gerade neue Leute einstellt.",
+      "viewAll": "Alle Firmen",
+      "openJobs": "{count, plural, =0 {keine offenen Stellen} one {# Stelle} other {# Stellen}}"
+    },
+    "employers": {
+      "title": "Suchen Sie neue Kolleginnen und Kollegen?",
+      "subtitle": "Veröffentlichen Sie eine Stelle in wenigen Minuten und verwalten Sie Bewerbungen an einem Ort — mit KI, die Ihnen hilft, die Richtigen zu finden.",
+      "point1": "Sichtbar für Tausende Bewerber",
+      "point2": "Übersichtliche Kandidatenauswahl und Interviews",
+      "point3": "Eigene Karriereseite des Unternehmens",
+      "postJob": "Stelle ausschreiben",
+      "pricing": "Preise ansehen"
+    }
   }
 }

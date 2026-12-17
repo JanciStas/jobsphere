@@ -3834,5 +3834,85 @@
       "employers": "For employers"
     },
     "footerLink": "FAQ"
+  },
+  "homePage": {
+    "search": {
+      "formLabel": "Job search",
+      "keywordLabel": "Position, company or keyword",
+      "keywordPlaceholder": "e.g. accountant, warehouse, Java",
+      "locationLabel": "Location",
+      "anywhere": "All of Slovakia",
+      "remote": "Remote work",
+      "regionsGroup": "Regions",
+      "submit": "Search jobs"
+    },
+    "regions": {
+      "BA": "Bratislava Region",
+      "TT": "Trnava Region",
+      "TN": "Trenčín Region",
+      "NR": "Nitra Region",
+      "ZA": "Žilina Region",
+      "BB": "Banská Bystrica Region",
+      "PO": "Prešov Region",
+      "KE": "Košice Region"
+    },
+    "quickLinks": {
+      "regions": "Jobs by region",
+      "workModes": "Work mode",
+      "jobTypes": "Employment type"
+    },
+    "workModes": {
+      "REMOTE": "Remote",
+      "HYBRID": "Hybrid",
+      "ONSITE": "On-site"
+    },
+    "jobTypes": {
+      "FULL_TIME": "Full-time",
+      "PART_TIME": "Part-time",
+      "CONTRACT": "Contract",
+      "FREELANCE": "Freelance",
+      "INTERNSHIP": "Internship"
+    },
+    "stats": {
+      "label": "JobSphere in numbers",
+      "jobs": "active jobs",
+      "companies": "companies hiring",
+      "gigs": "open gigs"
+    },
+    "heroLinks": "Quick links",
+    "latestJobs": {
+      "title": "Latest jobs",
+      "subtitle": "Freshly posted positions from verified employers.",
+      "viewAll": "View all jobs",
+      "empty": "There are no published jobs at the moment.",
+      "emptyCta": "Post a job",
+      "salaryFrom": "from {amount}",
+      "salaryUpTo": "up to {amount}"
+    },
+    "gigs": {
+      "title": "One-off tasks and gigs",
+      "subtitle": "Short-term projects for freelancers — pick one and send a proposal.",
+      "viewAll": "All gigs",
+      "empty": "There are no open gigs at the moment.",
+      "emptyCta": "Create a freelancer profile",
+      "budget": "Budget",
+      "budgetNegotiable": "Budget negotiable",
+      "duration": "{days, plural, one {# day} other {# days}}"
+    },
+    "companies": {
+      "title": "Companies hiring with us",
+      "subtitle": "See who is taking on new people right now.",
+      "viewAll": "All companies",
+      "openJobs": "{count, plural, =0 {no open jobs} one {# job} other {# jobs}}"
+    },
+    "employers": {
+      "title": "Looking for new colleagues?",
+      "subtitle": "Post a job in minutes and manage applicants in one place — with AI that helps you find the right people.",
+      "point1": "Your job seen by thousands of candidates",
+      "point2": "Clear candidate pipeline and interviews",
+      "point3": "Your own company career page",
+      "postJob": "Post a job",
+      "pricing": "See pricing"
+    }
   }
 }
