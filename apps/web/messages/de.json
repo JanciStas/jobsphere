@@ -3834,5 +3834,101 @@
       "employers": "Für Arbeitgeber"
     },
     "footerLink": "FAQ"
+  },
+  "careerSections": {
+    "title": "Seitenabschnitte",
+    "description": "Zeigen Sie Bewerbern Ihr Unternehmen: Galerie, Kennzahlen, Stimmen von Mitarbeitenden, Ihr Team oder ein Aufruf zum Handeln. Die Abschnitte erscheinen unter der Unternehmensbeschreibung.",
+    "empty": "Sie haben noch keine Abschnitte hinzugefügt.",
+    "add": "Abschnitt hinzufügen",
+    "limitReached": "Sie haben das Maximum von {max} Abschnitten erreicht.",
+    "sectionLabel": "Abschnitt {n}: {type}",
+    "types": {
+      "text": "Text",
+      "gallery": "Galerie",
+      "stats": "Kennzahlen",
+      "testimonials": "Mitarbeiterstimmen",
+      "team": "Team",
+      "cta": "Handlungsaufruf"
+    },
+    "typeHints": {
+      "text": "Ein Absatz mit Überschrift, formatiert mit Markdown",
+      "gallery": "Bis zu 12 Fotos aus Büro oder von Events",
+      "stats": "Z. B. „200+ Mitarbeitende“, „15 Jahre am Markt“",
+      "testimonials": "Zitate Ihrer Mitarbeitenden",
+      "team": "Die Menschen, mit denen Bewerber arbeiten werden",
+      "cta": "Ein auffälliger Button mit Link"
+    },
+    "actions": {
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "remove": "Abschnitt entfernen",
+      "removeItem": "Eintrag entfernen",
+      "addImage": "Bild hinzufügen",
+      "addStat": "Kennzahl hinzufügen",
+      "addTestimonial": "Stimme hinzufügen",
+      "addMember": "Teammitglied hinzufügen"
+    },
+    "fields": {
+      "title": "Überschrift",
+      "titleOptional": "Abschnittsüberschrift (optional)",
+      "body": "Text (Markdown)",
+      "images": "Bilder",
+      "url": "Link",
+      "alt": "Bildbeschreibung (Alternativtext)",
+      "items": "Einträge",
+      "value": "Wert",
+      "label": "Beschriftung",
+      "quote": "Zitat",
+      "name": "Name",
+      "role": "Position",
+      "photo": "Foto",
+      "members": "Teammitglieder",
+      "text": "Text",
+      "buttonLabel": "Button-Text"
+    },
+    "placeholders": {
+      "statValue": "200+",
+      "statLabel": "Mitarbeitende",
+      "url": "https://… oder /de/jobs"
+    },
+    "errors": {
+      "required": "{field}: Pflichtfeld",
+      "tooLong": "{field}: Text ist zu lang",
+      "tooFew": "{field}: mindestens einen Eintrag hinzufügen",
+      "tooMany": "{field}: zu viele Einträge",
+      "invalidUrl": "{field}: ungültiger oder unsicherer Link",
+      "invalid": "{field}: ungültiger Wert",
+      "summary": "Einige Abschnitte enthalten Fehler — bitte vor dem Speichern korrigieren."
+    },
+    "upload": {
+      "upload": "Foto hochladen",
+      "uploading": "Wird hochgeladen…",
+      "uploaded": "Bild hochgeladen",
+      "failed": "Hochladen fehlgeschlagen",
+      "tooLarge": "Das Bild ist zu groß (max. 4 MB)",
+      "invalidType": "Nicht unterstütztes Format. Verwenden Sie JPG, PNG oder WEBP.",
+      "quotaExceeded": "Ihre Organisation hat das tägliche Limit für Bild-Uploads erreicht. Bitte versuchen Sie es morgen erneut.",
+      "removePhoto": "Foto entfernen"
+    },
+    "preview": {
+      "show": "Vorschau",
+      "hide": "Vorschau ausblenden",
+      "title": "Live-Vorschau der Abschnitte",
+      "hint": "Die Vorschau enthält auch ungespeicherte Änderungen.",
+      "empty": "Noch nichts anzuzeigen — fügen Sie einen Abschnitt hinzu.",
+      "failed": "Die Textvorschau konnte nicht geladen werden.",
+      "invalidSkipped": "Abschnitte mit Fehlern werden in der Vorschau nicht angezeigt."
+    },
+    "previewPage": {
+      "open": "Vorschau öffnen",
+      "hint": "Öffnet die gespeicherte Version der Seite, auch wenn sie nicht veröffentlicht ist. Nur Mitglieder Ihrer Organisation können sie sehen."
+    },
+    "previewBanner": {
+      "title": "Vorschau der Karriereseite",
+      "published": "So sehen Besucher Ihre Seite.",
+      "unpublished": "Die Seite ist noch nicht veröffentlicht — nur Mitglieder Ihrer Organisation können sie sehen."
+    },
+    "galleryImageAlt": "{company} – Foto {n}",
+    "galleryImageAltGeneric": "Foto {n}"
   }
 }

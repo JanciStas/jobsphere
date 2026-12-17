@@ -7,6 +7,7 @@
 export const runtime = 'nodejs'
 
 import { NextResponse } from 'next/server'
+import type { Prisma } from '@prisma/client'
 import { revalidatePath } from 'next/cache'
 import { prisma } from '@/lib/prisma'
 import { withCsrfProtection } from '@/lib/csrf'
@@ -19,9 +20,9 @@ import { resolveCareerEmployer } from '@/lib/career/employer-context'
 import { careerPagePath } from '@/lib/career/media'
 import {
   CAREER_PAGE_DEFAULTS,
+  careerAuditSnapshot,
   careerPageInputSchema,
   pickCareerFields,
-  type CareerPageFields,
 } from '@/lib/career/schema'
 
 function revalidatePublicPages(slug: string, orgId: string) {
@@ -77,15 +78,21 @@ export const PUT = withCsrfProtection(
       }
 
       // Only keys that were sent are written; `undefined` keeps the stored value.
+      // `sections` is validated JSON (lib/career/sections.ts) stored as-is.
       const data = Object.fromEntries(
         Object.entries(parsed.data).filter(([, v]) => v !== undefined),
-      ) as Partial<CareerPageFields>
+      ) as Omit<Prisma.CareerPageUpdateInput, 'organization'>
 
       try {
         const previous = await prisma.careerPage.findUnique({ where: { orgId } })
         const page = await prisma.careerPage.upsert({
           where: { orgId },
-          create: { ...CAREER_PAGE_DEFAULTS, ...data, orgId },
+          create: {
+            ...CAREER_PAGE_DEFAULTS,
+            ...data,
+            sections: (data.sections ?? []) as Prisma.InputJsonValue,
+            orgId,
+          } as Prisma.CareerPageUncheckedCreateInput,
           update: data,
         })
 
@@ -95,8 +102,8 @@ export const PUT = withCsrfProtection(
           action: previous ? 'UPDATE' : 'CREATE',
           resource: 'CAREER_PAGE',
           resourceId: page.id,
-          metadata: { ...pickCareerFields(page) },
-          previous: previous ? { ...pickCareerFields(previous) } : undefined,
+          metadata: careerAuditSnapshot(page),
+          previous: previous ? careerAuditSnapshot(previous) : undefined,
           ...getRequestMetadata(request),
         })
 

@@ -31,6 +31,7 @@ vi.mock('@/lib/prisma', () => ({
   prisma: {
     userOrgRole: { findFirst: vi.fn() },
     careerPage: { findUnique: vi.fn(), upsert: vi.fn() },
+    auditLog: { count: vi.fn() },
   },
 }))
 
@@ -98,6 +99,7 @@ beforeEach(() => {
     ...STORED,
     ...args.update,
   }))
+  ;(prisma.auditLog.count as any).mockResolvedValue(0)
 })
 
 describe('GET /api/employer/career-page', () => {
@@ -241,6 +243,77 @@ describe('PUT /api/employer/career-page', () => {
     expect(args.update).toEqual({ headline: 'Only this' })
   })
 
+  describe('sections', () => {
+    const sections = [
+      { id: 'intro', type: 'text', title: 'Kultúra', body: '## Ahoj' },
+      { id: 'nums', type: 'stats', items: [{ value: '200+', label: 'zamestnancov' }] },
+      { id: 'join', type: 'cta', title: 'Pridaj sa', buttonLabel: 'Pozície', url: '/sk/jobs' },
+    ]
+
+    it('stores validated sections and returns them', async () => {
+      const res = await PUT(put({ ...valid, sections }))
+      expect(res.status).toBe(200)
+      const args = (prisma.careerPage.upsert as any).mock.calls[0][0]
+      expect(args.update.sections.map((s: any) => s.id)).toEqual(['intro', 'nums', 'join'])
+      const body = await res.json()
+      expect(body.page.sections).toHaveLength(3)
+      expect(body.page.sections[0]).toMatchObject({ type: 'text', title: 'Kultúra' })
+    })
+
+    it('audits only a section summary, not the full content', async () => {
+      await PUT(put({ ...valid, sections }))
+      const entry = createAuditLog.mock.calls[0][0]
+      expect(entry.metadata.sections).toEqual([
+        { id: 'intro', type: 'text' },
+        { id: 'nums', type: 'stats' },
+        { id: 'join', type: 'cta' },
+      ])
+    })
+
+    it('keeps stored sections when the key is omitted (backward compatible)', async () => {
+      await PUT(put(valid))
+      const args = (prisma.careerPage.upsert as any).mock.calls[0][0]
+      expect(args.update).not.toHaveProperty('sections')
+    })
+
+    it('clears sections with an empty array', async () => {
+      await PUT(put({ sections: [] }))
+      const args = (prisma.careerPage.upsert as any).mock.calls[0][0]
+      expect(args.update).toEqual({ sections: [] })
+    })
+
+    it.each([
+      [
+        'unsafe CTA link',
+        [{ id: 'a', type: 'cta', title: 'T', buttonLabel: 'Go', url: 'javascript:alert(1)' }],
+      ],
+      [
+        'http gallery image',
+        [{ id: 'a', type: 'gallery', images: [{ url: 'http://x.com/a.png' }] }],
+      ],
+      ['unknown type', [{ id: 'a', type: 'html', body: '<script>' }]],
+      [
+        'too many sections',
+        Array.from({ length: 13 }, (_, i) => ({ id: `s${i}`, type: 'text', body: 'x' })),
+      ],
+      ['not an array', { id: 'a', type: 'text', body: 'x' }],
+    ])('400 for %s', async (_label, bad) => {
+      const res = await PUT(put({ ...valid, sections: bad }))
+      expect(res.status).toBe(400)
+      expect(prisma.careerPage.upsert).not.toHaveBeenCalled()
+    })
+
+    it('GET drops invalid stored sections instead of failing', async () => {
+      ;(prisma.careerPage.findUnique as any).mockResolvedValue({
+        ...STORED,
+        sections: [{ id: 'ok', type: 'text', body: 'fine' }, { id: 'bad', type: 'nope' }, 'x'],
+      })
+      const res = await GET(new Request(url))
+      expect(res.status).toBe(200)
+      expect((await res.json()).page.sections.map((s: any) => s.id)).toEqual(['ok'])
+    })
+  })
+
   it('503 when the CareerPage table is missing', async () => {
     ;(prisma.careerPage.findUnique as any).mockRejectedValue(missingTable)
     const res = await PUT(put(valid))
@@ -285,6 +358,26 @@ describe('POST /api/employer/career-page/upload', () => {
     expect(createAuditLog).toHaveBeenCalledWith(
       expect.objectContaining({ orgId: ORG, resource: 'CMS_UPLOAD' }),
     )
+  })
+
+  it('429 once the org reached its 24 h upload quota, without storing anything', async () => {
+    ;(prisma.auditLog.count as any).mockResolvedValue(60)
+    const res = await UPLOAD(upload())
+    expect(res.status).toBe(429)
+    expect((await res.json()).code).toBe('quota_exceeded')
+    expect(storeCmsImage).not.toHaveBeenCalled()
+    const where = (prisma.auditLog.count as any).mock.calls[0][0].where
+    expect(where).toMatchObject({ orgId: ORG, entityType: 'CMS_UPLOAD' })
+    expect(where.createdAt.gte).toBeInstanceOf(Date)
+    const windowMs = Date.now() - where.createdAt.gte.getTime()
+    expect(windowMs).toBeGreaterThan(23 * 3600_000)
+    expect(windowMs).toBeLessThanOrEqual(24 * 3600_000 + 1000)
+  })
+
+  it('allows uploads below the quota', async () => {
+    ;(prisma.auditLog.count as any).mockResolvedValue(59)
+    storeCmsImage.mockResolvedValue({ ok: true, url: 'https://blob/career/org-1/b.jpg' })
+    expect((await UPLOAD(upload())).status).toBe(200)
   })
 
   it('passes validation errors through', async () => {

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import { Copy, ExternalLink, Info, Loader2, Lock, Save } from 'lucide-react'
+import { Copy, Eye, EyeOff, ExternalLink, Info, Loader2, Lock, Save } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -19,7 +19,10 @@ import {
   CAREER_UPLOAD_URL,
   CoverImageField,
 } from '@/components/settings/career-page/cover-image-field'
+import { SectionsEditor } from '@/components/settings/career-page/sections-editor'
+import { SectionsPreview } from '@/components/settings/career-page/sections-preview'
 import { CAREER_LIMITS, careerPagePath, isHexColor, toVideoEmbedUrl } from '@/lib/career/media'
+import { careerSectionsInputSchema, type CareerSectionDraft } from '@/lib/career/sections'
 
 interface FormState {
   published: boolean
@@ -30,6 +33,7 @@ interface FormState {
   coverImage: string
   brandColor: string
   videoUrl: string
+  sections: CareerSectionDraft[]
 }
 
 interface ApiPage {
@@ -41,6 +45,7 @@ interface ApiPage {
   coverImage: string | null
   brandColor: string | null
   videoUrl: string | null
+  sections?: CareerSectionDraft[]
 }
 
 type LoadState =
@@ -61,11 +66,13 @@ function toForm(page: ApiPage): FormState {
     coverImage: page.coverImage ?? '',
     brandColor: page.brandColor ?? '',
     videoUrl: page.videoUrl ?? '',
+    sections: page.sections ?? [],
   }
 }
 
 export function CareerPageTab() {
   const t = useTranslations('employerCareerPage')
+  const ts = useTranslations('careerSections')
   const params = useParams()
   const locale = (params?.locale as string) || 'sk'
 
@@ -74,6 +81,8 @@ export function CareerPageTab() {
   const [savedPublished, setSavedPublished] = useState(false)
   const [saving, setSaving] = useState(false)
   const [origin, setOrigin] = useState('')
+  const [pageExists, setPageExists] = useState(false)
+  const [showPreview, setShowPreview] = useState(false)
 
   useEffect(() => {
     setOrigin(window.location.origin)
@@ -84,9 +93,15 @@ export function CareerPageTab() {
         if (cancelled) return
         if (res.status === 503) return setState({ status: 'unavailable' })
         if (!res.ok) return setState({ status: 'error' })
-        const data = (await res.json()) as { page: ApiPage; canEdit: boolean; slug: string }
+        const data = (await res.json()) as {
+          page: ApiPage
+          canEdit: boolean
+          slug: string
+          exists: boolean
+        }
         if (cancelled) return
         setForm(toForm(data.page))
+        setPageExists(Boolean(data.exists))
         setSavedPublished(data.page.published)
         setState({ status: 'ready', canEdit: data.canEdit, slug: data.slug })
       } catch {
@@ -104,9 +119,12 @@ export function CareerPageTab() {
       brandColor: form.brandColor && !isHexColor(form.brandColor) ? t('errors.brandColor') : null,
       videoUrl:
         form.videoUrl && !toVideoEmbedUrl(form.videoUrl.trim()) ? t('errors.videoUrl') : null,
+      sections: careerSectionsInputSchema.safeParse(form.sections).success
+        ? null
+        : ts('errors.summary'),
     }
-  }, [form, t])
-  const hasErrors = Boolean(errors.brandColor || errors.videoUrl)
+  }, [form, t, ts])
+  const hasErrors = Boolean(errors.brandColor || errors.videoUrl || errors.sections)
 
   if (state.status === 'loading') {
     return (
@@ -179,6 +197,7 @@ export function CareerPageTab() {
       const data = (await res.json()) as { page: ApiPage }
       setForm(toForm(data.page))
       setSavedPublished(data.page.published)
+      setPageExists(true)
       toast.success(t('saved'))
     } catch {
       toast.error(t('saveFailed'))
@@ -217,6 +236,19 @@ export function CareerPageTab() {
                     <a href={publicPath} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="mr-2 h-4 w-4" />
                       {t('publicUrl.open')}
+                    </a>
+                  </Button>
+                )}
+                {pageExists && (
+                  <Button type="button" variant="outline" asChild>
+                    <a
+                      href={`${publicPath}/preview`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={ts('previewPage.hint')}
+                    >
+                      <Eye className="mr-2 h-4 w-4" />
+                      {ts('previewPage.open')}
                     </a>
                   </Button>
                 )}
@@ -352,6 +384,40 @@ export function CareerPageTab() {
             </div>
           </CardContent>
         </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
+            <div className="space-y-1.5">
+              <CardTitle className="text-lg">{ts('title')}</CardTitle>
+              <CardDescription>{ts('description')}</CardDescription>
+            </div>
+            <Button
+              type="button"
+              variant={showPreview ? 'secondary' : 'outline'}
+              size="sm"
+              aria-pressed={showPreview}
+              onClick={() => setShowPreview((v) => !v)}
+            >
+              {showPreview ? <EyeOff className="mr-2 h-4 w-4" /> : <Eye className="mr-2 h-4 w-4" />}
+              {showPreview ? ts('preview.hide') : ts('preview.show')}
+            </Button>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <SectionsEditor value={form.sections} onChange={(v) => set('sections', v)} />
+            {showPreview && (
+              <section aria-label={ts('preview.title')} className="space-y-2 border-t pt-6">
+                <h3 className="font-semibold">{ts('preview.title')}</h3>
+                <SectionsPreview sections={form.sections} brandColor={form.brandColor} />
+              </section>
+            )}
+          </CardContent>
+        </Card>
+
+        {canEdit && errors.sections && (
+          <p className="text-right text-sm text-destructive" role="alert">
+            {errors.sections}
+          </p>
+        )}
 
         {canEdit && (
           <div className="flex justify-end">

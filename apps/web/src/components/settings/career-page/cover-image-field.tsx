@@ -17,6 +17,7 @@ interface CoverImageFieldProps {
 
 export function CoverImageField({ value, onChange }: CoverImageFieldProps) {
   const t = useTranslations('employerCareerPage.cover')
+  const tQuota = useTranslations('careerSections.upload')
   const [uploading, setUploading] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
@@ -30,6 +31,10 @@ export function CoverImageField({ value, onChange }: CoverImageFieldProps) {
       const res = await fetch(CAREER_UPLOAD_URL, { method: 'POST', body })
       const data = (await res.json().catch(() => ({}))) as { url?: string; code?: string }
       if (!res.ok || !data.url) {
+        if (res.status === 429 || data.code === 'quota_exceeded') {
+          toast.error(tQuota('quotaExceeded'))
+          return
+        }
         const key =
           data.code === 'too_large'
             ? 'tooLarge'
